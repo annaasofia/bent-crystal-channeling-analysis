@@ -161,8 +161,12 @@ sigma_track = 9e-6       # rad
 p_GeV       = p0c / 1e9
 sigma_position = 1e-4  # m, smearing posizione (x,y) dei piani di tracking
 
-# SIGMA_THETA_IN, SIGMA_THETA_OUT = 4.5, 7.2
-SIGMA_THETA_IN, SIGMA_THETA_OUT = 9.0, 9.0
+if BEAM == 'beam':
+    SIGMA_THETA_IN, SIGMA_THETA_OUT = 4.5, 7.2
+elif BEAM == 'h8':
+    SIGMA_THETA_IN, SIGMA_THETA_OUT = 9.0, 9.0
+else:
+    SIGMA_THETA_IN, SIGMA_THETA_OUT = 0.0, 0.0
 
 sigma_track_in = float(SIGMA_THETA_IN) * 1e-6
 sigma_track_out = float(SIGMA_THETA_OUT) * 1e-6

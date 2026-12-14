@@ -31,7 +31,7 @@ BEAM = sys.argv[2] if len(sys.argv) > 2 else 'pencil'  # 'pencil' or 'beam' or '
 WIDTH = 0.002
 HEIGHT = 0.008
 # LENGTH = 70e-3
-ANGLE = 7e-3
+ANGLE = 6e-3
 
 
 coll = xc.EverestCrystal(length=LENGTH, material=xc.materials.Silicon, bending_angle=ANGLE,
