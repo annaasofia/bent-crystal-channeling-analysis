@@ -26,12 +26,14 @@ LENGTH_mm = float(sys.argv[1]) if len(sys.argv) > 1 else 70.0
 LENGTH = LENGTH_mm*1e-3
 
 BEAM = sys.argv[2] if len(sys.argv) > 2 else 'pencil'  # 'pencil' or 'beam' or 'h8'
+# usage: python run_simulation_xcoll.py LENGTH_mm BEAM ANGLE_mrad
 
 # CRYSTAL PARAMETERS
 WIDTH = 0.002
 HEIGHT = 0.008
 # LENGTH = 70e-3
-ANGLE = 6e-3
+ANGLE_mrad = float(sys.argv[3]) if len(sys.argv) > 3 else 7.0
+ANGLE = ANGLE_mrad*1e-3
 
 
 coll = xc.EverestCrystal(length=LENGTH, material=xc.materials.Silicon, bending_angle=ANGLE,

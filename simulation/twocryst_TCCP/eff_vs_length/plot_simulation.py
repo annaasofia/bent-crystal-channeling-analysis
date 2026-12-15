@@ -29,25 +29,26 @@ BEAM = sys.argv[2] if len(sys.argv) > 2 else 'pencil'  # 'pencil' or 'beam' or '
 LENGTH = float(sys.argv[3]) if len(sys.argv) > 3 else 70.0  # mm
 ANGLE = float(sys.argv[4]) if len(sys.argv) > 4 else 7.0  # mrad
 
-plots = None
+plots = None # or f'plots_{ROUTINE}' to save the figures   
+remove_npz = False # True to remove the .npz file after processing
 
 if ROUTINE == 'bdsim':
     filename = '../runs/cry2_merged6_slim.npz'
     csv_file = "./values_bdsim.csv"
-    output_folder = 'plots'
     dark_color = "#982916"
     light_color = "#DA7762"
 elif ROUTINE == 'xcoll':
     filename = f'{LENGTH:.0f}mm_xcoll_{BEAM}_{ANGLE:.0f}mrad.npz'
     csv_file = f'{ANGLE:.0f}mrad_xcoll_{BEAM}.csv'
-    output_folder = 'plots'
     dark_color = "#68238B"
     light_color = "#A76ED1"
 else:
     raise ValueError(f"Unknown routine: {ROUTINE}")
 
 data = np.load(filename)
-os.makedirs(output_folder, exist_ok=True)
+if plots is not None:
+    os.makedirs(plots, exist_ok=True)
+    output_folder = plots
 
 nuovo = not os.path.exists(csv_file)
 
@@ -1099,3 +1100,7 @@ with open(csv_file, "a", newline="") as f:
 print('='*50)
 if plots is not None:
     print(f"Plot saved in {output_folder}")
+
+if remove_npz and ROUTINE == 'xcoll':
+    os.remove(filename)
+    print(f"Removed temporary file {filename}")
