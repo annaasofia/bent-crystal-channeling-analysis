@@ -7,32 +7,22 @@ from array import array
 import matplotlib.pyplot as plt
 import channeling_functions as chfun
 import plotting_utils as pu
-from paths import data_file, plot_dir
+from paths import plot_dir
 import run_config
-
-ROOT.ROOT.EnableImplicitMT() 
-ROOT.gStyle.SetOptStat(0)
-ROOT.gStyle.SetPalette(ROOT.kBird)
+from selection import load_run
 
 def main():
 
     file = int(sys.argv[1]) if len(sys.argv) > 1 else 8430
-    filename = data_file(file)
 
     # global PLOT_DIR
     PLOT_DIR = plot_dir(file, "py")
     chfun.PLOT_DIR = PLOT_DIR
 
-    df = ROOT.RDataFrame("simpleEvent", filename)
-    print(f"Analyzing {filename} ...")
-    print("=" * 50)
-
-    df = chfun.df_convert_to_urad_define_deltatheta(df)
-    count_0 = df.Count()
-
     # ===================== FILTERS =====================
     # FILTER 1: single tracks
-    df_phys = chfun.filter1_initial(df)
+    df, df_phys = load_run(file)
+    count_0 = df.Count()
     count_1 = df_phys.Count()
     df_singletrack = df_phys  # kept for systematic variants (pre-spatial-cut)
 

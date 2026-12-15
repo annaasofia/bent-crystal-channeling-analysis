@@ -5,37 +5,24 @@ import os
 import numpy as np
 from array import array
 import plotting_utils as pu
-from paths import data_file, plot_dir
+from paths import plot_dir
 import run_config
-from selection import preliminary_cut_on_deltatheta
+from selection import load_run, preliminary_cut_on_deltatheta
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 from matplotlib.patches import Rectangle
-
-ROOT.ROOT.EnableImplicitMT() 
-ROOT.gStyle.SetOptStat(0)
-ROOT.gStyle.SetPalette(ROOT.kBird)
 
 # colours of the edge plots: plasma (style and palettes in plotting_utils.py)
 cmap_white_bg = pu.white_bg_cmap("plasma")
 plasma_fucsia = pu.PLASMA["fucsia"]
 plasma_blue = pu.PLASMA["blue"]
 
-file = 8430
-filename = data_file(file)
-files = [data_file(8430), data_file(8431)]
+file = int(sys.argv[1]) if len(sys.argv) > 1 else 8430
 
 PLOT_DIR = plot_dir(file, "edges1")
 
-# ROOT DATA FRAME
-df = ROOT.RDataFrame("simpleEvent", filename)
-# df = ROOT.RDataFrame("simpleEvent", files)
-print("="*50)
-print(f"Analyzing {filename} ...")
-
-# FILTERING the data (single tracks) and conversion from rad to urad
-df_phys = df.Filter("SingleTrack == 1")
-df_phys = df_phys.Define("thetaIn_x", "Tracks.thetaIn_x * 1e6").Define("Deltatheta_x", "(Tracks.thetaOut_x - Tracks.thetaIn_x) * 1e6")
+# DATA: single-track events, angles in urad
+df, df_phys = load_run(file)
 print("="*50)
 
 # run parameters: deflection peak found in the data, theta_L computed from it

@@ -20,9 +20,6 @@ PLOT_DIR = "plots"
 cmap_white_bg = pu.white_bg_cmap("viridis")
 viridis_purple = pu.VIRIDIS["purple"]
 
-def df_convert_to_urad_define_deltatheta(df):
-    return df.Define("thetaIn_x", "Tracks.thetaIn_x * 1e6").Define("thetaIn_y", "Tracks.thetaIn_y * 1e6").Define("Deltatheta_x", "(Tracks.thetaOut_x - Tracks.thetaIn_x) * 1e6")
-
 def filter_message(number, count_before, count_after):
     return f"Filter {number}: {((count_before - count_after) / count_before * 100):.2f}% events out of {count_before} got discarded."
 
@@ -853,10 +850,6 @@ def plot_angularscan(df, parameters):
     fig1.savefig(f"{PLOT_DIR}/angularscan.pdf", dpi=300)
     fig1.savefig(f"{PLOT_DIR}/angularscan.png", dpi=300)
     plt.close(fig1)
-
-def filter1_initial(df):
-    df_filtered = df.Filter("SingleTrack == 1")
-    return df_filtered
 
 def filter2_spatial_cut(df, x_min, x_max, y_min, y_max, x_cut_margin=0, y_cut_margin=0, restricted=True):
     x_min_new = x_min + x_cut_margin if restricted else x_min

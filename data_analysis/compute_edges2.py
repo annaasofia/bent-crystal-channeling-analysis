@@ -6,21 +6,16 @@ import numpy as np
 from array import array
 import matplotlib.pyplot as plt
 from plotting_utils import plot_graph_with_fit, plot_histo1d, plot_histo2d, white_bg_cmap
-from paths import data_file, plot_dir
+from paths import plot_dir
 import run_config
+from selection import load_run
 
 # colours of the edge plots: plasma (style and palettes in plotting_utils.py)
 cmap_white_bg = white_bg_cmap("plasma")
 
-ROOT.ROOT.EnableImplicitMT() 
-ROOT.gStyle.SetOptStat(0)
 
 # file = 8430
 file = int(sys.argv[1]) if len(sys.argv) > 1 else 8430
-filename = data_file(file)
-files = [data_file(8430), data_file(8431)]
-
-ROOT.gStyle.SetPalette(ROOT.kBird)
 
 PLOT_DIR = plot_dir(file, "edges2")
 
@@ -28,19 +23,8 @@ PLOT_DIR = plot_dir(file, "edges2")
 fit_range = 150 # urad
 minimum_entries = 250
 
-# ROOT DATA FRAME
-df = ROOT.RDataFrame("simpleEvent", filename)
-# df = ROOT.RDataFrame("simpleEvent", files)
-print("="*50)
-print(f"Analyzing {filename} ...")
-
-# FILTERING the data: single tracks and conversion from rad to urad
-df_phys = df.Filter("SingleTrack == 1")
-df_phys = df_phys.Define("thetaIn_x", "Tracks.thetaIn_x * 1e6")
-df_phys = df_phys.Define("Deltatheta_x", "(Tracks.thetaOut_x - Tracks.thetaIn_x) * 1e6")\
-    .Define("Deltatheta_y", "(Tracks.thetaOut_y - Tracks.thetaIn_y) * 1e6")\
-    .Define("DeltathetaErr_x", "sqrt(Tracks.thetaInErr_x * Tracks.thetaInErr_x + Tracks.thetaOutErr_x * Tracks.thetaOutErr_x) * 1e6")\
-    .Define("DeltathetaErr_y", "sqrt(Tracks.thetaInErr_y * Tracks.thetaInErr_y + Tracks.thetaOutErr_y * Tracks.thetaOutErr_y) * 1e6")
+# DATA: single-track events, angles and deflections in urad
+df, df_phys = load_run(file)
 # run parameters: deflection peak found in the data, theta_L computed from it (was fixed to 13 urad for every run)
 parameters = run_config.get_run_parameters(file, df_phys)
 theta_L = parameters["theta_L"]
