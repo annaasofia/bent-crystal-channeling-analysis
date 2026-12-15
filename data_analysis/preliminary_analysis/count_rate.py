@@ -9,14 +9,7 @@ import ROOT
 
 from rate_stats import spill_statistics, print_report
 
-plt.rcParams.update({
-    "font.size": 16,
-    "axes.titlesize": 18,
-    "axes.labelsize": 16,
-    "xtick.labelsize": 14,
-    "ytick.labelsize": 14,
-    "legend.fontsize": 14,
-})
+import plotting_utils  # noqa: F401  (common plot style)
  
 run = sys.argv[1] if len(sys.argv) > 1 else "8430"
 file_path = data_file(run)

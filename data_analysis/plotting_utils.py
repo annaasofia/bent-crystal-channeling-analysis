@@ -27,22 +27,47 @@ Typical usage inside one of your analysis scripts:
 """
 
 
+import os
+
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
 from matplotlib.ticker import AutoMinorLocator, LogLocator
 
 
-# Impostazioni per ingrandire il testo (ideale per A4)
-plt.rcParams.update({
-    'font.size': 14,          # Dimensione generale del testo
-    'axes.labelsize': 16,     # Etichette degli assi (es. "d0_y [mm]")
-    'axes.titlesize': 12,     # Titolo del grafico
-    'xtick.labelsize': 14,    # Numeri sull'asse X
-    'ytick.labelsize': 14,    # Numeri sull'asse Y
-    'legend.fontsize': 12,    # Testo all'interno della legenda
-})
+# ------------------------------------------------------------------
+# style shared by every plot of the analysis (applied on import)
+# ------------------------------------------------------------------
+
+STYLE = {
+    'font.size': 16,          # general text
+    'axes.titlesize': 18,     # title of each axes / subplot
+    'axes.labelsize': 16,     # axis labels
+    'xtick.labelsize': 14,    # tick labels
+    'ytick.labelsize': 14,
+    'legend.fontsize': 14,
+    'figure.titlesize': 20,   # suptitle
+}
+plt.rcParams.update(STYLE)
+
+# no creation date inside the PDFs: regenerating an identical plot gives an
+# identical file, so git only shows plots that really changed
+os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
+
+# named colours: viridis for compute_channeling, plasma for compute_edges1/2
+VIRIDIS = {"yellow": "#fde725", "green": "#5ec962", "teal": "#21918c",
+           "blue": "#3b528b", "purple": "#440154"}
+PLASMA = {"yellow": "#f0f921", "orange": "#f89540", "fucsia": "#cc4678",
+          "dark_fucsia": "#b52f8c", "purple": "#7e03a8", "blue": "#0d0887"}
+
+
+def white_bg_cmap(name="viridis"):
+    """Matplotlib colormap `name` whose lowest colour is white (empty bins look blank)."""
+    colors = plt.colormaps[name].resampled(256)(np.linspace(0, 1, 256))
+    colors[0, :] = np.array([1, 1, 1, 1])
+    return ListedColormap(colors)
 
 # ------------------------------------------------------------------
 # low-level: ROOT object -> numpy arrays

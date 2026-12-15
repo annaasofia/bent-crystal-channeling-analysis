@@ -8,37 +8,17 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import plotting_utils as pu
 from selection import preliminary_cut_on_deltatheta
-from matplotlib.colors import ListedColormap
 
-# --- 1. MODIFY FONT MATPLOTLIB ---
-plt.rcParams.update({
-    'font.size': 16,          # Dimensione generale del font
-    'axes.titlesize': 18,     # Dimensione dei titoli dei singoli assi/subplot
-    'axes.labelsize': 16,     # Dimensione delle etichette (x, y)
-    'xtick.labelsize': 14,    # Dimensione dei numeri sull'asse x
-    'ytick.labelsize': 14,    # Dimensione dei numeri sull'asse y
-    'legend.fontsize': 14,    # Dimensione del testo nella legenda
-    'figure.titlesize': 20    # Dimensione del suptitle (titolo globale della figura)
-})
-
-
-# --- 2. MODIFY FONT ROOT (for TCanvas "c_eff_curve") ---
+# --- ROOT text sizes (for TCanvas "c_eff_curve") ---
 ROOT.gStyle.SetTitleSize(0.05, "xyz")  # Etichette assi
 ROOT.gStyle.SetLabelSize(0.04, "xyz")  # Numeri assi
 ROOT.gStyle.SetTextSize(0.05)          # Testo generale
 
 PLOT_DIR = "plots"
 
-base_viridis = plt.colormaps['viridis'].resampled(256)
-newcolors = base_viridis(np.linspace(0, 1, 256))
-newcolors[0, :] = np.array([1, 1, 1, 1]) # Il primo colore diventa bianco [RGBA]
-cmap_white_bg = ListedColormap(newcolors)
-# altro colore
-viridis_yellow = "#fde725"
-viridis_green = "#5ec962"
-viridis_teal = "#21918c"
-viridis_blue = "#3b528b"
-viridis_purple = "#440154"
+# colours of the channeling plots: viridis (style and palettes in plotting_utils.py)
+cmap_white_bg = pu.white_bg_cmap("viridis")
+viridis_purple = pu.VIRIDIS["purple"]
 
 def df_convert_to_urad_define_deltatheta(df):
     return df.Define("thetaIn_x", "Tracks.thetaIn_x * 1e6").Define("thetaIn_y", "Tracks.thetaIn_y * 1e6").Define("Deltatheta_x", "(Tracks.thetaOut_x - Tracks.thetaIn_x) * 1e6")

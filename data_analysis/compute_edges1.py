@@ -11,42 +11,15 @@ from selection import preliminary_cut_on_deltatheta
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 from matplotlib.patches import Rectangle
-from matplotlib.colors import ListedColormap
-# import seaborn as sns
-
-
-
 
 ROOT.ROOT.EnableImplicitMT() 
 ROOT.gStyle.SetOptStat(0)
 ROOT.gStyle.SetPalette(ROOT.kBird)
 
-# VIRIDIS
-base_viridis = plt.colormaps['viridis'].resampled(256)
-newcolors = base_viridis(np.linspace(0, 1, 256))
-newcolors[0, :] = np.array([1, 1, 1, 1]) # Il primo colore diventa bianco [RGBA]
-cmap_white_bg = ListedColormap(newcolors)
-# altro colore
-viridis_yellow = "#fde725"
-viridis_green = "#5ec962"
-viridis_teal = "#21918c"
-viridis_blue = "#3b528b"
-viridis_purple = "#440154"
-
-# PLASMA COLOR MAP
-base_plasma = plt.colormaps['plasma'].resampled(256)
-newcolors = base_plasma(np.linspace(0, 1, 256))
-newcolors[0, :] = np.array([1, 1, 1, 1]) # Il primo colore diventa bianco [RGBA]
-cmap_white_bg = ListedColormap(newcolors)
-plasma_yellow = "#f0f921"
-plasma_orange = "#f89540"
-plasma_fucsia = "#cc4678"
-plasma_dark_fucsia = "#b52f8c"
-plasma_purple = "#7e03a8"
-plasma_blue = "#0d0887"
-
-# altra mappa 
-# cmap_flare = sns.color_palette("flare", as_cmap=True)
+# colours of the edge plots: plasma (style and palettes in plotting_utils.py)
+cmap_white_bg = pu.white_bg_cmap("plasma")
+plasma_fucsia = pu.PLASMA["fucsia"]
+plasma_blue = pu.PLASMA["blue"]
 
 file = 8430
 filename = data_file(file)
