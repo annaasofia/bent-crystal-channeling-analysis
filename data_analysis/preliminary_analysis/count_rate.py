@@ -1,4 +1,8 @@
+# make data_analysis/ importable (paths.py, plotting_utils.py) from this subfolder
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from paths import data_file, PLOTS_DIR
 import numpy as np
 import matplotlib.pyplot as plt
 import ROOT
@@ -15,7 +19,9 @@ plt.rcParams.update({
 })
  
 run = sys.argv[1] if len(sys.argv) > 1 else "8430"
-file_path = f"../data/recoDataSimple_{run}_xtalMerging.root"
+file_path = data_file(run)
+OUT_DIR = PLOTS_DIR / "plots_event_rate"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 print(f"Apertura del file {file_path}...")
 
@@ -159,9 +165,9 @@ ax2.set_title("Distribution of rate")
 ax2.grid(alpha=0.3)
 
 plt.tight_layout()
-out_png = f"rate_analysis_{run}.png"
+out_png = OUT_DIR / f"rate_analysis_{run}.png"
 plt.savefig(out_png, dpi=200)
-plt.savefig(f"rate_analysis_{run}.pdf")
+plt.savefig(OUT_DIR / f"rate_analysis_{run}.pdf")
 print(f"Grafico salvato in {out_png}")
 
 # ---- NEW: zoom on ~6 periods, so the spill structure is visible ----
@@ -178,8 +184,8 @@ axz.set_title(f"Run {run}: zoom on {win} s")
 axz.legend(frameon=False)
 axz.grid(alpha=0.3)
 fig2.tight_layout()
-fig2.savefig(f"rate_zoom_{run}.png", dpi=200)
-fig2.savefig(f"rate_zoom_{run}.pdf")
-print(f"Zoom salvato in rate_zoom_{run}.png")
+fig2.savefig(OUT_DIR / f"rate_zoom_{run}.png", dpi=200)
+fig2.savefig(OUT_DIR / f"rate_zoom_{run}.pdf")
+print(f"Zoom salvato in {OUT_DIR}/rate_zoom_{run}.png")
 
 plt.show()

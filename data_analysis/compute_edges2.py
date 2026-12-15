@@ -6,6 +6,7 @@ import numpy as np
 from array import array
 import matplotlib.pyplot as plt
 from plotting_utils import plot_graph_with_fit, plot_histo1d, plot_histo2d
+from paths import data_file, plot_dir
 from matplotlib.colors import ListedColormap
 
 base_viridis = plt.colormaps['viridis'].resampled(256)
@@ -29,13 +30,12 @@ plt.rcParams.update({
 
 # file = 8430
 file = int(sys.argv[1]) if len(sys.argv) > 1 else 8430
-filename = "data/recoDataSimple_" + str(file) + "_xtalMerging.root"
-files = ["data/recoDataSimple_8430_xtalMerging.root", "data/recoDataSimple_8431_xtalMerging.root"]
+filename = data_file(file)
+files = [data_file(8430), data_file(8431)]
 
 ROOT.gStyle.SetPalette(ROOT.kBird)
 
-PLOT_DIR = f"plots_{file}_edges2"
-os.makedirs(PLOT_DIR, exist_ok=True)
+PLOT_DIR = plot_dir(file, "edges2")
 
 # VARIABLES
 width = 12.8 # width of the crystal in mm (for spatial cut)
@@ -317,7 +317,7 @@ for label, current_df in datasets_debug.items():
     h2_x_dbg = book_scan_histogram(current_df, "Tracks.d0Out_x", "Deltatheta_y", scan_min=-3, scan_max=4, n_bins=140,
                                     slice_var="Tracks.d0_y", slice_min=-2.0, slice_max=6.0)
     extract_and_plot_slices(h2_x_dbg, axis_label="x",
-                             save=f"plots_{file}_edges2/slices_grid_x_{label}.pdf", rebin=3,
+                             save=f"{PLOT_DIR}/slices_grid_x_{label}.pdf", rebin=3,
                              xlabel_hist=r"$\Delta\theta_y$ [$\mu$rad]")
 
     if file in [8430, 8431, 8650]:
@@ -328,7 +328,7 @@ for label, current_df in datasets_debug.items():
     h2_y_dbg = book_scan_histogram(current_df, "Tracks.d0Out_y", "Deltatheta_y", scan_min=scan_min_y, scan_max=scan_max_y,
                                     n_bins=100, slice_var="Tracks.d0_x", slice_min=-1.0, slice_max=1.0)
     extract_and_plot_slices(h2_y_dbg, axis_label="y",
-                             save=f"plots_{file}_edges2/slices_grid_y_{label}.pdf", rebin=3,
+                             save=f"{PLOT_DIR}/slices_grid_y_{label}.pdf", rebin=3,
                              xlabel_hist=r"$\Delta\theta_y$ [$\mu$rad]")
 
     h2_xy_defl = df_phys.Histo2D(("h2_xy_defl", "Deltatheta_x vs Deltatheta_y; #Delta#theta_x [#murad]; #Delta#theta_y [#murad]",
@@ -483,20 +483,19 @@ print(f"\tbaseline sigma y  = {sigma_bsl_y:.2f} ± {f_y.GetParError(0):.2f} urad
 print(f"\tsigma mcs y = {theta_crystal_y:.2f} ± {err_theta_crystal_y:.2f} urad")
 print(f"\tsigma mcs clamp y = {theta_clamp_y:.2f} ± {err_theta_clamp_y:.2f} urad")
 
-os.makedirs(f"plots_{file}_edges2", exist_ok=True)
 
 fig_y = plot_graph_with_fit(
     gr_y, f_y,
     xlabel="y [mm]", ylabel=r"$\sigma(\Delta\theta_y)$ [$\mu$rad]",
     title="Local scattering width vs y",
-    save=f"plots_{file}_edges2/scattering_width_vs_y.pdf"
+    save=f"{PLOT_DIR}/scattering_width_vs_y.pdf"
 )
 
 fig_x = plot_graph_with_fit(
     gr_x, f_x,
     xlabel="x [mm]", ylabel=r"$\sigma(\Delta\theta_y)$ [$\mu$rad]",
     title="Local scattering width vs x",
-    save=f"plots_{file}_edges2/scattering_width_vs_x.pdf"
+    save=f"{PLOT_DIR}/scattering_width_vs_x.pdf"
 )
 
 def theta_mcs_error(gr, f, grad_fn, label=""):
@@ -580,21 +579,21 @@ fig_in = plot_histo1d(
     h1_dentro, f_in, xlabel=r"$\Delta\theta_y$ [$\mu$rad]",
     title=(f"Crystal slice (y = {h2_y_val.GetXaxis().GetBinCenter(bin_dentro):.2f} mm)  "
            f"$\\sigma$ = {f_in.GetParameter(2):.1f} $\\mu$rad"),
-    save=f"plots_{file}_edges2/slice_inside_y.pdf", color='tab:blue', style='fill'
+    save=f"{PLOT_DIR}/slice_inside_y.pdf", color='tab:blue', style='fill'
 )
 
 fig_clamp = plot_histo1d(
     h1_clamp, f_clamp, xlabel=r"$\Delta\theta_y$ [$\mu$rad]",
     title=(f"Clamp slice (y = {h2_y_val.GetXaxis().GetBinCenter(bin_clamp):.2f} mm)  "
            f"$\\sigma$ = {f_clamp.GetParameter(2):.1f} $\\mu$rad"),
-    save=f"plots_{file}_edges2/slice_clamp_y.pdf", color='tab:green', style='fill'
+    save=f"{PLOT_DIR}/slice_clamp_y.pdf", color='tab:green', style='fill'
 )
 
 fig_out = plot_histo1d(
     h1_fuori, f_out, xlabel=r"$\Delta\theta_y$ [$\mu$rad]",
     title=(f"Outside slice (y = {h2_y_val.GetXaxis().GetBinCenter(bin_fuori):.2f} mm)  "
            f"$\\sigma$ = {f_out.GetParameter(2):.1f} $\\mu$rad"),
-    save=f"plots_{file}_edges2/slice_outside_y.pdf", color='tab:pink', style='fill'
+    save=f"{PLOT_DIR}/slice_outside_y.pdf", color='tab:pink', style='fill'
 )
 
 # Scegliamo bin
@@ -622,14 +621,14 @@ fig_in_x = plot_histo1d(
     h1_dentro_x, f_in_x, xlabel=r"$\Delta\theta_y$ [$\mu$rad]",
     title=(f"Crystal slice (x = {h2_x_val.GetXaxis().GetBinCenter(bin_dentro_x):.2f} mm)  "
            f"$\\sigma$ = {f_in_x.GetParameter(2):.1f} $\\mu$rad"),
-    save=f"plots_{file}_edges2/slice_inside_x.pdf", color='tab:blue', style='fill'
+    save=f"{PLOT_DIR}/slice_inside_x.pdf", color='tab:blue', style='fill'
 )
 
 fig_out_x = plot_histo1d(
     h1_fuori_x, f_out_x, xlabel=r"$\Delta\theta_y$ [$\mu$rad]",
     title=(f"Outside slice (x = {h2_x_val.GetXaxis().GetBinCenter(bin_fuori_x):.2f} mm)  "
            f"$\\sigma$ = {f_out_x.GetParameter(2):.1f} $\\mu$rad"),
-    save=f"plots_{file}_edges2/slice_outside_x.pdf", color='tab:pink', style='fill'
+    save=f"{PLOT_DIR}/slice_outside_x.pdf", color='tab:pink', style='fill'
 )
 
-print(f"\nAll matplotlib plots saved under plots_{file}_edges2/")
+print(f"\nAll matplotlib plots saved under {PLOT_DIR}/")

@@ -1,4 +1,7 @@
 import ROOT
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 
 files = []
@@ -6,7 +9,7 @@ h = []
 runs = [8430, 8650]
 
 for run in runs:
-    filename = f"final_histo_run_{run}.root"
+    filename = str(HERE / f"final_histo_run_{run}.root")
     current_file = ROOT.TFile(filename, "READ")
     files.append(current_file)
 

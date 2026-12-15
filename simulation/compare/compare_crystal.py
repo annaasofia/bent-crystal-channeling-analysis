@@ -63,7 +63,7 @@ def comparison_plot(dtheta_1, dtheta_2, xrange, xrange_zoom, label1='Long 1', la
                   color=color2, alpha=0.7, label=label2, density=True, rasterized=True)
 
     if add_data:
-        data_file = f'../../recoDataSimple/plots/plots_8430_py/dtheta_data.npy'
+        data_file = f'../../data_analysis/plots/plots_8430_py/dtheta_data.npy'
         dtheta_data = np.load(data_file)
         y, edges = np.histogram(dtheta_data, bins=200, range=xrange, density=True)
         graph[0].plot(0.5 * (edges[:-1] + edges[1:]), y, 'ok', ms=3, alpha=1, label='Data')

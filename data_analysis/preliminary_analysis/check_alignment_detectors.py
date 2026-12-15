@@ -1,6 +1,9 @@
 import ROOT
+# make data_analysis/ importable (paths.py, plotting_utils.py) from this subfolder
 import sys
-sys.path.append("..")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from paths import data_file, plot_dir
 import plotting_utils as pu
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
@@ -10,11 +13,11 @@ ROOT.ROOT.EnableImplicitMT()
 ROOT.gStyle.SetOptStat(0)
 
 file_num = 8430
-filename = f"../data/recoDataSimple_{file_num}_xtalMerging.root"
+filename = data_file(file_num)
 
 print(f"Analyzing {filename} for alignment offset...")
 
-os.makedirs(f"../plots_{file_num}_py", exist_ok=True)
+PLOT_DIR = plot_dir(file_num, "py")
 
 
 CRYSTAL_BOX = {
@@ -168,8 +171,8 @@ axs1[1].legend(loc='upper right', frameon=False)
 # pu.add_info_box(axs1[1], [f"Offset y = {offset_y:.4f} mm", f"Sigma = {sigma_y:.4f} mm"], loc="upper left")
 
 fig1.tight_layout()
-fig1.savefig(f"../plots_{file_num}_py/alignment_check.pdf")
-fig1.savefig(f"../plots_{file_num}_py/alignment_check.png")
+fig1.savefig(f"{PLOT_DIR}/alignment_check.pdf")
+fig1.savefig(f"{PLOT_DIR}/alignment_check.png")
 plt.close(fig1)
 
 
@@ -187,8 +190,8 @@ pu.plot_histo1d(h_prof_y_val, fit_func=lin_y, ax=axs2[1], style="errorbar", colo
 pu.add_info_box(axs2[1], [f"Slope = {slope_y:.4f}", f"Intercept = {intercept_y:.4f} mm"], loc="upper left", fontsize=14)
 
 fig2.tight_layout()
-fig2.savefig(f"../plots_{file_num}_py/linear_check.pdf")
-fig2.savefig(f"../plots_{file_num}_py/linear_check.png")
+fig2.savefig(f"{PLOT_DIR}/linear_check.pdf")
+fig2.savefig(f"{PLOT_DIR}/linear_check.png")
 plt.close(fig2)
 
 # c1.SaveAs(f"../plots_{file_num}/alignment_check.png")

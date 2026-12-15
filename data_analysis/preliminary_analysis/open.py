@@ -1,7 +1,11 @@
 import ROOT
+# make data_analysis/ importable (paths.py, plotting_utils.py) from this subfolder
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from paths import data_file
 
-f = ROOT.TFile.Open(f"../data/recoDataSimple_{sys.argv[1]}_xtalMerging.root")
+f = ROOT.TFile.Open(data_file(sys.argv[1]))
 
 if not f or f.IsZombie():
     print("Error: file has not opened correctly.")

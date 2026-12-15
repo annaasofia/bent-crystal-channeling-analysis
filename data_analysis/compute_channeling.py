@@ -7,6 +7,7 @@ from array import array
 import matplotlib.pyplot as plt
 import channeling_functions as chfun
 import plotting_utils as pu
+from paths import data_file, plot_dir
 
 ROOT.ROOT.EnableImplicitMT() 
 ROOT.gStyle.SetOptStat(0)
@@ -16,11 +17,10 @@ def main():
 
     file = int(sys.argv[1]) if len(sys.argv) > 1 else 8430
     parameters = chfun.get_run_parameters(file)
-    filename = "data/recoDataSimple_" + str(file) + "_xtalMerging.root"
+    filename = data_file(file)
 
     # global PLOT_DIR
-    PLOT_DIR = f"./plots/plots_{file}_py"
-    os.makedirs(PLOT_DIR, exist_ok=True)
+    PLOT_DIR = plot_dir(file, "py")
     chfun.PLOT_DIR = PLOT_DIR
 
     df = ROOT.RDataFrame("simpleEvent", filename)

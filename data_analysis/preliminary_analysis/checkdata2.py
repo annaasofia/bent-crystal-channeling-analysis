@@ -1,9 +1,14 @@
 import ROOT
+# make data_analysis/ importable (paths.py, plotting_utils.py) from this subfolder
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from paths import data_file
 
 ROOT.ROOT.EnableImplicitMT() 
 
 file = 8656
-filename = "../data/recoDataSimple_" + str(file) + "_xtalMerging.root"
+filename = data_file(file)
 df = ROOT.RDataFrame("simpleEvent", filename)
 
 ROOT.gStyle.SetOptStat(111111)

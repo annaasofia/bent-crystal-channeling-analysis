@@ -58,13 +58,13 @@ Paths are relative to the repository root `~/tesi/`, a git repository on Anna So
 
 | Path | Content |
 |---|---|
-| `recoDataSimple/data/` | the 5 reconstructed ROOT files `recoDataSimple_<run>_xtalMerging.root` (original source: [CERNBox, P. Hermes](https://cernbox.cern.ch/files/spaces/eos/user/p/pahermes/018_crystals/260701_Anna_Background_Infos/)) |
-| [recoDataSimple/compute_edges1.py](../../recoDataSimple/compute_edges1.py) | crystal edges from the channeled particles (sliding window). The run is hard-coded (`file = 8430`, line 48) |
-| [recoDataSimple/compute_edges2.py](../../recoDataSimple/compute_edges2.py) | edges and MCS from the scattering method (`python compute_edges2.py <run>`) |
-| [recoDataSimple/compute_channeling.py](../../recoDataSimple/compute_channeling.py) | torsion map, Lindhard cut, efficiency and systematics (`python compute_channeling.py <run>`) |
-| [recoDataSimple/channeling_functions.py](../../recoDataSimple/channeling_functions.py), [plotting_utils.py](../../recoDataSimple/plotting_utils.py) | shared functions |
-| `recoDataSimple/preliminary_analysis/` | first-look scripts: `open.py`, `open_as_df.py`, `checkdata1/2.py`, `check_alignment_detectors.py`, `compare_histo.py`, `count_rate.py` |
-| `recoDataSimple/plots/plots_<run>_{py,edges1,edges2}/` | output plots (the `_old` folders are earlier versions) |
+| `data_analysis/data/` | the 5 reconstructed ROOT files `recoDataSimple_<run>_xtalMerging.root` (original source: [CERNBox, P. Hermes](https://cernbox.cern.ch/files/spaces/eos/user/p/pahermes/018_crystals/260701_Anna_Background_Infos/)) |
+| [data_analysis/compute_edges1.py](../../data_analysis/compute_edges1.py) | crystal edges from the channeled particles (sliding window). The run is hard-coded (`file = 8430`, line 49) |
+| [data_analysis/compute_edges2.py](../../data_analysis/compute_edges2.py) | edges and MCS from the scattering method (`python compute_edges2.py <run>`) |
+| [data_analysis/compute_channeling.py](../../data_analysis/compute_channeling.py) | torsion map, Lindhard cut, efficiency and systematics (`python compute_channeling.py <run>`) |
+| [data_analysis/channeling_functions.py](../../data_analysis/channeling_functions.py), [plotting_utils.py](../../data_analysis/plotting_utils.py) | shared functions |
+| `data_analysis/preliminary_analysis/` | first-look scripts: `open.py`, `open_as_df.py`, `checkdata1/2.py`, `check_alignment_detectors.py`, `compare_histo.py`, `count_rate.py` |
+| `data_analysis/plots/plots_<run>_{py,edges1,edges2}/` | output plots (earlier `_old`/`_debug` versions are no longer tracked by git) |
 | `simulation/bdsim_shortcrystal/`, `bdsim_longcrystal/` | BDSIM-Link simulations (`run_simulation.py`, `plot_simulation.py`, `trackerInterface.gmad`) |
 | `simulation/xcoll_shortcrystal/`, `xcoll_longcrystal/` | Xsuite/Xcoll simulations |
 | `simulation/twocryst_TCCP/`, `twocryst_TCCPA/` | TWOCRYST crystals: `eff_vs_radius/`, `eff_vs_length/`, `eff_vs_smear/` |
@@ -80,10 +80,10 @@ Paths are relative to the repository root `~/tesi/`, a git repository on Anna So
 ## A.5 How to rerun
 
 ```bash
-# data analysis (from recoDataSimple/)
+# data analysis (from data_analysis/)
 for v in 8430 8431 8650 8655 8656; do python compute_channeling.py "$v"; done
 for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
-# compute_edges1.py: change `file = ...` at line 48, then run it
+# compute_edges1.py: change `file = ...` at line 49, then run it
 ```
 - Local BDSIM simulation: see [week 7](#simulation).
 - BDSIM build and condor submission on lxplus: see [week 12](#simulation-for-the-long-crystal-bdsim-on-lxplus) and [submit jobs](#submit-the-jobs-on-the-cluster).
@@ -182,7 +182,7 @@ Full list in [bibliography.md](../references/bibliography.md).
 
 ### Looking at data structure
 Data to look at:
-[recoDataSimple_8430_xtalMerging.root](https://cernbox.cern.ch/files/spaces/eos/user/p/pahermes/018_crystals/260701_Anna_Background_Infos/recoDataSimple_8430_xtalMerging.root) (local copies of all runs in `recoDataSimple/data/`):
+[recoDataSimple_8430_xtalMerging.root](https://cernbox.cern.ch/files/spaces/eos/user/p/pahermes/018_crystals/260701_Anna_Background_Infos/recoDataSimple_8430_xtalMerging.root) (local copies of all runs in `data_analysis/data/`):
 - 1 tree (`simpleEvent`), 1 entry = 1 event (1 particle crossing the telescope)
 - 9 branches (`/I` = integer, `/D` = double):
 
@@ -190,7 +190,7 @@ Data to look at:
 |---|---|---|---|
 | `Time`, `Date` | `Char_t` strings | – | time and date of the event (to read them: `simpleEvent->Scan("Time:Date")` in the ROOT terminal) |
 | `Event` | `run`, `evtnum`, `nuclear`, `nuclearRaw` (`/I`) | – | run number, event number, nuclear interaction flags |
-| `GonioPos` | `x`, `y`, `z` (`/D`) | raw goniometer readout (unit not given in the file) | goniometer position, constant within a run (checked with [checkdata1.py](../../recoDataSimple/preliminary_analysis/checkdata1.py)) |
+| `GonioPos` | `x`, `y`, `z` (`/D`) | raw goniometer readout (unit not given in the file) | goniometer position, constant within a run (checked with [checkdata1.py](../../data_analysis/preliminary_analysis/checkdata1.py)) |
 | `MultiHits` | `p_nHits[6]` (`/I`) | – | number of hits on each of the 6 tracking planes |
 | | `thetaIn_x`, `thetaIn_y`, `thetaInErr_x`, `thetaInErr_y` (`/D`) | rad | incoming angle and its error |
 | | `d0_x`, `d0_y`, `d0Err_x`, `d0Err_y` (`/D`) | mm | incoming impact position and its error |
@@ -209,7 +209,7 @@ Notes:
 - the positions are stored in **mm** and refer to the crystal plane ($z=0$), so `d0` is the entry point and `d0Out` the exit point of the particle on the crystal;
 - the $\chi^2$ values are $\sim 10^{-24}$, i.e. numerically zero: with only two planes per arm the straight line passes exactly through both hits, so the $\chi^2$ cannot be used as a quality cut.
 
-$\to$ code to open them: [open.py](../../recoDataSimple/preliminary_analysis/open.py) (lists branches and leaves) or [open_as_df.py](../../recoDataSimple/preliminary_analysis/open_as_df.py) (`RDataFrame`), both run as `python open.py <run>` from `preliminary_analysis/`
+$\to$ code to open them: [open.py](../../data_analysis/preliminary_analysis/open.py) (lists branches and leaves) or [open_as_df.py](../../data_analysis/preliminary_analysis/open_as_df.py) (`RDataFrame`), both run as `python open.py <run>` from `preliminary_analysis/`
 
 or from the ROOT terminal:
 ```
@@ -261,7 +261,7 @@ df = df.Define("thetaIn_x",  "Tracks.thetaIn_x  * 1e6") \
 - each angle comes from two hits on two planes at distance $L$: $\theta=\frac{x_2-x_1}{L}$, so $\sigma_\theta=\frac{\sqrt{2}\,\sigma_x}{L}$ (this is why the downstream arm, with a shorter $L$, gives a coarser position, see [week 5](#open-points-and-checks));
 - the same is done along $y$ (`thetaIn_y`, `thetaOut_y`), where there is no channeling deflection.
 
-**Typical plots** (see [checkdata2.py](../../recoDataSimple/preliminary_analysis/checkdata2.py)):
+**Typical plots** (see [checkdata2.py](../../data_analysis/preliminary_analysis/checkdata2.py)):
 ```python
 h = df.Histo1D(("h_dtheta", ";#Delta#theta_{x} [#murad];events", 1000, -200, 6500), "Deltatheta_x")
 h2 = df.Histo2D(("h_acc", ";#theta_{in,x} [#murad];#Delta#theta_{x} [#murad]",
@@ -288,11 +288,11 @@ First checks:
 - $\Delta\theta_x=\theta_{out}-\theta_{in}$ of `singleTrackEvent` (peaks expected at 0 and at $\theta_b$)
 - crystal acceptance: $\Delta\theta_x$ vs $\theta_{in,x}$
 
-From [checkdata2.py](../../recoDataSimple/preliminary_analysis/checkdata2.py):
+From [checkdata2.py](../../data_analysis/preliminary_analysis/checkdata2.py):
 ![Preliminary data checks](image.png)
 
 Next checks (all done):
-- check with [checkdata1.py](../../recoDataSimple/preliminary_analysis/checkdata1.py) that the goniometer position ($x,y,z$) does not change within a run $\to$ confirmed
+- check with [checkdata1.py](../../data_analysis/preliminary_analysis/checkdata1.py) that the goniometer position ($x,y,z$) does not change within a run $\to$ confirmed
 - check `SingleTrack` and `MultiHit` $\to$ both are 0 or 1 and match in every run
 - compare the crystal parameters in the [article](../references/s10052-025-15092-y.pdf) with ours:
 
@@ -313,7 +313,7 @@ $$\epsilon_{ch}=\frac{N_{ch}}{N_{tot}}\cdot 100$$
 
 Planned steps (implemented in weeks 3–4):
 - **Center the angle and choose $\theta_0$ for the torsion correction $\tau_y$.** $\tau_y$ is the variation of the crystal plane orientation along the direction perpendicular to the bending plane ($y$, while bending is along $x$), and it must be accounted for. The crystallographic planes have different orientations across the crystal front surface, and this changes the angular range in which particles can be channeled. So the cut at $\pm \theta_L/2$ may not be centred on zero: it needs a correction parameter $\theta_0 = \theta_0 (y)$.
-    - [compute_edges1.py](../../recoDataSimple/compute_edges1.py) treats the crystal as ideal and finds a single global $\theta_{optimal}$ from the peak of the angular scan, i.e. the $\theta_0$ that maximizes the efficiency.
+    - [compute_edges1.py](../../data_analysis/compute_edges1.py) treats the crystal as ideal and finds a single global $\theta_{optimal}$ from the peak of the angular scan, i.e. the $\theta_0$ that maximizes the efficiency.
     - The article instead divides the beam spot (`d0_x` vs `d0_y`) into a checkerboard grid. In each square it performs an angular scan and finds the local peak angle $\theta_0$, then corrects each particle by subtracting the local $\theta_0$. $\to$ this is the method adopted ([week 3](#measure-the-torsion-correction)).
 - **$N_{tot}$:** keep the events that have a single track, that actually entered the crystal, and that have an angle within $\pm\frac{1}{2}\theta_L$, i.e. $|\theta_{in,x}-\theta_0|\leq\frac{1}{2}\theta_L$.
     - Spatial filter (did the particle enter the crystal, width $\times$ length?): look at `d0` and `d0Out` in $x$ and $y$, both for all events and for the channeled ones ($\Delta\theta_x\gtrsim 5850\,\mu$rad, i.e. $\mu-4\sigma$ from a preliminary fit). The `d0Out` of the channeled events forms an almost perfect rectangle. A sliding window that maximizes the integral gives the crystal position with respect to the beam.
@@ -324,7 +324,7 @@ Planned steps (implemented in weeks 3–4):
 ## WEEK 3
 
 ### Measure the torsion correction
-Checkerboard grid search (1 mm $\times$ 1 mm) for the torsion correction (see [week 2](#measure-the-channeling-efficiency)) $\to$ [compute_channeling.py](../../recoDataSimple/compute_channeling.py):
+Checkerboard grid search (1 mm $\times$ 1 mm) for the torsion correction (see [week 2](#measure-the-channeling-efficiency)) $\to$ [compute_channeling.py](../../data_analysis/compute_channeling.py):
 - in every small square of the $xy$ beam distribution, find the $\theta_{x,in}$ that maximizes the efficiency with the $\frac{1}{2}\theta_L$ cut
 - build a 2D torsion map ($x$, $y$, angle shift). Fit these values over the whole crystal surface to get a continuous map: $z=p_0+p_1 x + p_2 y + p_3 y^2$, where $p_0$ is $\theta_{baseline}$, $p_1$ is $\tau_x$ and $p_2$ is $\tau_y$. The fit gives an average torsion along $y$, while the torsion along $x$ is negligible ($\tau_x\sim 0$).
 - the cut becomes $|\theta_{in,x}-(\theta_{0,center}+\tau_y\cdot d0_y)|\leq\frac{1}{2}\theta_L$. It accepts only the particles whose entry angle $\theta_{in}$ is at most $\theta_L/2$ away from the optimal local angle of the crystal plane at height $y$ ($\theta_{off} + \tau_y \cdot y$). This way the cut accounts for both the goniometer offset ($\theta_{off}$) and the twist ($\tau_y$) at the same time.
@@ -334,7 +334,7 @@ Checkerboard grid search (1 mm $\times$ 1 mm) for the torsion correction (see [w
 ## WEEK 4
 
 ### Calibrate the detectors and alignment check
-Detectors checked with [check_alignment_detectors.py](../../recoDataSimple/preliminary_analysis/check_alignment_detectors.py):
+Detectors checked with [check_alignment_detectors.py](../../data_analysis/preliminary_analysis/check_alignment_detectors.py):
 1. histograms in $x$ and $y$ of $d0_{out} - d0_{in}$: if the offset is smaller than $\sim 1–2\,\sigma$ of its own fit error, treat it as statistically consistent with zero;
 2. linear fit of $d0_{in}$ vs $d0_{out}$: the slope should be $\sim 1$, which confirms that there is no rotation and no scale mismatch between the two detector planes;
 3. skewness of the distribution (asymmetry around its mean), to rule out an asymmetric tail or a contaminating subpopulation.
@@ -360,7 +360,7 @@ We can compute the $x$ shift of channeled particles precisely:
 - with $\cos\theta=1-\theta^2/2$ (small angles)
 - we obtain $\Delta x = \frac{L\cdot\theta}{2}$
 
-Edges from [compute_edges1.py](../../recoDataSimple/compute_edges1.py) (channeling method):
+Edges from [compute_edges1.py](../../data_analysis/compute_edges1.py) (channeling method):
 
 | **run** | **$x_{min}$** | **$x_{max}$** | **$y_{min}$** | **$y_{max}$** |
 |-|-|-|-|-|
@@ -427,7 +427,7 @@ Final results:
 - torsion-map grid range: along $y$, use $\mu\pm 3 \sigma$ of the beam or the quantiles (which do not assume Gaussian tails). It should be a separate, narrower range that follows where the beam actually has statistics
 - restricting the spatial-cut window too loses statistics. The data outside it are still used for the efficiency calculation, even if not for the fit
 
-**Run 8650** $\to$ compared in [compare_histo.py](../../recoDataSimple/preliminary_analysis/compare_histo.py):
+**Run 8650** $\to$ compared in [compare_histo.py](../../data_analysis/preliminary_analysis/compare_histo.py):
 - Luigi and Melanie reported problems during data taking, including with one magnet. The run was taken at 150 GeV/c, and because of a beamline hardware constraint the current was also lowered (otherwise the particles would not follow the intended trajectory)
 - wider critical angle
 - wider channeling peak, because lower-momentum particles get kicked around more (MCS scales as $1/p$)
@@ -492,9 +492,9 @@ $\theta_0=66.5 \,\mu\text{rad}$
 
 ### Measuring multiple coulomb scattering
 
-$\to$ implemented in [compute_edges2.py](../../recoDataSimple/compute_edges2.py). This method is independent of the channeling efficiency and of the torsion.
+$\to$ implemented in [compute_edges2.py](../../data_analysis/compute_edges2.py). This method is independent of the channeling efficiency and of the torsion.
 
-The current method ([compute_edges1.py](../../recoDataSimple/compute_edges1.py)) finds the crystal edges by isolating the channeled particles and using their impact positions: the densest region is taken as the crystal footprint. But this uses only the channeled fraction, ~20% of the particles that actually crossed the crystal. Luigi suggested a method that does not rely on channeling at all: every particle that physically traverses the crystal picks up extra multiple Coulomb scattering that a particle passing beside the crystal does not.
+The current method ([compute_edges1.py](../../data_analysis/compute_edges1.py)) finds the crystal edges by isolating the channeled particles and using their impact positions: the densest region is taken as the crystal footprint. But this uses only the channeled fraction, ~20% of the particles that actually crossed the crystal. Luigi suggested a method that does not rely on channeling at all: every particle that physically traverses the crystal picks up extra multiple Coulomb scattering that a particle passing beside the crystal does not.
 
 - in small $(x,y)$ bins across the beam spot, compute the width (Gaussian sigma or RMS) of the outgoing angular distribution $\Delta\theta_x$ (or $\theta_{out}$), instead of the position of the channeled peak
 - $\Delta\theta_x$ is taken only in a range of $\pm 150\,\mu\text{rad}$, to exclude channeled particles. MCS is a purely statistical process, described by a Gaussian around zero.
@@ -525,17 +525,17 @@ RESULTS (first version):
     - $d_{in,x}$ and $d_{in,y}$: $\sim0.105473\text{ mm}$ for 8430/8431 and $\sim0.115547\text{ mm}$ for 8650/8655/8656
     - $d_{out,x}$ and $d_{out,y}$: $\sim0.093297\text{ mm}$ for 8430/8431 and $\sim0.111709\text{ mm}$ for 8650/8655/8656
 
-In [`compute_edges1.py`](../../recoDataSimple/compute_edges1.py):
+In [`compute_edges1.py`](../../data_analysis/compute_edges1.py):
 - add in quadrature the `d0` errors (tracker resolution on the coordinates) and the uncertainty due to the binning choice
 - no error from fitting
 
-In [`compute_edges2.py`](../../recoDataSimple/compute_edges2.py):
+In [`compute_edges2.py`](../../data_analysis/compute_edges2.py):
 - resolution subtraction: the MCS width is a convolution of physics and tracker resolution, and the resolution adds in quadrature to a Gaussian width, not linearly
 - the transition parameter (parameter 4 of the erf fit) is where the d0 resolution shows up in the edge finding. It is already fitted from the data, but it can be cross-checked: if the fitted transition is clearly larger than the mean resolution, there is real edge roughness beyond pure detector blur.
     - the fitted transition along x is $\sim 0.092$ mm and the resolution is $0.105$ mm, so the edge is as sharp as the tracker resolution allows (good sign)
 - systematic smearing: quantify how much the cuts are affected by the finite d0 and theta resolution
 
-In [`compute_channeling.py`](../../recoDataSimple/compute_channeling.py):
+In [`compute_channeling.py`](../../data_analysis/compute_channeling.py):
 - error on the Lindhard cut: cut at $\theta_L/2\,\pm$ a variation instead of exactly $\theta_L/2$, to get an additional systematic error for theta
 
 ### Computing efficiency errors
@@ -632,7 +632,7 @@ The folder [simulation/bdsim_shortcrystal](../../simulation/bdsim_shortcrystal/)
 
 ### Find the crystal edges: scattering method
 
-Results from [compute_edges2.py](../../recoDataSimple/compute_edges2.py) (final numbers in [week 13](#mcs-final-results)):
+Results from [compute_edges2.py](../../data_analysis/compute_edges2.py) (final numbers in [week 13](#mcs-final-results)):
 
 $\theta_{MCS} = \sqrt{\sigma_{high}^2-\sigma_{bsl}^2} = \sqrt{(\sigma_{bsl} + \sigma_{jump})^2-\sigma_{bsl}^2}$
 *but the jump $(\sigma_{high} - \sigma_{bsl})$ looks more compatible with $\theta_{mcs}^{th}$*

@@ -1,9 +1,13 @@
 import ROOT
+# make data_analysis/ importable (paths.py, plotting_utils.py) from this subfolder
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from paths import data_file
 
 
 try:
-    df = ROOT.RDataFrame("simpleEvent", f"../data/recoDataSimple_{sys.argv[1]}_xtalMerging.root")
+    df = ROOT.RDataFrame("simpleEvent", data_file(sys.argv[1]))
     count = df.Count().GetValue()
     print(f"Dataset has {count} events.")
     df_clean = df.Filter("SingleTrack == 1")
