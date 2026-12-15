@@ -14,7 +14,6 @@ from selection import load_run
 cmap_white_bg = white_bg_cmap("plasma")
 
 
-# file = 8430
 file = int(sys.argv[1]) if len(sys.argv) > 1 else 8430
 
 PLOT_DIR = plot_dir(file, "edges2")
@@ -30,10 +29,12 @@ parameters = run_config.get_run_parameters(file, df_phys)
 theta_L = parameters["theta_L"]
 df_filtered = df_phys.Filter(f"abs(thetaIn_x) < {theta_L/2}")
 
-datasets_debug = {
-    # "filtered": df_filtered,
-    "unfiltered": df_phys
-}
+# diagnostic slice grids: all single-track events; set DEBUG_LINDHARD_FILTERED = True to
+# also make them for events inside the Lindhard window (|theta_in,x| < theta_L/2)
+DEBUG_LINDHARD_FILTERED = False
+datasets_debug = {"unfiltered": df_phys}
+if DEBUG_LINDHARD_FILTERED:
+    datasets_debug["filtered"] = df_filtered
 
 print("="*50)
 
@@ -80,9 +81,6 @@ def extract_widths_from_h2(h2_lazy, range_fit_gaus=fit_range, min_entries=minimu
         if (f.GetParError(2) / f.GetParameter(2)) > 0.1:
             continue
 
-        # f = ROOT.TF1(f"f_{h2v.GetName()}_{ix}", "gaus", -range_fit_gaus, range_fit_gaus)
-        # f.SetParameters(h1.GetMaximum(), h1.GetMean(), max(h1.GetRMS(), 5.0))
-        # h1.Fit(f, "RQ0")
  
         centers.append(h2v.GetXaxis().GetBinCenter(ix))
         sigmas.append(f.GetParameter(2))
@@ -162,14 +160,14 @@ def fit_step_edges(centers, sigmas, sigma_errs, edge_lo_guess, edge_hi_guess, ba
 
     gr = ROOT.TGraphErrors(n, array('d', centers), array('d', sigmas), array('d', [0.0] * n), array('d', sigma_errs))
  
-    # 1. Rilevamento Intelligente: Guardiamo i dati per capire la forma
+    # initial guesses from the shape of the data
     mid_val = sigmas[n // 2] # Valore al centro
     edge_val = (sigmas[0] + sigmas[-1]) / 2.0 # Valore medio ai bordi esterni
  
     if baseline_guess is None:
         baseline_guess = edge_val
     if amplitude_guess is None:
-        # Se è una buca (mid_val < edge_val), l'ampiezza diventa automaticamente negativa!
+        # a dip (mid_val < edge_val) automatically gives a negative amplitude
         amplitude_guess = mid_val - edge_val 
  
     f = ROOT.TF1("f_step_edges", "[0] + [1]*0.5*(TMath::Erf((x-[2])/[4]) - TMath::Erf((x-[3])/[4]))", min(centers), max(centers))
@@ -183,7 +181,7 @@ def fit_step_edges(centers, sigmas, sigma_errs, edge_lo_guess, edge_hi_guess, ba
     edge_lo_err = f.GetParError(2)
     edge_hi_err = f.GetParError(3)
  
-    # Se il fit si è "girato", rimettiamo i bordi nell'ordine giusto (minore, maggiore)
+    # if the fit swapped the two edges, put them back in order (lower, upper)
     if edge_lo > edge_hi:
         edge_lo, edge_hi = edge_hi, edge_lo
         edge_lo_err, edge_hi_err = edge_hi_err, edge_lo_err
@@ -239,26 +237,10 @@ def fit_four_step_edges(centers, sigmas, sigma_errs,
     return edges, levels, f, gr
 
  
-# # y edges (scan y, using the full x range -- or restrict to rough x window from the old method / previous run)
-# h2_y = book_scan_histogram(df_phys, "Tracks.d0Out_y", "Deltatheta_y", scan_min=-15, scan_max=9, n_bins=150, slice_var="Tracks.d0_x", slice_min=-1.5, slice_max=1.5) # 0.01 mm precision
-# y_centers, y_sigmas, y_sigma_errs, y_entries = extract_widths_from_h2(h2_y)
-# y_edges, y_levels, f_y, gr_y = fit_four_step_edges(y_centers, y_sigmas, y_sigma_errs, e1_guess=-11.5, e2_guess=-6.0, e3_guess=7.0, e4_guess=8.5)
  
-# # x edges (scan x, restricted to the just-found y window)
-# h2_x = book_scan_histogram(df_phys, "Tracks.d0Out_x", "Deltatheta_x", scan_min=-3, scan_max=4, n_bins=140, slice_var="Tracks.d0_y", slice_min=y_edges["e2"][0], slice_max=y_edges["e3"][0])
-# x_centers, x_sigmas, x_sigma_errs, _ = extract_widths_from_h2(h2_x)
-# x_lo, x_hi, x_lo_err, x_hi_err, f_x, gr_x = fit_step_edges(x_centers, x_sigmas, x_sigma_errs, edge_lo_guess=-1.0, edge_hi_guess=1.0, transition_guess=0.02)
 
-# h2_y = book_scan_histogram(df_phys, "Tracks.d0Out_y", "Deltatheta_y", scan_min=-15, scan_max=9, n_bins=150, slice_var="Tracks.d0_x", slice_min=x_lo, slice_max=x_hi)
-# y_centers, y_sigmas, y_sigma_errs, _ = extract_widths_from_h2(h2_y)
-# y_edges, y_levels, f_y, gr_y = fit_four_step_edges(y_centers, y_sigmas, y_sigma_errs, e1_guess=y_edges["e1"][0], e2_guess=y_edges["e2"][0], e3_guess=y_edges["e3"][0], e4_guess=y_edges["e4"][0])
 
-# h2_x = book_scan_histogram(df_phys, "Tracks.d0Out_x", "Deltatheta_x", scan_min=-3, scan_max=4, n_bins=140, slice_var="Tracks.d0_y", slice_min=y_edges["e2"][0], slice_max=y_edges["e3"][0])
-# x_centers, x_sigmas, x_sigma_errs, _ = extract_widths_from_h2(h2_x)
-# x_lo, x_hi, x_lo_err, x_hi_err, f_x, gr_x = fit_step_edges(x_centers, x_sigmas, x_sigma_errs, edge_lo_guess=-1.0, edge_hi_guess=1.0, transition_guess=0.02)
 
-# y_lo, y_lo_err = y_edges["e2"]
-# y_hi, y_hi_err = y_edges["e3"]
 
 # ===================== DIAGNOSTIC: filtered vs unfiltered slice grids =====================
 for label, current_df in datasets_debug.items():
@@ -428,7 +410,7 @@ if theta_clamp_y > 0:
     deriv_bsl_y_clamp = sigma_bsl_y / theta_clamp_y
     err_theta_clamp_y = math.sqrt((deriv_clamp_y * err_clamp_y)**2 + (deriv_bsl_y_clamp * err_bsl_y)**2)
 
-# we are comapring the fitted erf transition point with the mean of the d0Err_x/y distributions, which is a good sanity check
+# we are comparing the fitted erf transition point with the mean of the d0Err_x/y distributions, which is a good sanity check
 mean_d0err_x = df_phys.Mean("Tracks.d0Err_x").GetValue()
 mean_d0err_y = df_phys.Mean("Tracks.d0Err_y").GetValue()
 
@@ -438,7 +420,6 @@ print("="*50)
 
 print("x:")
 print(f"\tbaseline sigma x  = {sigma_bsl_x:.2f} ± {f_x.GetParError(0):.2f} urad")
-# print(f"\tjump sigma x      = {sigma_jump_x:.2f} ± {f_x.GetParError(1):.2f} urad")
 print(f"\tsigma mcs x = {theta_crystal_x:.2f} ± {err_theta_crystal_x:.2f} urad")
 print('='*50)
 print("y:")
@@ -499,18 +480,12 @@ print(f"\tx = [{x_lo:.4f} ± {x_lo_err:.4f}, {x_hi:.4f} ± {x_hi_err:.4f}] mm  (
 print(f"\ty = [{y_lo:.4f} ± {y_lo_err:.4f}, {y_hi:.4f} ± {y_hi_err:.4f}] mm  (width = {y_hi - y_lo:.4f} ± {pow(y_lo_err*y_lo_err + y_hi_err*y_hi_err,0.5):.4f} mm)")
 print(f"\ty clamp position = {y_edges['e1'][0]:.4f} ± {y_edges['e1'][1]:.4f} mm")
 
-# Plot della mappa 2D Posizione x/y vs deflessione 
-# c_2d_y = ROOT.TCanvas("c_2d_y", "Position Y vs Deflection", 900, 600)
+# 2D maps: position x/y vs deflection
 h2_y_val = h2_y.GetValue()
 h2_y_val.SetTitle("Posizione Y vs Deflessione #Delta#theta_{y}; y [mm]; #Delta#theta_{x} [#murad]")
-# h2_y_val.Draw("colz")
-# c_2d_y.Update()
 
-# c_2d_x = ROOT.TCanvas("c_2d_x", "Position X vs Deflection", 900, 600)
 h2_x_val = h2_x.GetValue()
 h2_x_val.SetTitle("Posizione X vs Deflessione #Delta#theta_{x}; x [mm]; #Delta#theta_{x} [#murad]")
-# h2_x_val.Draw("colz")
-# c_2d_x.Update()
 
 # Example slices along y, placed from the fitted edges:
 #   inside  = centre of the crystal (e2..e3)
@@ -520,14 +495,14 @@ bin_dentro = h2_y_val.GetXaxis().FindBin((y_lo + y_hi) / 2.0)
 bin_clamp = h2_y_val.GetXaxis().FindBin((y_edges["e1"][0] + y_edges["e2"][0]) / 2.0)
 bin_fuori = h2_y_val.GetXaxis().FindBin(y_edges["e1"][0] - 1.0)
 
-# Estraiamo gli istogrammi 1D
+# 1D projections
 h1_dentro = h2_y_val.ProjectionY("h1_dentro", bin_dentro, bin_dentro); h1_dentro.Rebin(3)
 h1_clamp = h2_y_val.ProjectionY("h1_clamp", bin_clamp, bin_clamp)
 clamp_rebin_factor = 10  # 300 bins (1 urad/bin) -> 30 bins (10 urad/bin); must divide n_dtheta_bins evenly
 h1_clamp.Rebin(clamp_rebin_factor)
 h1_fuori = h2_y_val.ProjectionY("h1_fuori", bin_fuori, bin_fuori); h1_fuori.Rebin(3)
 
-# Fit gaussiano sulle 3 fette (dentro/clamp/fuori) -- fit resta in ROOT come sempre
+# Gaussian fit of the 3 slices (inside / clamp / outside)
 f_in = ROOT.TF1("f_in", "gaus", -fit_range, fit_range)
 h1_dentro.Fit(f_in, "RQ0")
 
@@ -562,11 +537,11 @@ fig_out = plot_histo1d(
 bin_dentro_x = h2_x_val.GetXaxis().FindBin((x_lo + x_hi) / 2.0)
 bin_fuori_x  = h2_x_val.GetXaxis().FindBin(x_lo - 1.0)
 
-# Estraiamo gli istogrammi 1D
+# 1D projections
 h1_dentro_x = h2_x_val.ProjectionY("h1_dentro_x", bin_dentro_x, bin_dentro_x); h1_dentro_x.Rebin(3)
 h1_fuori_x  = h2_x_val.ProjectionY("h1_fuori_x", bin_fuori_x, bin_fuori_x); h1_fuori_x.Rebin(3)
 
-# Fit gaussiano sulle 2 fette lungo x (dentro/fuori)
+# Gaussian fit of the 2 slices along x (inside / outside)
 f_in_x = ROOT.TF1("f_in_x", "gaus", -fit_range, fit_range)
 h1_dentro_x.Fit(f_in_x, "RQ0")
 

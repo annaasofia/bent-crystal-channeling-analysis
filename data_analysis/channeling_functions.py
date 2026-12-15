@@ -15,6 +15,7 @@ ROOT.gStyle.SetLabelSize(0.04, "xyz")  # Numeri assi
 ROOT.gStyle.SetTextSize(0.05)          # Testo generale
 
 PLOT_DIR = "plots"
+MAKE_EXTRA_PLOTS = False   # set by compute_channeling.py: optional diagnostic plots
 
 # colours of the channeling plots: viridis (style and palettes in plotting_utils.py)
 cmap_white_bg = pu.white_bg_cmap("viridis")
@@ -352,7 +353,7 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
         fit_parameters = [fit_mean, fit_mean_error, fit_sigma, fit_sigma_error]
         
         bin_min = h_cut_value.FindBin(fit_mean - n_sigma_low * fit_sigma)
-        # bin_max = h_cut_value.FindBin(parameters["max_value"])
+        # integration window: fit_mean +- n_sigma_low * fit_sigma
         bin_max = h_cut_value.FindBin(fit_mean + n_sigma_low * fit_sigma)
         N_ch = h_cut_value.Integral(bin_min, bin_max)
         
@@ -391,45 +392,8 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
             x_in=arr["x_in_save"],   y_in=arr["y_in_save"],
             x_out=arr["x_out_save"], y_out=arr["y_out_save"])
 
-        # x_split_1 = 200
-        # x_split_2 = 5945.4
-        # h_left = h_cut_value.Clone(f"h_left_{tag}")
-        # h_center = h_cut_value.Clone(f"h_center_{tag}")
-        # h_right = h_cut_value.Clone(f"h_right_{tag}")
-        # for i in range(1, h_cut_value.GetNbinsX() + 1):
-        #     x_val = h_cut_value.GetBinCenter(i)
-        #     if x_val < x_split_1:
-        #         h_center.SetBinContent(i, 0); h_center.SetBinError(i, 0)
-        #         h_right.SetBinContent(i, 0); h_right.SetBinError(i, 0)
-        #     elif x_val <= x_split_2:
-        #         h_left.SetBinContent(i, 0); h_left.SetBinError(i, 0)
-        #         h_right.SetBinContent(i, 0); h_right.SetBinError(i, 0)
-        #     else:
-        #         h_left.SetBinContent(i, 0); h_left.SetBinError(i, 0)
-        #         h_center.SetBinContent(i, 0); h_center.SetBinError(i, 0)
-
-        # ax = pu.plot_histo1d(h_left, xlabel=r"$\Delta\theta_x$ [$\mu$rad]",
-        #     ylabel="Events", logy=True, style="fill", color="#3b528b", alpha=1.0, 
-        #     title="Angular Deflection", data_label="Not channelled peak")
-        # pu.plot_histo1d(h_center, xlabel=r"$\Delta\theta_x$ [$\mu$rad]", ax=ax, style="fill", color="#5ec962", alpha=1.0, data_label="De-channelled plateau")
-        # pu.plot_histo1d(h_right, xlabel=r"$\Delta\theta_x$ [$\mu$rad]", ax=ax, style="fill", color="#cc4678", alpha=1.0, data_label="Channelled peak")
-        # ax.legend(loc='upper center', frameon=True)
-        # plt.savefig(f"{PLOT_DIR}/defl_logy_coloured.pdf", bbox_inches='tight')
-
-        # pu.plot_histo1d(h_cut_value, xlabel=r"$\Delta\theta_x$ [$\mu$rad]",
-        #     ylabel="Events", logy=True, style="fill", color="#5ec962", alpha=1.0,
-        #     title="Angular Deflection",
-        #     save=f"{PLOT_DIR}/defl_logy.pdf")
-    
-        # ax = pu.plot_histo1d(h_cut_value, fit_func=gaus_fit,
-        #     fit_range=(fit_min, fit_max) if N_tot > 0 else None,
-        #     xlabel=r"$\Delta\theta_x$ [$\mu$rad]", ylabel="Events", style="fill", color="#5ec962",
-        #     title="Angular Deflection (zoom)", alpha=1.0,
-        #     info_text=[f"$\\epsilon_{{ch}}$ = {eff_ch:.1f} $\\pm$ {eff_err:.1f} %",
-        #                 f"Fit mean: {fit_mean:.1f} $\\mu$rad"],
-        #     info_loc="upper right")
-                # plt.savefig(f"{PLOT_DIR}/defl_fit_zoom.pdf", bbox_inches='tight')
-        # plt.savefig(f"{PLOT_DIR}/defl_fit_zoom.png", bbox_inches='tight')
+        if MAKE_EXTRA_PLOTS:
+            plot_deflection_regions(h_cut_value, fit_mean, fit_sigma)
 
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(20,5))
 
@@ -469,6 +433,30 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
         plt.close(fig)
 
     return eff_ch, eff_err, fit_parameters, h_cut_value
+
+def plot_deflection_regions(h_defl, fit_mean, fit_sigma, amorphous_max=200.0, n_sigma=3.0):
+    """Delta theta_x (log scale) coloured by region: not channeled (< amorphous_max),
+    dechanneled plateau, channeled peak (> fit_mean - n_sigma * fit_sigma)."""
+    channeled_min = fit_mean - n_sigma * fit_sigma
+    h_left = h_defl.Clone("h_left_regions")
+    h_center = h_defl.Clone("h_center_regions")
+    h_right = h_defl.Clone("h_right_regions")
+    for i in range(1, h_defl.GetNbinsX() + 1):
+        x_val = h_defl.GetBinCenter(i)
+        keep = h_left if x_val < amorphous_max else (h_center if x_val <= channeled_min else h_right)
+        for h in (h_left, h_center, h_right):
+            if h is not keep:
+                h.SetBinContent(i, 0); h.SetBinError(i, 0)
+
+    ax = pu.plot_histo1d(h_left, xlabel=r"$\Delta\theta_x$ [$\mu$rad]",
+        ylabel="Events", logy=True, style="fill", color="#3b528b", alpha=1.0,
+        title="Angular Deflection", data_label="Not channelled peak")
+    pu.plot_histo1d(h_center, xlabel=r"$\Delta\theta_x$ [$\mu$rad]", ax=ax, style="fill", color="#5ec962", alpha=1.0, data_label="De-channelled plateau")
+    pu.plot_histo1d(h_right, xlabel=r"$\Delta\theta_x$ [$\mu$rad]", ax=ax, style="fill", color="#cc4678", alpha=1.0, data_label="Channelled peak")
+    ax.legend(loc='upper center', frameon=True)
+    plt.savefig(f"{PLOT_DIR}/defl_logy_coloured.pdf", bbox_inches='tight')
+    plt.savefig(f"{PLOT_DIR}/defl_logy_coloured.png", bbox_inches='tight')
+    plt.close()
 
 def plot_global_efficiency_curve(df, parameters, fit_params, rdf_surface_expr, tag="global_curve", label="final"):
 
@@ -531,21 +519,42 @@ def plot_global_efficiency_curve(df, parameters, fit_params, rdf_surface_expr, t
     compatibility = abs(mean)/mean_err
     
     ax = pu.plot_graph_with_fit(gr_eff, gaus_eff, fit_range=(theta_peak - 20, theta_peak + 20),
-        xlabel="Torsion-Corrected Incoming Angle [$\\mu$rad]",
-        # xlabel="Incoming Angle [$\\mu$rad]",
+        xlabel="Torsion-Corrected Incoming Angle [$\\mu$rad]" if rdf_surface_expr is not None else "Incoming Angle [$\\mu$rad]",
         ylabel="Channeling Efficiency [%]",
-        title="Global Angular Acceptance (Torsion Corrected)",
-        # title="Global Angular Acceptance",
-        # info_text=[#f"Max Global Efficiency = ({max_eff:.1f} $\\pm$ {max_eff_err:.1f}) %",
-        #             f"$\\mu$ = {mean:.3f} $\\pm$ {gaus_eff.GetParError(1):.3f} $\\mu$rad",
-        #             f"$\\sigma$ = {sigma:.3f} $\\pm$ {gaus_eff.GetParError(2):.3f}"],
+        title="Global Angular Acceptance (Torsion Corrected)" if rdf_surface_expr is not None else "Global Angular Acceptance",
         info_loc="upper left")
     ax.set_xlim(-80, 80)
     ax.axvspan(-0.5*parameters["theta_L"], 0.5*parameters["theta_L"], color="red", alpha=0.2, lw=1.5, ls="--")
     plt.savefig(f"{PLOT_DIR}/global_eff_curve_{label}.pdf", bbox_inches='tight')
     plt.savefig(f"{PLOT_DIR}/global_eff_curve_{label}.png", bbox_inches='tight')
 
-    # return max_eff, max_eff_err
+
+# Gaussian fit (mean, sigma) of the incoming beam [x mm, y mm, theta_x urad, theta_y urad]
+# for each run, used to keep the beam core (+-5 sigma) before computing the covariance
+BEAM_FIT = {
+    8430: (np.array([-0.21,  0.60, -0.93,  6.56]), np.array([2.32, 2.40, 26.97, 41.09])),
+    8431: (np.array([-0.35,  0.66, -1.60,  7.95]), np.array([2.37, 2.40, 27.08, 41.02])),
+    8650: (np.array([-0.60,  0.55, -2.79,  5.64]), np.array([2.51, 2.62, 29.82, 44.30])),
+    8655: (np.array([-0.42, -0.02, -1.73, -1.51]), np.array([2.22, 2.53, 29.63, 43.59])),
+    8656: (np.array([-0.38, -0.04, -1.37, -1.24]), np.array([2.23, 2.53, 29.66, 43.58])),
+}
+
+def beam_covariance(df, run, n_sigma=5.0):
+    """Covariance matrix of the incoming beam (x, y, theta_x, theta_y) in the core
+    |v - mean| < n_sigma * sigma. Used as beam model in the simulations
+    (COV_LIST in simulation/*/simulation_functions.py)."""
+    data = df.AsNumpy(columns=["Tracks.d0_x", "Tracks.d0_y", "thetaIn_x", "thetaIn_y"])
+    data_matrix = np.vstack([np.asarray(data["Tracks.d0_x"]), np.asarray(data["Tracks.d0_y"]),
+                             np.asarray(data["thetaIn_x"]), np.asarray(data["thetaIn_y"])])
+    mu_fit, sig_fit = BEAM_FIT[run]
+    mask = np.all(np.abs(data_matrix.T - mu_fit) < n_sigma * sig_fit, axis=1)
+    data_cut = data_matrix[:, mask]
+    cov = np.cov(data_cut)
+    print(f"Beam core: fraction kept = {mask.mean():.4f}, n = {mask.sum()}")
+    print("sigma after cut:", np.sqrt(np.diag(cov)))
+    print("\nCorrelation matrix after cut:\n", np.corrcoef(data_cut))
+    print("\nCovariance matrix after cut:\n", cov)
+    return cov
 
 def plot_impact_vs_angle(df, parameters, axis="x", tag="nominal", xlim=None):
     # axis può essere "x" (d0_x) oppure "y" (d0_y)
@@ -718,13 +727,6 @@ def plot_deflection_map(df, parameters, x_min, x_max, y_min, y_max, nx_slices=5,
                          nx_slices, x_min, x_max, ny_slices, y_min, y_max)
 
     
-    # # 2. Mappa 2D vuota per ospitare il centro del fit (theta_b)
-    # h2_deflection_map = ROOT.TH2D(
-    #     f"h2_deflection_map_{tag}", 
-    #     "Deflection Map; x [mm]; y [mm]; #theta_{b} [#murad]", 
-    #     nx_slices, x_min, x_max, ny_slices, y_min, y_max
-    # )
-
     fit_lo = parameters["deflection_peak"] - 20
     fit_hi = parameters["deflection_peak"] + 100
     means, sigmas, weights = [], [], []
@@ -757,13 +759,6 @@ def plot_deflection_map(df, parameters, x_min, x_max, y_min, y_max, nx_slices=5,
                 save=f"{PLOT_DIR}/sigma_map.pdf",
                 show_values=True, value_fmt=".1f", value_fontsize=8)
                 
-    # pu.plot_histo2d(h2_deflection_map, 
-    #     xlabel="x [mm]", 
-    #     ylabel="y [mm]", 
-    #     zlabel=r"$\theta_b$ (Deflection Peak) [$\mu$rad]", 
-    #     title="Deflection Angle Map", cmap="viridis",
-    #     save=f"{PLOT_DIR}/deflection_map.pdf")
-
     # Does the spread of local centres explain the global width?
     m, s, w = map(np.array, (means, sigmas, weights))
     if len(m) > 1:
@@ -776,7 +771,6 @@ def plot_deflection_map(df, parameters, x_min, x_max, y_min, y_max, nx_slices=5,
               f"({len(m)} cells)")
         
     return h2_mean, h2_sigma
-    # return h2_deflection_map
 
 def find_best_theta_window(df, parameters, tag="nominal"):
     """Centre of the theta_L-wide window of incoming angle theta_in,x with the highest
@@ -889,43 +883,48 @@ def compute_nsigma_systematic(df_phys, parameters, fit_params, n_sigma_up=2.5, n
     print(f"\tsyst (n_sigma window): 2.5sigma={eff_up:.3f}%  3.5sigma={eff_down:.3f}%  -> +/-{syst:.3f}%")
     return syst
 
-def compute_efficiency_systematics(df_singletrack, df_phys, parameters, fit_params, fit_errors, x_min, x_max, y_min, y_max, rdf_surface_expr):
+def compute_efficiency_systematics(df_singletrack, df_phys, parameters, fit_params, fit_errors, x_min, x_max, y_min, y_max, rdf_surface_expr,
+                                   theta0_shift=False, theta_resolution=False, spatial_box=False, n_sigma_window=True):
+    """Light systematics (no torsion refit). Each one is switched on by its keyword."""
     nominal_kwargs = dict(x_bounds=(x_min, x_max), y_bounds=(y_min, y_max), surface_expr=rdf_surface_expr, halfwidth_shift=0.0)
 
     systematics = {}
 
     # --- 1. Torsion baseline (theta_0) fit uncertainty ---
-    surface_expr_up = rdf_surface_expr.replace(f"({fit_params[0]}", f"({fit_params[0] + fit_errors[0]}", 1)
-    surface_expr_down = rdf_surface_expr.replace(f"({fit_params[0]}", f"({fit_params[0] - fit_errors[0]}", 1)
-    # systematics["theta0_shift"], _, _ = shift_and_rerun_systematic(
-    #     "theta0 shift", df_singletrack, parameters, fit_params, nominal_kwargs,
-    #     up_overrides=dict(surface_expr=surface_expr_up),
-    #     down_overrides=dict(surface_expr=surface_expr_down))
+    if theta0_shift:
+        surface_expr_up = rdf_surface_expr.replace(f"({fit_params[0]}", f"({fit_params[0] + fit_errors[0]}", 1)
+        surface_expr_down = rdf_surface_expr.replace(f"({fit_params[0]}", f"({fit_params[0] - fit_errors[0]}", 1)
+        systematics["theta0_shift"], _, _ = shift_and_rerun_systematic(
+            "theta0 shift", df_singletrack, parameters, fit_params, nominal_kwargs,
+            up_overrides=dict(surface_expr=surface_expr_up),
+            down_overrides=dict(surface_expr=surface_expr_down))
 
     # --- 2. Angular (theta_in) resolution on the Lindhard window ---
-    # mean_theta_res = df_phys.Mean("Tracks.thetaInErr_x").GetValue() * 1e6  # urad
-    # shift = min(mean_theta_res, parameters['theta_L'] / 4.0)
-    # print(f"Mean theta resolution = {mean_theta_res:.3f} urad (applied shift = {shift:.3f} urad)")
-    # systematics["theta_resolution"], _, _ = shift_and_rerun_systematic(
-    #     "theta resolution", df_singletrack, parameters, fit_params, nominal_kwargs,
-    #     up_overrides=dict(halfwidth_shift=+shift),
-    #     down_overrides=dict(halfwidth_shift=-shift))
+    if theta_resolution:
+        mean_theta_res = df_phys.Mean("Tracks.thetaInErr_x").GetValue() * 1e6  # urad
+        shift = min(mean_theta_res, parameters['theta_L'] / 4.0)
+        print(f"Mean theta resolution = {mean_theta_res:.3f} urad (applied shift = {shift:.3f} urad)")
+        systematics["theta_resolution"], _, _ = shift_and_rerun_systematic(
+            "theta resolution", df_singletrack, parameters, fit_params, nominal_kwargs,
+            up_overrides=dict(halfwidth_shift=+shift),
+            down_overrides=dict(halfwidth_shift=-shift))
 
     # --- 3. Spatial box boundary (d0 resolution), x and y treated separately ---
-    mean_d0err_x = df_phys.Mean("Tracks.d0Err_x").GetValue()
-    mean_d0err_y = df_phys.Mean("Tracks.d0Err_y").GetValue()
+    if spatial_box:
+        mean_d0err_x = df_phys.Mean("Tracks.d0Err_x").GetValue()
+        mean_d0err_y = df_phys.Mean("Tracks.d0Err_y").GetValue()
+        systematics["spatial_box_x"], _, _ = shift_and_rerun_systematic(
+            "spatial box x", df_singletrack, parameters, fit_params, nominal_kwargs,
+            up_overrides=dict(x_bounds=(x_min - mean_d0err_x, x_max + mean_d0err_x)),
+            down_overrides=dict(x_bounds=(x_min + mean_d0err_x, x_max - mean_d0err_x)))
+        systematics["spatial_box_y"], _, _ = shift_and_rerun_systematic(
+            "spatial box y", df_singletrack, parameters, fit_params, nominal_kwargs,
+            up_overrides=dict(y_bounds=(y_min - mean_d0err_y, y_max + mean_d0err_y)),
+            down_overrides=dict(y_bounds=(y_min + mean_d0err_y, y_max - mean_d0err_y)))
 
-    # systematics["spatial_box_x"], _, _ = shift_and_rerun_systematic(
-    #     "spatial box x", df_singletrack, parameters, fit_params, nominal_kwargs,
-    #     up_overrides=dict(x_bounds=(x_min - mean_d0err_x, x_max + mean_d0err_x)),
-    #     down_overrides=dict(x_bounds=(x_min + mean_d0err_x, x_max - mean_d0err_x)))
-
-    # systematics["spatial_box_y"], _, _ = shift_and_rerun_systematic(
-    #     "spatial box y", df_singletrack, parameters, fit_params, nominal_kwargs,
-    #     up_overrides=dict(y_bounds=(y_min - mean_d0err_y, y_max + mean_d0err_y)),
-    #     down_overrides=dict(y_bounds=(y_min + mean_d0err_y, y_max - mean_d0err_y)))
-
-    systematics["n_sigma_window"] = compute_nsigma_systematic(df_phys, parameters, fit_params)
+    # --- 4. Integration window of the channeling peak (2.5 vs 3.5 sigma) ---
+    if n_sigma_window:
+        systematics["n_sigma_window"] = compute_nsigma_systematic(df_phys, parameters, fit_params)
 
     return systematics
 
