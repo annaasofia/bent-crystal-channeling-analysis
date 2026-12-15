@@ -14,6 +14,7 @@ import channeling_functions as chfun
 from paths import plot_dir
 import run_config
 from selection import load_run
+from results import save_results
 
 # ===================== OPTIONS =====================
 MAKE_EXTRA_PLOTS = False        # impact distributions, d0 vs angle / deflection, efficiency curve
@@ -36,6 +37,14 @@ SYSTEMATICS = {
     "grid_binning": False,       # torsion grid 2x5 vs 10x20
     "torsion_margins": False,    # margins of the torsion fit region
     "preliminary_cut": False,    # preliminary Delta theta_x cut at 2.5 vs 3.5 sigma
+}
+
+# names of the torsion-surface parameters of each model (order of fit_params)
+TORSION_PARAM_NAMES = {
+    "linear": ["theta_0", "tau_x", "tau_y"],
+    "parabolic_y": ["theta_0", "tau_x", "tau_y", "c_yy"],
+    "pure_parabolic_y": ["theta_0", "tau_y", "c_yy"],
+    "full_quadratic": ["theta_0", "tau_x", "tau_y", "c_xx", "c_yy", "c_xy"],
 }
 
 # torsion map settings
@@ -172,6 +181,29 @@ def main():
     print(f"Torsion tau_x = {fit_params[1]:.2f} +/- {fit_errors[1]:.2f} urad/mm")
     print(f"Torsion tau_y = {fit_params[2]:.2f} +/- {fit_errors[2]:.2f} urad/mm")
     print(f"c_yy = {fit_params[3]:.2f} +/- {fit_errors[3]:.2f}")
+
+    # ===================== SAVE NUMBERS =====================
+    torsion = {name: {"value": v, "error": e}
+               for name, v, e in zip(TORSION_PARAM_NAMES[TORSION_MODEL], fit_params, fit_errors)}
+    save_results(file, "channeling", {
+        "p_GeV": parameters["p_GeV"],
+        "deflection_peak_search_urad": parameters["deflection_peak"],
+        "theta_L_urad": parameters["theta_L"],
+        "efficiency_percent": eff_ch,
+        "stat_binomial_percent": eff_err_stat_binomial,
+        "stat_fit_percent": eff_err_stat_fitunc,
+        "stat_percent": eff_err_stat,
+        "syst_percent": eff_err_syst,
+        "total_error_percent": eff_err_total,
+        "systematics_percent": systematics,
+        "channeling_peak_urad": {"value": fit_efficiency[0], "error": fit_efficiency[1]},
+        "channeling_peak_sigma_urad": {"value": fit_efficiency[2], "error": fit_efficiency[3]},
+        "torsion_model": TORSION_MODEL,
+        "torsion_urad_per_mm": torsion,
+        "spatial_cut_mm": {"x_min": x_min, "x_max": x_max, "y_min": y_min, "y_max": y_max},
+        "events": {"all": count_0.GetValue(), "single_track": count_1.GetValue(),
+                   "spatial_cut": count_2.GetValue(), "lindhard_cut": count_3.GetValue()},
+    })
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ import plotting_utils as pu
 from paths import plot_dir
 import run_config
 from selection import load_run, preliminary_cut_on_deltatheta
+from results import save_results
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 from matplotlib.patches import Rectangle
@@ -273,6 +274,13 @@ plt.close(fig2)
 # now that we have the crystal area/position, we can apply the spatial cut to the entire dataframe
 spatial_cut = f"Tracks.d0_x > {x_min} && Tracks.d0_x < {x_max} && Tracks.d0_y > {y_min} && Tracks.d0_y < {y_max}"
 df_phys = df_phys.Filter(spatial_cut, "Spatial Cut (Crystal Area)")
+
+save_results(file, "edges1", {
+    "method": "footprint of channeled particles (sliding window)",
+    "x_mm": {"min": x_min, "min_err": x_min_err, "max": x_max, "max_err": x_max_err},
+    "y_mm": {"min": y_min, "min_err": y_min_err, "max": y_max, "max_err": y_max_err},
+    "delta_x_mm": delta_x,
+})
 
 print(f"All matplotlib plots saved under {PLOT_DIR}/")
 

@@ -9,6 +9,7 @@ from plotting_utils import plot_graph_with_fit, plot_histo1d, plot_histo2d, whit
 from paths import plot_dir
 import run_config
 from selection import load_run
+from results import save_results
 
 # colours of the edge plots: plasma (style and palettes in plotting_utils.py)
 cmap_white_bg = white_bg_cmap("plasma")
@@ -479,6 +480,17 @@ print(f"Crystal footprint from scattering method:")
 print(f"\tx = [{x_lo:.4f} ± {x_lo_err:.4f}, {x_hi:.4f} ± {x_hi_err:.4f}] mm  (width = {x_hi - x_lo:.4f} ± {pow(x_lo_err*x_lo_err + x_hi_err*x_hi_err,0.5):.4f} mm)")
 print(f"\ty = [{y_lo:.4f} ± {y_lo_err:.4f}, {y_hi:.4f} ± {y_hi_err:.4f}] mm  (width = {y_hi - y_lo:.4f} ± {pow(y_lo_err*y_lo_err + y_hi_err*y_hi_err,0.5):.4f} mm)")
 print(f"\ty clamp position = {y_edges['e1'][0]:.4f} ± {y_edges['e1'][1]:.4f} mm")
+
+save_results(file, "edges2", {
+    "method": "multiple-scattering width (step fit in x, four-step fit in y)",
+    "x_mm": {"min": x_lo, "min_err": x_lo_err, "max": x_hi, "max_err": x_hi_err},
+    "y_mm": {"min": y_lo, "min_err": y_lo_err, "max": y_hi, "max_err": y_hi_err},
+    "y_four_step_edges_mm": {k: {"value": v[0], "error": v[1]} for k, v in y_edges.items()},
+    "baseline_sigma_urad": {"x": sigma_bsl_x, "y": sigma_bsl_y},
+    "theta_mcs_crystal_urad": {"x": {"value": theta_x, "error": err_x},
+                               "y": {"value": theta_y, "error": err_y}},
+    "theta_mcs_clamp_y_urad": {"value": theta_clamp_y, "error": err_theta_clamp_y},
+})
 
 # 2D maps: position x/y vs deflection
 h2_y_val = h2_y.GetValue()

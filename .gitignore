@@ -23,3 +23,6 @@ data_analysis/plots/*_old/
 data_analysis/plots/*_debug/
 data_analysis/**/*.npy
 data_analysis/**/*.npz
+
+# data_analysis: terminal logs of run_all.py
+data_analysis/results/logs/
