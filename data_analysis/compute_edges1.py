@@ -6,6 +6,8 @@ import numpy as np
 from array import array
 import plotting_utils as pu
 from paths import data_file, plot_dir
+import run_config
+from selection import preliminary_cut_on_deltatheta
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 from matplotlib.patches import Rectangle
@@ -52,33 +54,6 @@ files = [data_file(8430), data_file(8431)]
 
 PLOT_DIR = plot_dir(file, "edges1")
 
-# VARIABLES
-theta_L = 0 # Lindhard angle for TCCP and TCCPA in urad
-width = 0 # width of the crystal in mm (for spatial cut)
-height = 0 # height of the crystal in mm (for spatial cut)
-delta_x = 0 # shift in x (for spatial cut)
-theta_0 = 0 # centro della tua isola di channeling - looking at 2D "h scan" find on which x (thetaIn) the channeling isle is centered
-max_value = 0 # histograms range
-deflection_peak = 0 # urad
-
-if file in [8430, 8431, 8655, 8656]:
-    theta_L = 12.992
-    deflection_peak = 6010.0
-    width = 12.8
-    height = 2
-    delta_x = 0.5*74*6.01*pow(10,-3) # 0.222 mm
-    max_value = 8000
-elif file in [8650]:
-    theta_L = 14.294
-    deflection_peak = 6010.0
-    width = 12.8
-    height = 2
-    delta_x = 0.5*74*6.01*pow(10,-3) # 0.222 mm
-    max_value = 8000
-else:
-    print("Run not found...")
-    sys.exit(1)
-
 # ROOT DATA FRAME
 df = ROOT.RDataFrame("simpleEvent", filename)
 # df = ROOT.RDataFrame("simpleEvent", files)
@@ -90,6 +65,11 @@ df_phys = df.Filter("SingleTrack == 1")
 df_phys = df_phys.Define("thetaIn_x", "Tracks.thetaIn_x * 1e6").Define("Deltatheta_x", "(Tracks.thetaOut_x - Tracks.thetaIn_x) * 1e6")
 print("="*50)
 
+# run parameters: deflection peak found in the data, theta_L computed from it
+parameters = run_config.get_run_parameters(file, df_phys)
+width, height = parameters["width"], parameters["height"]
+delta_x = parameters["delta_x"]
+
 # HISTOGRAMS PRE SPATIAL CUT
 # h_d0_xy = df_phys.Histo2D(("h_d0_xy", "Incoming x vs y of all particles; x [mm]; y [mm]", 1700, -10, 20, 1700, -20, 20), "Tracks.d0_x", "Tracks.d0_y")
 # h_d0_Out_xy = df_phys.Histo2D(("h_d0_Out_xy", "Outgoing x vs y of all particles; x [mm]; y [mm]", 1700, -10, 20, 1700, -20, 20), "Tracks.d0Out_x", "Tracks.d0Out_y")
@@ -98,16 +78,7 @@ h_d0_Out_xy = df_phys.Histo2D(("h_d0_Out_xy", "Outgoing x vs y of all particles;
 
 # FILTER: spatial cut (d0_x and d0_y within the crystal area)
 # as first thing i choose a cut on Deltatheta_x to select only channeled particles
-preliminary_cut = 0
-h_defl_before = df_phys.Histo1D(("h_defl_before", "Angular Deflection; #Delta#theta_{x} [#murad]; Counts", 500, -2000, max_value), "Deltatheta_x") 
-h_defl_val = h_defl_before.GetValue()
-
-pre_fit = ROOT.TF1("pre_fit", "gaus", deflection_peak - 500, deflection_peak + 500)
-h_defl_val.Fit(pre_fit, "RQ0") # R=Range, Q=Quiet, 0=NoDraw
-pre_mean = pre_fit.GetParameter(1); pre_sigma = pre_fit.GetParameter(2)
-preliminary_cut = pre_mean - 3.0 * pre_sigma
-# print(f"\tPreliminary cut on Deltatheta_x to select channeled particles: {preliminary_cut:.2f} urad (mean = {pre_mean:.2f}, sigma = {pre_sigma:.2f})")
-df_cut = df_phys.Filter(f"Deltatheta_x > {preliminary_cut}", "Preliminary cut on Deltatheta_x to select channeled particles")
+df_cut, preliminary_cut = preliminary_cut_on_deltatheta(df_phys, parameters["deflection_peak"], sigma_mult=3.0)
 
 # i look at the beam profile of d0 of those who channeled, and find the region (width x length)
 h_d0_xy_ch = df_cut.Histo2D(("h_d0_xy_ch", "Incoming beam - channeled particles; x [mm]; y [mm]", 600, -3, 3, 170, -8, 9), "Tracks.d0_x", "Tracks.d0_y")

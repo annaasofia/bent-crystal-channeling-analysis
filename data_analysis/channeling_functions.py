@@ -7,6 +7,7 @@ from array import array
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import plotting_utils as pu
+from selection import preliminary_cut_on_deltatheta
 from matplotlib.colors import ListedColormap
 
 # --- 1. MODIFY FONT MATPLOTLIB ---
@@ -39,55 +40,11 @@ viridis_teal = "#21918c"
 viridis_blue = "#3b528b"
 viridis_purple = "#440154"
 
-def get_run_parameters(file_id):
-    if file_id in [8430, 8431]:
-        parameters = {
-            "theta_L": 12.992,
-            "deflection_peak": 6010.0,
-            "width": 12.8,
-            "height": 2,
-            "delta_x": 0.5 * 74 * 6.01 * pow(10, -3),  # 0.222 mm
-            "max_value": 8000
-        }
-    elif file_id in [8650]:
-        parameters = {
-            "theta_L": 14.294,
-            "deflection_peak": 6080.0,
-            "width": 12.8,
-            "height": 2,
-            "delta_x": 0.5 * 74 * 6.01 * pow(10, -3),  # 0.222 mm
-            "max_value": 8000
-        }
-    elif file_id in [8655, 8656]:
-        parameters = {
-            "theta_L": 12.992,
-            "deflection_peak": 6130.0,
-            "width": 12.8,
-            "height": 2,
-            "delta_x": 0.5 * 74 * 6.13 * pow(10, -3),  # 0.222 mm
-            "max_value": 8000
-        }
-    else:
-        print(f"Run {file_id} not found...")
-        sys.exit(1)
-    return parameters
-
 def df_convert_to_urad_define_deltatheta(df):
     return df.Define("thetaIn_x", "Tracks.thetaIn_x * 1e6").Define("thetaIn_y", "Tracks.thetaIn_y * 1e6").Define("Deltatheta_x", "(Tracks.thetaOut_x - Tracks.thetaIn_x) * 1e6")
 
 def filter_message(number, count_before, count_after):
     return f"Filter {number}: {((count_before - count_after) / count_before * 100):.2f}% events out of {count_before} got discarded."
-
-def preliminary_cut_on_deltatheta(df, deflection_peak, sigma_mult=3.0, tag="nominal"):
-    h_defl_before = df.Histo1D((f"h_defl_before_{tag}", "Angular Deflection; #Delta#theta_{x} [#murad]; Counts", 500, -2000, deflection_peak + 1000), "Deltatheta_x") 
-    h_defl_val = h_defl_before.GetValue()
-
-    pre_fit = ROOT.TF1(f"pre_fit_{tag}", "gaus", deflection_peak - 500, deflection_peak + 500)
-    h_defl_val.Fit(pre_fit, "RQ0")
-    pre_mean = pre_fit.GetParameter(1); pre_sigma = pre_fit.GetParameter(2)
-    preliminary_cut = pre_mean - sigma_mult * pre_sigma
-    df_cut = df.Filter(f"Deltatheta_x > {preliminary_cut}", "Preliminary cut on Deltatheta_x to select channeled particles")
-    return df_cut, preliminary_cut
 
 def compute_spatial_cut_bounds(df_phys, parameters, sigma_mult=3.0, tag="nominal"):
     h_d0_xy = df_phys.Histo2D((f"h_d0_xy_{tag}", "Incoming d0_x vs d0_y of all particles; d0_x [mm]; d0_y [mm]", 1700, -10, 20, 1700, -20, 20), "Tracks.d0_x", "Tracks.d0_y")
@@ -390,7 +347,10 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
         return 0.0, 0.0, fit_parameters, None
 
 
-    h_defl_cut = df.Histo1D((f"h_defl_cut_{tag}", "Angular Deflection cut at #pm #theta_{L}/2; #Delta#theta_{x} [#murad]; Events", 5000, -1000, 6150), "Deltatheta_x")
+    # 1 urad bins up to max_value, so the +-3 sigma window around the peak is never truncated
+    h_defl_lo = -1000
+    h_defl_cut = df.Histo1D((f"h_defl_cut_{tag}", "Angular Deflection cut at #pm #theta_{L}/2; #Delta#theta_{x} [#murad]; Events",
+                             int(parameters["max_value"] - h_defl_lo), h_defl_lo, parameters["max_value"]), "Deltatheta_x")
     h_cut_value = h_defl_cut.GetValue().Clone(f"h_cut_value_cloned_{tag}")
 
     eff_ch = 0.0
@@ -491,13 +451,12 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
         #     info_text=[f"$\\epsilon_{{ch}}$ = {eff_ch:.1f} $\\pm$ {eff_err:.1f} %",
         #                 f"Fit mean: {fit_mean:.1f} $\\mu$rad"],
         #     info_loc="upper right")
-        # ax.set_xlim(5900, 6150)
-        # plt.savefig(f"{PLOT_DIR}/defl_fit_zoom.pdf", bbox_inches='tight')
+                # plt.savefig(f"{PLOT_DIR}/defl_fit_zoom.pdf", bbox_inches='tight')
         # plt.savefig(f"{PLOT_DIR}/defl_fit_zoom.png", bbox_inches='tight')
 
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(20,5))
 
-        ax2.set_xlim(5900, 6150)
+        ax2.set_xlim(parameters["deflection_peak"] - 110, parameters["deflection_peak"] + 140)
         ax2.axvspan(fit_mean-3*fit_sigma, fit_mean+3*fit_sigma, color="#e8416a", alpha=0.15, lw=1.5, ls="--")
         pu.plot_histo1d(
             h_cut_value, ax=ax2,
@@ -524,9 +483,9 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
             ylabel="Events", logy=True, style="fill", color="#e8416a", alpha=1.0,
             title="Angular Deflection", save=None
         )
+        ax1.set_xlim(h_defl_lo, parameters["deflection_peak"] + 140)
 
-        # ax1.axvspan(5900, 6150, color="red", alpha=0.15, lw=1.5, ls="--")
-
+        
         fig.tight_layout()
         fig.savefig(f"{PLOT_DIR}/theta_x_final.pdf", bbox_inches="tight", dpi=300)
         fig.savefig(f"{PLOT_DIR}/theta_x_final.png", bbox_inches="tight", dpi=300)
@@ -580,8 +539,9 @@ def plot_global_efficiency_curve(df, parameters, fit_params, rdf_surface_expr, t
     gr_eff.GetXaxis().SetRangeUser(-80,80)
     gr_eff.Draw("AP")
 
-    # gaus_eff = ROOT.TF1(f"gaus_eff_{tag}", "gaus", -20, +20)
-    gaus_eff = ROOT.TF1(f"gaus_eff_{tag}", "gaus", -60, +0)
+    # fit +-30 urad around the maximum of the acceptance curve
+    theta_peak = theta_vals[int(np.argmax(eff_vals))]
+    gaus_eff = ROOT.TF1(f"gaus_eff_{tag}", "gaus", theta_peak - 30, theta_peak + 30)
     gaus_eff.SetLineColor(ROOT.kRed)
     gr_eff.Fit(gaus_eff, "RQ0")
     gaus_eff.Draw("SAME")
@@ -593,7 +553,7 @@ def plot_global_efficiency_curve(df, parameters, fit_params, rdf_surface_expr, t
     sigma = gaus_eff.GetParameter(2)
     compatibility = abs(mean)/mean_err
     
-    ax = pu.plot_graph_with_fit(gr_eff, gaus_eff, fit_range=(-20, 20),
+    ax = pu.plot_graph_with_fit(gr_eff, gaus_eff, fit_range=(theta_peak - 20, theta_peak + 20),
         xlabel="Torsion-Corrected Incoming Angle [$\\mu$rad]",
         # xlabel="Incoming Angle [$\\mu$rad]",
         ylabel="Channeling Efficiency [%]",
@@ -810,7 +770,8 @@ def plot_deflection_map(df, parameters, x_min, x_max, y_min, y_max, nx_slices=5,
     pu.plot_histo2d(h2_mean, xlabel="x [mm]", ylabel="y [mm]",
                 zlabel=r"$\theta_b$ (Deflection Peak) [$\mu$rad]",
                 title="Deflection Angle Map", cmap=cmap_white_bg,
-                save=f"{PLOT_DIR}/deflection_map.pdf", vmin=5900, vmax=6200,
+                save=f"{PLOT_DIR}/deflection_map.pdf",
+                vmin=parameters["deflection_peak"] - 110, vmax=parameters["deflection_peak"] + 190,
                 show_values=True, value_fmt=".0f", value_fontsize=8)
 
     pu.plot_histo2d(h2_sigma, xlabel="x [mm]", ylabel="y [mm]",
@@ -840,14 +801,32 @@ def plot_deflection_map(df, parameters, x_min, x_max, y_min, y_max, nx_slices=5,
     return h2_mean, h2_sigma
     # return h2_deflection_map
 
-def plot_angularscan(df):
+def find_best_theta_window(df, parameters, tag="nominal"):
+    """Centre of the theta_L-wide window of incoming angle theta_in,x with the highest
+    fraction of channeled particles (no torsion correction)."""
+    df_cut, _ = preliminary_cut_on_deltatheta(df, parameters["deflection_peak"], tag=f"window_{tag}")
+    h_all = df.Histo1D((f"h_all_window_{tag}", "", 1000, -100, 100), "thetaIn_x").GetValue()
+    h_chan = df_cut.Histo1D((f"h_chan_window_{tag}", "", 1000, -100, 100), "thetaIn_x").GetValue()
+    best_theta, best_eff = 0.0, -1.0
+    for theta in np.arange(-80.0, 80.0 + 0.5, 1.0):
+        bin_min = h_all.FindBin(theta - parameters["theta_L"] / 2.0)
+        bin_max = h_all.FindBin(theta + parameters["theta_L"] / 2.0)
+        n_tot = h_all.Integral(bin_min, bin_max)
+        if n_tot > 200:
+            eff = h_chan.Integral(bin_min, bin_max) / n_tot
+            if eff > best_eff:
+                best_eff, best_theta = eff, theta
+    return best_theta
+
+def plot_angularscan(df, parameters):
     h2 = df.Histo2D(
         ("h2_angularscan", 
         "Angular Scan; #theta_{in,x} [#murad]; #Delta#theta_x [#murad]", 
         200, -150, 150, 200, -1500, 7000), "thetaIn_x", "Deltatheta_x"
     ).GetValue()
     h1x = h2.ProjectionX("h1_x")
-    xmin, xmax = -37, -37+13
+    theta_best = find_best_theta_window(df, parameters)
+    xmin, xmax = theta_best - parameters["theta_L"] / 2.0, theta_best + parameters["theta_L"] / 2.0
     x_bin_min = h2.GetXaxis().FindBin(xmin)
     x_bin_max = h2.GetXaxis().FindBin(xmax)
     h1y = h2.ProjectionY("h1_y", x_bin_min, x_bin_max)
@@ -877,16 +856,12 @@ def plot_angularscan(df):
     pu._style_axes(ax_right)
 
     fig1.canvas.draw()
-    xticks = [x for x in ax_main.get_xticks() if not np.isclose(x, -50)]
-    xticks.extend([xmin, xmax])
-    ax_main.set_xticks(xticks)
-
-    fig1.canvas.draw()
-    xticklabels = [t.get_text() for t in ax_main.get_xticklabels()]
-    xticklabels[-2] = r"$-\theta_L/2$"
-    xticklabels[-1] = r"$+\theta_L/2$"
+    # drop the major ticks too close to the window edges, they would overlap with the +-theta_L/2 labels
+    xticks = [x for x in ax_main.get_xticks() if min(abs(x - xmin), abs(x - xmax)) > 30]
+    xticklabels = [f"{x:g}".replace("-", "\u2212") for x in xticks] + [r"$-\theta_L/2$", r"$+\theta_L/2$"]
+    ax_main.set_xticks(xticks + [xmin, xmax])
     ax_main.set_xticklabels(xticklabels)
-    
+
     labels = ax_main.get_xticklabels()
     labels[-2].set_color('red')
     labels[-1].set_color('red')

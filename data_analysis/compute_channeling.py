@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import channeling_functions as chfun
 import plotting_utils as pu
 from paths import data_file, plot_dir
+import run_config
 
 ROOT.ROOT.EnableImplicitMT() 
 ROOT.gStyle.SetOptStat(0)
@@ -16,7 +17,6 @@ ROOT.gStyle.SetPalette(ROOT.kBird)
 def main():
 
     file = int(sys.argv[1]) if len(sys.argv) > 1 else 8430
-    parameters = chfun.get_run_parameters(file)
     filename = data_file(file)
 
     # global PLOT_DIR
@@ -35,6 +35,9 @@ def main():
     df_phys = chfun.filter1_initial(df)
     count_1 = df_phys.Count()
     df_singletrack = df_phys  # kept for systematic variants (pre-spatial-cut)
+
+    # run parameters: deflection peak found in the data, theta_L computed from it
+    parameters = run_config.get_run_parameters(file, df_phys)
 
     # BEAM DISTRIBUTION ==========================================
     # data_dict = df_singletrack.AsNumpy(columns=["Tracks.d0_x", "Tracks.d0_y", "thetaIn_x", "thetaIn_y"])
@@ -93,7 +96,7 @@ def main():
     # chfun.plot_impact_vs_deltatheta(df_phys, parameters, axis="x", tag="nominal", xlim=(x_min, x_max))
     # chfun.plot_impact_vs_deltatheta(df_phys, parameters, axis="y", tag="nominal", xlim=(y_min, y_max))
     chfun.plot_deflection_map(df_phys, parameters, x_min, x_max, y_min_grid, y_max_grid, nx_slices=5, ny_slices=7, tag="nominal")
-    chfun.plot_angularscan(df_phys)
+    chfun.plot_angularscan(df_phys, parameters)
 
     df_phys = chfun.filter3_Lindhard_cut(df_phys, parameters, fit_params, rdf_surface_expr)
     count_3 = df_phys.Count()
