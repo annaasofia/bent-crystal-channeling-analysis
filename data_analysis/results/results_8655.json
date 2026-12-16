@@ -1,0 +1,54 @@
+{
+  "channeling": {
+    "updated": "2026-12-16T09:23:28",
+    "p_GeV": 180.0,
+    "deflection_peak_search_urad": 6128.3443691390385,
+    "theta_L_urad": 12.984636640921439,
+    "efficiency_percent": 18.09111867735428,
+    "stat_binomial_percent": 0.06288097626024829,
+    "stat_fit_percent": 0.004402770810431278,
+    "stat_percent": 0.06303492338577953,
+    "syst_percent": 0.0,
+    "total_error_percent": 0.0,
+    "systematics_percent": {},
+    "channeling_peak_urad": {
+      "value": 6106.501073010511,
+      "error": 0.8485069564834486
+    },
+    "channeling_peak_sigma_urad": {
+      "value": 39.493426199045196,
+      "error": 0.4062218925629679
+    },
+    "torsion_model": "parabolic_y",
+    "torsion_urad_per_mm": {
+      "theta_0": {
+        "value": 6.0916694186128435,
+        "error": 0.16182008189797722
+      },
+      "tau_x": {
+        "value": -0.403884231500782,
+        "error": 0.09963864134468907
+      },
+      "tau_y": {
+        "value": 3.9855390010041183,
+        "error": 0.023451932402453676
+      },
+      "c_yy": {
+        "value": -2.378594476597377,
+        "error": 0.010959054532301745
+      }
+    },
+    "spatial_cut_mm": {
+      "x_min": 0.5492512583418558,
+      "x_max": 2.549251258341856,
+      "y_min": -6.915,
+      "y_max": 5.885000000000001
+    },
+    "events": {
+      "all": 13312389,
+      "single_track": 9617081,
+      "spatial_cut": 2295120,
+      "lindhard_cut": 374764
+    }
+  }
+}
