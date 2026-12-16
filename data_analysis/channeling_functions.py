@@ -10,9 +10,9 @@ import plotting_utils as pu
 from selection import preliminary_cut_on_deltatheta
 
 # --- ROOT text sizes (for TCanvas "c_eff_curve") ---
-ROOT.gStyle.SetTitleSize(0.05, "xyz")  # Etichette assi
-ROOT.gStyle.SetLabelSize(0.04, "xyz")  # Numeri assi
-ROOT.gStyle.SetTextSize(0.05)          # Testo generale
+ROOT.gStyle.SetTitleSize(0.05, "xyz")
+ROOT.gStyle.SetLabelSize(0.04, "xyz")
+ROOT.gStyle.SetTextSize(0.05)        
 
 PLOT_DIR = "plots"
 MAKE_EXTRA_PLOTS = False   # set by compute_channeling.py: optional diagnostic plots

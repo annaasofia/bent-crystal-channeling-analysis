@@ -1,10 +1,7 @@
 """
-Typical usage inside one of your analysis scripts:
+Typical usage inside one of the analysis scripts:
 
     import plotting_utils as pu
-
-    # you already have a lazy RDataFrame result, e.g.:
-    h_defl = df.Histo1D((...), "Deltatheta_x")
 
     # 1) Plot raw histogram as points with errors
     pu.plot_histo1d(h_defl, xlabel=r"$\\Delta\\theta_x$ [$\\mu$rad]", 

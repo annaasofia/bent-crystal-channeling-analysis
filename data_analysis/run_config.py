@@ -26,7 +26,7 @@ CRYSTAL_HEIGHT_MM = 2.0     # extent along x (used for the sliding-window cut in
 BEAM_MOMENTUM_GEV = {
     8430: 180.0,
     8431: 180.0,
-    8650: 150.0,   # taken at 150 GeV/c because of a magnet issue
+    8650: 150.0,   # taken at 150 GeV/c because of an issue
     8655: 180.0,
     8656: 180.0,
 }

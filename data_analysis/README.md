@@ -26,7 +26,6 @@ data_analysis/
 ├── paths.py                  input/output locations (data/, plots/, results/) and list of runs
 │
 ├── preliminary_analysis/     first checks on the data (file content, rates, alignment)
-├── archive/                  old/debug scripts, kept for reference only
 ├── data/                     ROOT input files (NOT in git, see below)
 ├── plots/                    plots, one folder per run and script: plots_<run>_<tag>/
 └── results/                  numbers: results_<run>.json, summary.csv, summary.md
