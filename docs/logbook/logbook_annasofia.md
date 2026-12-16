@@ -10,7 +10,7 @@ Logbook of Anna Sofia Moro, Jul–Dec 2026.
 
 ## A.1 Project in one paragraph
 
-Two 74 mm long, 6 mrad bent Si (110) crystals were tested on the SPS H8 beam (runs 8430, 8431, 8650, 8655, 8656). The telescope reconstructs each track before and after the crystal. The analysis measures the **single-pass channeling efficiency** $\epsilon_{ch}=N_{ch}/N_{tot}$. It does this after (1) checking the detector alignment, (2) finding the crystal footprint on the beam, (3) correcting for the crystal **torsion**, and (4) selecting particles within $\pm\theta_L/2$. Separately, **multiple Coulomb scattering (MCS)** is used to locate the crystal and clamp edges without relying on channeling. The measurement is then compared with **simulations** (BDSIM + Geant4 and Xsuite/Xcoll) of the short and long crystals and of the TWOCRYST TCCP/TCCPA crystals. The simulations use the measured beam distribution and the detector smearing.
+Two 74 mm long, 6 mrad bent Si (110) crystals were tested on the SPS H8 beam (runs 8430, 8431, 8650, 8655, 8656). The telescope reconstructs each track before and after the crystal. The analysis measures the **single-pass channelling efficiency** $\epsilon_{ch}=N_{ch}/N_{tot}$. It does this after (1) checking the detector alignment, (2) finding the crystal footprint on the beam, (3) correcting for the crystal **torsion**, and (4) selecting particles within $\pm\theta_L/2$. Separately, **multiple Coulomb scattering (MCS)** is used to locate the crystal and clamp edges without relying on channelling. The measurement is then compared with **simulations** (BDSIM + Geant4 and Xsuite/Xcoll) of the short and long crystals and of the TWOCRYST TCCP/TCCPA crystals. The simulations use the measured beam distribution and the detector smearing.
 
 ## A.2 Status at handover
 
@@ -18,8 +18,8 @@ Two 74 mm long, 6 mrad bent Si (110) crystals were tested on the SPS H8 beam (ru
 |---|---|---|
 | Data structure and first look | done | [Week 1](#week-1), [Week 2](#week-2) |
 | Detector alignment check | done | [Week 4](#calibrate-the-detectors-and-alignment-check) |
-| Crystal footprint, channeling method | done (first version, see corrections in week 5) | [Week 4](#crystal-edges-found-for-each-run), [Week 5](#open-points-and-checks) |
-| Torsion map and channeling efficiency | done, all 5 runs | [Week 3](#measure-the-torsion-correction), [Week 4](#mapping-the-torsion) |
+| Crystal footprint, channelling method | done (first version, see corrections in week 5) | [Week 4](#crystal-edges-found-for-each-run), [Week 5](#open-points-and-checks) |
+| Torsion map and channelling efficiency | done, all 5 runs | [Week 3](#measure-the-torsion-correction), [Week 4](#mapping-the-torsion) |
 | Statistical errors and systematics | method defined and applied; see the warning in A.6 | [Week 6](#week-6) |
 | MCS and edges, scattering method | done | [Week 8](#find-the-crystal-edges-scattering-method), [Week 13](#mcs-final-results) |
 | Beam distribution for the simulation | done | [Week 10](#study-the-beam-distribution), [Week 11](#study-the-beam-distribution-part-2) |
@@ -30,7 +30,7 @@ Two 74 mm long, 6 mrad bent Si (110) crystals were tested on the SPS H8 beam (ru
 
 ## A.3 Key results
 
-**Channeling efficiency, data** (parabolic torsion model, [week 4](#mapping-the-torsion)):
+**Channelling efficiency, data** (parabolic torsion model, [week 4](#mapping-the-torsion)):
 
 | run | crystal | $p$ [GeV/c] | $\tau_y$ [µrad/mm] | $\epsilon_{ch}$ | peak $\Delta\theta_x$ [µrad] | peak $\sigma$ [µrad] | discarded data |
 |---|---|---|---|---|---|---|---|
@@ -43,9 +43,9 @@ Two 74 mm long, 6 mrad bent Si (110) crystals were tested on the SPS H8 beam (ru
 **Other results:**
 - **Lindhard angle**, (110) Si, bent: $\theta_L = 12.99$ µrad at 180 GeV/c and $14.29$ µrad at 150 GeV/c ([week 4](#crystal-edges-found-for-each-run)).
 - **Detector alignment:** in/out offsets ≤ 0.015 mm and slopes 0.995–0.999. The telescope is aligned ([week 4](#calibrate-the-detectors-and-alignment-check)).
-- **MCS in the crystal**, measured along $y$: $\theta_{MCS}=62.9\pm0.2$ µrad (8430, 8431), $67.3\pm0.5$ (8655), $69.5\pm0.4$ (8656) at 180 GeV/c, against 66.5 µrad from the Highland formula; $74.0\pm0.2$ µrad for 8650 (150 GeV/c). Clamps (8430/8431): ≈100–101 µrad. The $x$ direction is not suitable for this measurement because of VR, channeling and dechanneling ([week 13](#mcs-final-results)).
+- **MCS in the crystal**, measured along $y$: $\theta_{MCS}=62.9\pm0.2$ µrad (8430, 8431), $67.3\pm0.5$ (8655), $69.5\pm0.4$ (8656) at 180 GeV/c, against 66.5 µrad from the Highland formula; $74.0\pm0.2$ µrad for 8650 (150 GeV/c). Clamps (8430/8431): ≈100–101 µrad. The $x$ direction is not suitable for this measurement because of VR, channelling and dechannelling ([week 13](#mcs-final-results)).
 - **Crystal footprint from MCS:** width along $x$ = 2.11 ± 0.01 mm ([week 13](#mcs-final-results)).
-- **Simulations**, channeling efficiency with tracker smearing ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)):
+- **Simulations**, channelling efficiency with tracker smearing ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)):
 
 | | BDSIM | Xcoll |
 |---|---|---|
@@ -61,9 +61,9 @@ Paths are relative to the repository root `~/tesi/`, a git repository on Anna So
 | `data_analysis/data/` | the 5 reconstructed ROOT files `recoDataSimple_<run>_xtalMerging.root` (original source: [CERNBox, P. Hermes](https://cernbox.cern.ch/files/spaces/eos/user/p/pahermes/018_crystals/260701_Anna_Background_Infos/)) |
 | [data_analysis/compute_edges1.py](../../data_analysis/compute_edges1.py) | crystal edges from the channeled particles (sliding window). The run is hard-coded (`file = 8430`, line 49) |
 | [data_analysis/compute_edges2.py](../../data_analysis/compute_edges2.py) | edges and MCS from the scattering method (`python compute_edges2.py <run>`) |
-| [data_analysis/compute_channeling.py](../../data_analysis/compute_channeling.py) | torsion map, Lindhard cut, efficiency and systematics (`python compute_channeling.py <run>`) |
-| [data_analysis/channeling_functions.py](../../data_analysis/channeling_functions.py), [plotting_utils.py](../../data_analysis/plotting_utils.py) | shared functions |
-| `data_analysis/preliminary_analysis/` | first-look scripts: `open.py`, `open_as_df.py`, `checkdata1/2.py`, `check_alignment_detectors.py`, `compare_histo.py`, `count_rate.py` |
+| [data_analysis/compute_channelling.py](../../data_analysis/compute_channelling.py) | torsion map, Lindhard cut, efficiency and systematics (`python compute_channelling.py <run>`) |
+| [data_analysis/channelling_functions.py](../../data_analysis/channelling_functions.py), [plotting_utils.py](../../data_analysis/plotting_utils.py) | shared functions |
+| `data_analysis/preliminary_analysis/` | first-look scripts: `open.py`, `open_as_df.py`, `checkdata/2.py`, `check_alignment_detectors.py`, `compare_histo.py`, `count_rate.py` |
 | `data_analysis/plots/plots_<run>_{py,edges1,edges2}/` | output plots (earlier `_old`/`_debug` versions are no longer tracked by git) |
 | `simulation/bdsim_shortcrystal/`, `bdsim_longcrystal/` | BDSIM-Link simulations (`run_simulation.py`, `plot_simulation.py`, `trackerInterface.gmad`) |
 | `simulation/xcoll_shortcrystal/`, `xcoll_longcrystal/` | Xsuite/Xcoll simulations |
@@ -81,7 +81,7 @@ Paths are relative to the repository root `~/tesi/`, a git repository on Anna So
 
 ```bash
 # data analysis (from data_analysis/)
-for v in 8430 8431 8650 8655 8656; do python compute_channeling.py "$v"; done
+for v in 8430 8431 8650 8655 8656; do python compute_channelling.py "$v"; done
 for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
 # compute_edges1.py: change `file = ...` at line 49, then run it
 ```
@@ -89,24 +89,18 @@ for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
 - BDSIM build and condor submission on lxplus: see [week 12](#simulation-for-the-long-crystal-bdsim-on-lxplus) and [submit jobs](#submit-the-jobs-on-the-cluster).
 
 **Conventions:**
-- angles in µrad (raw data are in rad, ×10⁶)
+- angles in µrad (raw data are in rad, $\times 10^6$)
 - positions in mm, on the crystal plane $z=0$
-- seeds: beam generation `seed=82`, smearing `seed=83`
+- seeds: beam generation `seed=82`, smearing `seed=83` (random chosen)
 - rounding rule: see [week 12, digits](#to-do-about-mcs)
 
 ## A.6 Open points and known issues
 
-1. **BDSIM vs Xcoll, long crystal:** 22.4 % vs 27.6 % efficiency ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)). The data give ≈19.5 %.
-2. **Run 8650:** the channeling peak is shifted by ≈64 µrad (6073 vs 6009 µrad; ≈70 µrad in the first estimate of week 5) compared with crystal-1 runs at 180 GeV/c. The tracker calibration is excluded as the cause, and the shift is still unexplained ([week 5](#open-points-and-checks)).
-3. **MCS for 8650/8655/8656:** $\sigma_{bsl}$ and $\theta_{mcs}$ are final, but the clamp values, fitted transitions and MCS edges are still missing or old ([week 13](#mcs-final-results)).
-4. **Systematic error on $\epsilon_{ch}$:** the tables give only the statistical error. The method is in [week 6](#systematics), but the final systematic total is not recorded in this logbook: rerun `compute_channeling.py` to get it.
-5. **Efficiency vs detector resolution and vs bending radius / length (TCCP):** in progress ([week 20](#efficiency-vs-detector-resolution), [week 22](#tccp-simulations)). The folders `eff_vs_sigma/`, `eff_vs_smear/`, `eff_vs_radius/` and `eff_vs_length/` exist.
-6. **Old 2023 H8 data:** only opened ([week 22](#old-data)).
-7. **Small checks from the weekly to-do lists, status not recorded:**
-   - Twiss cross-check of the $x$–$\theta_x$ correlation ([week 12](#to-do-about-mcs))
-   - spike rebinning check ([week 12](#to-do-about-mcs))
-   - "bin at zero" pattern in the simulation ([week 9](#week-9))
-   - pion runs ([week 9](#week-9); `run_simulation_π.py` and `plots_cry1_π/` exist)
+1. **BDSIM vs Xcoll, long crystal:** 22.4 % vs 27.6 % efficiency ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)). The measured data give $\approx$ 19.5 %.
+2. **Run 8650:** the channelling peak is shifted by ≈64 µrad (6073 vs 6009 µrad; $\approx$ 70 µrad in the first estimate of week 5) compared with crystal-1 runs at 180 GeV/c. The tracker calibration is excluded as the cause, and the shift is still unexplained ([week 5](#open-points-and-checks)).
+3. **Systematic error on $\epsilon_{ch}$:** the tables give only the statistical error. The method is in [week 6](#systematics), but the final systematic total is not recorded in this logbook: rerun `compute_channelling.py` to get it.
+4. **Efficiency vs detector resolution and vs bending radius / length (TCCP):** in progress ([week 20](#efficiency-vs-detector-resolution), [week 22](#tccp-simulations)). The folders `eff_vs_sigma/`, `eff_vs_smear/`, `eff_vs_radius/` and `eff_vs_length/` exist.
+5. **Measured efficiency overestimated**: 
 
 ---
 
@@ -116,16 +110,16 @@ for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
     - [Some bibliography](#some-bibliography)
     - [Data structure](#looking-at-data-structure)
     - [Opening the data and computing the angles](#opening-the-data-and-computing-the-angles)
+    - [Studying the experimental setup](#studying-the-experimental-setup)
 2. [WEEK 2 (JUL 06)](#week-2)
     - [Runs](#runs)
-    - [Measuring the channeling efficiency (steps to do)](#measure-the-channeling-efficiency)
+    - [Measuring the channelling efficiency (steps to do)](#measure-the-channelling-efficiency)
 3. [WEEK 3 (JUL 13)](#week-3)
     - [Measuring the torsion correction](#measure-the-torsion-correction)
 4. [WEEK 4 (JUL 20)](#week-4)
     - [Calibrate the detectors and alignment check](#calibrate-the-detectors-and-alignment-check)
     - [Crystal edges](#crystal-edges-found-for-each-run)
     - [Mapping the torsion](#mapping-the-torsion)
-    - [Studying the experimental setup](#studying-the-experimental-setup)
 5. [WEEK 5 (JUL 27)](#week-5)
     - [Open points and checks (edges, 8650, spikes)](#open-points-and-checks)
     - [Multiple Coulomb Scattering](#multiple-coulomb-scattering)
@@ -143,7 +137,7 @@ for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
     - [Study the beam distribution](#study-the-beam-distribution)
 11. [WEEK 11 (SEP 14)](#week-11)
     - [Study the beam distribution (part 2)](#study-the-beam-distribution-part-2)
-    - [Channeling Analysis on the simulated short crystal](#channeling-analysis-on-the-simulated-short-crystal)
+    - [Channelling Analysis on the simulated short crystal](#channelling-analysis-on-the-simulated-short-crystal)
     - [Simulation results - short crystal](#simulation-results---short-crystal)
 12. [WEEK 12 (SEP 21)](#week-12)
     - [Completing the MCS analysis](#to-do-about-mcs)
@@ -176,7 +170,7 @@ for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
 
 ### Some bibliography
 Full list in [bibliography.md](../references/bibliography.md).
-- [_Crystal channeling and its application at high-energy accelerators_](../references/CrystalChanneling_Biryukov.pdf) by Biryukov, Chesnokov, Kotov
+- [_Crystal channelling and its application at high-energy accelerators_](../references/CrystalChannelling_Biryukov.pdf) by Biryukov, Chesnokov, Kotov
 - [_Performance of short and long bent crystals for the TWOCRYST experiment at the Large Hadron Collider_](../references/s10052-025-15092-y.pdf), The European Physical Journal C (2025)
 - [_New directions for bent crystals_](https://cerncourier.com/new-directions-for-bent-crystals/), CERN Courier, P. Hermes, I. Meinke, S. Redaelli (2026)
 
@@ -190,7 +184,7 @@ Data to look at:
 |---|---|---|---|
 | `Time`, `Date` | `Char_t` strings | – | time and date of the event (to read them: `simpleEvent->Scan("Time:Date")` in the ROOT terminal) |
 | `Event` | `run`, `evtnum`, `nuclear`, `nuclearRaw` (`/I`) | – | run number, event number, nuclear interaction flags |
-| `GonioPos` | `x`, `y`, `z` (`/D`) | raw goniometer readout (unit not given in the file) | goniometer position, constant within a run (checked with [checkdata1.py](../../data_analysis/preliminary_analysis/checkdata1.py)) |
+| `GonioPos` | `x`, `y`, `z` (`/D`) | raw goniometer readout (unit not given in the file) | goniometer position, constant within a run (checked with [checkdata.py](../../data_analysis/preliminary_analysis/checkdata.py)) |
 | `MultiHits` | `p_nHits[6]` (`/I`) | – | number of hits on each of the 6 tracking planes |
 | | `thetaIn_x`, `thetaIn_y`, `thetaInErr_x`, `thetaInErr_y` (`/D`) | rad | incoming angle and its error |
 | | `d0_x`, `d0_y`, `d0Err_x`, `d0Err_y` (`/D`) | mm | incoming impact position and its error |
@@ -256,12 +250,12 @@ df = df.Define("thetaIn_x",  "Tracks.thetaIn_x  * 1e6") \
                "sqrt(Tracks.thetaInErr_x*Tracks.thetaInErr_x + Tracks.thetaOutErr_x*Tracks.thetaOutErr_x) * 1e6")
 ```
 - $\theta_{in}$ is the angle of the track reconstructed by the upstream arm (before the crystal), $\theta_{out}$ by the downstream arm (after the crystal);
-- the deflection given by the crystal is $\Delta\theta_x=\theta_{out,x}-\theta_{in,x}$: unchanneled particles are around $0$, channeled particles around the bending angle $\theta_b\sim 6000\,\mu\text{rad}$;
+- the deflection given by the crystal is $\Delta\theta_x=\theta_{out,x}-\theta_{in,x}$: unchanneled particles are around 0, channeled particles around the bending angle $\theta_b\sim 6000 \mu\text{rad}$;
 - the two arms are independent, so the error on the deflection is $\sigma_{\Delta\theta}=\sqrt{\sigma_{\theta,in}^2+\sigma_{\theta,out}^2}$;
 - each angle comes from two hits on two planes at distance $L$: $\theta=\frac{x_2-x_1}{L}$, so $\sigma_\theta=\frac{\sqrt{2}\,\sigma_x}{L}$ (this is why the downstream arm, with a shorter $L$, gives a coarser position, see [week 5](#open-points-and-checks));
-- the same is done along $y$ (`thetaIn_y`, `thetaOut_y`), where there is no channeling deflection.
+- the same is done along $y$ (`thetaIn_y`, `thetaOut_y`), where there is no channelling deflection.
 
-**Typical plots** (see [checkdata2.py](../../data_analysis/preliminary_analysis/checkdata2.py)):
+**Typical plots**:
 ```python
 h = df.Histo1D(("h_dtheta", ";#Delta#theta_{x} [#murad];events", 1000, -200, 6500), "Deltatheta_x")
 h2 = df.Histo2D(("h_acc", ";#theta_{in,x} [#murad];#Delta#theta_{x} [#murad]",
@@ -270,31 +264,36 @@ hxy = df.Histo2D(("h_xy", ";d_{0,x} [mm];d_{0,y} [mm]", 200, -10, 10, 200, -10, 
                  "Tracks.d0_x", "Tracks.d0_y")                                      # beam spot
 ```
 
+### Studying the experimental setup
+
+- distances of the tracking planes from the crystal: [-12434.0, -10356.0, 487.0, 4714.0, ~~11004.0~~, ~~19533.0~~] (units not written down, presumably mm);
+- for the long crystals only the first four planes were used: two for the incoming track and two for the outgoing track;
+
 ## WEEK 2
 
 ### Runs
 
-| run | crystal | momentum | date (DDMMYY) | start time (HHMMSS) |
+| run | crystal | momentum | date (DD/MM/YY) | start time (HH:MM:SS) |
 |---|---|---|---|---|
-| 8430 | long crystal 1 | 180 GeV/c | 151024 | 184745 |
-| 8431 | long crystal 1 | 180 GeV/c | 151024 | 201923 |
-| 8650 | long crystal 1 | 150 GeV/c (see [week 5](#open-points-and-checks)) | 271024 | 181615 |
-| 8655 | long crystal 2 | 180 GeV/c | 281024 | 012716 |
-| 8656 | long crystal 2 | 180 GeV/c | 281024 | 021740 |
+| 8430 | long crystal 1 | 180 GeV/c | 15/10/24 | 18:47:45 |
+| 8431 | long crystal 1 | 180 GeV/c | 15/10/24 | 20:19:23 |
+| 8650 | long crystal 1 | 150 GeV/c ⚠ (see [week 5](#open-points-and-checks)) | 27/10/24 | 18:16:15 |
+| 8655 | long crystal 2 | 180 GeV/c | 28/10/24 | 01:27:16 |
+| 8656 | long crystal 2 | 180 GeV/c | 28/10/24 | 02:17:40 |
 
 First checks:
 - isolate clean events (`singleTrackEvent == 1`), which removes "pile-up" events, and check $\chi^2$ (`chi2_x`, `chi2_y`) (useless as a cut, see [week 1](#looking-at-data-structure))
-- beam divergence profile, i.e. how the beam arrives at the detector: `thetaIn_y` vs `thetaIn_x`, `d0_y` vs `d0_x`
+- beam divergence profile, i.e. how the beam arrives at the detector: `thetaIn_y` vs `thetaIn_x`, `d0_y` vs `d0_x` and phase spaces
 - $\Delta\theta_x=\theta_{out}-\theta_{in}$ of `singleTrackEvent` (peaks expected at 0 and at $\theta_b$)
 - crystal acceptance: $\Delta\theta_x$ vs $\theta_{in,x}$
 
-From [checkdata2.py](../../data_analysis/preliminary_analysis/checkdata2.py):
+Preliminary plot:
 ![Preliminary data checks](image.png)
 
 Next checks (all done):
-- check with [checkdata1.py](../../data_analysis/preliminary_analysis/checkdata1.py) that the goniometer position ($x,y,z$) does not change within a run $\to$ confirmed
+- check with [checkdata.py](../../data_analysis/preliminary_analysis/checkdata.py) that the goniometer position ($x,y,z$) does not change within a run $\to$ confirmed
 - check `SingleTrack` and `MultiHit` $\to$ both are 0 or 1 and match in every run
-- compare the crystal parameters in the [article](../references/s10052-025-15092-y.pdf) with ours:
+- compare the crystal parameters in the [article](../references/s10052-025-15092-y.pdf) with mine:
 
     | | | TCCP | TCCPA | new long crystals |
     |-|-|-----|-------|-------|
@@ -305,9 +304,19 @@ Next checks (all done):
     |bend angle $\theta_b$ | [mrad]|7.0|13.3|6.0|
     |$\theta_L$ @ 180 GeV/c | [$\mu$ rad]|12.9|12.5|12.99|
 
-$\theta_L = (1-\frac{\rho_c}{\rho})\sqrt{\frac{2U_0}{E}}$ where $\rho_c=\frac{E}{U'(x_c)}$, $U'(x_c)=5.7$ GeV/cm and $U_0=16$ eV for Si (110) (full calculation in [week 4](#crystal-edges-found-for-each-run)).
+$$\theta_L=\bigg(1-\frac{\rho_c}{\rho}\bigg)\sqrt{\frac{2U_0}{E}}$$
+where:
+- $\rho_c=\frac{E}{U'(x_c)}$ is the critical radius
+- $E = p\beta c = 180\, \text{GeV}$ or $150\, \text{GeV}$
+- $U'(x_c)=5.7\text{ GeV/cm}$ for the (110) plane in silicon
+- $U_0=16\text{ eV}$ for silicon
+- $\rho=\frac{L}{\theta_b}$
 
-### Measure the channeling efficiency
+So for the $L=74\text{ mm}$ long crystals, with $\theta_b=6\text{ mrad}$:
+$\big(1-\frac{180\cdot 10\cdot 6 \cdot 10^{-3}}{74\cdot5.7}\big)\sqrt{\frac{2\cdot 16}{180\cdot 10^9}}=12.992\,\mu\text{rad}$ (180 GeV/c), or
+$\big(1-\frac{150\cdot 10\cdot 6 \cdot 10^{-3}}{74\cdot5.7}\big)\sqrt{\frac{2\cdot 16}{150\cdot 10^9}}=14.294\,\mu\text{rad}$ (150 GeV/c)
+
+### Measure the channelling efficiency
 
 $$\epsilon_{ch}=\frac{N_{ch}}{N_{tot}}\cdot 100$$
 
@@ -318,13 +327,13 @@ Planned steps (implemented in weeks 3–4):
 - **$N_{tot}$:** keep the events that have a single track, that actually entered the crystal, and that have an angle within $\pm\frac{1}{2}\theta_L$, i.e. $|\theta_{in,x}-\theta_0|\leq\frac{1}{2}\theta_L$.
     - Spatial filter (did the particle enter the crystal, width $\times$ length?): look at `d0` and `d0Out` in $x$ and $y$, both for all events and for the channeled ones ($\Delta\theta_x\gtrsim 5850\,\mu$rad, i.e. $\mu-4\sigma$ from a preliminary fit). The `d0Out` of the channeled events forms an almost perfect rectangle. A sliding window that maximizes the integral gives the crystal position with respect to the beam.
     - Angular filter: needs $\theta_0$ first (torsion map) to apply $|\theta_{in,x}-\theta_0|\leq\frac{1}{2}\theta_L$.
-- **$N_{ch}$:** on the filtered $\Delta\theta_x$ histogram, fit a Gaussian to the channeling peak using only the right side of the peak, then integrate around the peak.
+- **$N_{ch}$:** on the filtered $\Delta\theta_x$ histogram, fit a Gaussian to the channelling peak using only the right side of the peak, then integrate around the peak.
 - **$\epsilon_{ch}$ and its error:** binomial error.
 
 ## WEEK 3
 
 ### Measure the torsion correction
-Checkerboard grid search (1 mm $\times$ 1 mm) for the torsion correction (see [week 2](#measure-the-channeling-efficiency)) $\to$ [compute_channeling.py](../../data_analysis/compute_channeling.py):
+Checkerboard grid search for the torsion correction (see [week 2](#measure-the-channelling-efficiency)) $\to$ [compute_channelling.py](../../data_analysis/compute_channelling.py):
 - in every small square of the $xy$ beam distribution, find the $\theta_{x,in}$ that maximizes the efficiency with the $\frac{1}{2}\theta_L$ cut
 - build a 2D torsion map ($x$, $y$, angle shift). Fit these values over the whole crystal surface to get a continuous map: $z=p_0+p_1 x + p_2 y + p_3 y^2$, where $p_0$ is $\theta_{baseline}$, $p_1$ is $\tau_x$ and $p_2$ is $\tau_y$. The fit gives an average torsion along $y$, while the torsion along $x$ is negligible ($\tau_x\sim 0$).
 - the cut becomes $|\theta_{in,x}-(\theta_{0,center}+\tau_y\cdot d0_y)|\leq\frac{1}{2}\theta_L$. It accepts only the particles whose entry angle $\theta_{in}$ is at most $\theta_L/2$ away from the optimal local angle of the crystal plane at height $y$ ($\theta_{off} + \tau_y \cdot y$). This way the cut accounts for both the goniometer offset ($\theta_{off}$) and the twist ($\tau_y$) at the same time.
@@ -354,13 +363,16 @@ Results:
 ### Crystal edges found for each run
 
 Since the detectors are aligned, the shift we see between `d0` and `d0Out` has only physical causes.
+Selecting only the channelled particles, their footprint in the (x,y) plane, reveal the crzstal position with respect to the beam since if the particles get a deflection at around $\theta_b$ they are for sure getting channelled. And if they are getting channelled, they have for sure entered the crystal.  
+To find the precise position we search the position in the (x,y) plane with a fixed window of 2 mm $\times$ 12.8 mm (crystal face dimensions) that maximize the integral (number of particles inside the window). This search is conducted on the (x,y) map of the exit face (more clean) and then to project the position to the entry face we have to take into account the drift of the channelled particles along the x-axis.
+
 We can compute the $x$ shift of channeled particles precisely:
 - curvature radius $R=\frac{L}{\theta}\sim 12$ m
 - the lateral displacement at the end of an arc is $\Delta x = R (1 - \cos\theta)$
 - with $\cos\theta=1-\theta^2/2$ (small angles)
-- we obtain $\Delta x = \frac{L\cdot\theta}{2}$
+- we obtain $\Delta x = \frac{L\cdot\theta}{2} = 0.222$ mm
 
-Edges from [compute_edges1.py](../../data_analysis/compute_edges1.py) (channeling method):
+Edges from [compute_edges1.py](../../data_analysis/compute_edges1.py) (channelling method):
 
 | **run** | **$x_{min}$** | **$x_{max}$** | **$y_{min}$** | **$y_{max}$** |
 |-|-|-|-|-|
@@ -370,20 +382,6 @@ Edges from [compute_edges1.py](../../data_analysis/compute_edges1.py) (channelin
 |**8655**|0.5536 ± 0.1155 mm | 2.5536 ± 0.1117 mm|-6.9150 ± 0.1156 mm | 5.8850 ± 0.1117 mm|
 |**8656**|0.5546 ± 0.1155 mm | 2.5546 ± 0.1117 mm|-6.8750 ± 0.1156 mm | 5.9250 ± 0.1117 mm|
 
-> Superseded in part: see the corrections listed in [week 5](#open-points-and-checks), and the independent MCS-based edges in [week 13](#mcs-final-results).
-
-So we can also correct the Lindhard angle estimate:
-$$\theta_L=\bigg(1-\frac{\rho_c}{\rho}\bigg)\sqrt{\frac{2U_0}{E}}$$
-where:
-- $\rho_c=\frac{E}{U'(x_c)}$ is the critical radius
-- $E = p\beta c = 180\, \text{GeV}$ or $150\, \text{GeV}$
-- $U'(x_c)=5.7\text{ GeV/cm}$ for the (110) plane in silicon
-- $U_0=16\text{ eV}$ for silicon
-- $\rho=\frac{L}{\theta_b}$
-
-So for the $L=74\text{ mm}$ long crystals, with $\theta_b=6\text{ mrad}$:
-$\big(1-\frac{180\cdot 10\cdot 6 \cdot 10^{-3}}{74\cdot5.7}\big)\sqrt{\frac{2\cdot 16}{180\cdot 10^9}}=12.992\,\mu\text{rad}$ (180 GeV/c), or
-$\big(1-\frac{150\cdot 10\cdot 6 \cdot 10^{-3}}{74\cdot5.7}\big)\sqrt{\frac{2\cdot 16}{150\cdot 10^9}}=14.294\,\mu\text{rad}$ (150 GeV/c)
 
 ### Mapping the torsion
 I chose a parabolic fit function, i.e. the simplest model that describes the data accurately without hiding the physics:
@@ -403,47 +401,23 @@ Final results:
 | 2 | 8655              | 4.0 ± 0.1 urad/mm | -0.4 ± 0.1 urad/mm | (17.9 ± 0.1 [stat])%   | (6123 ± 1) urad | (20 ± 1) urad | 97%              |
 | 2 | 8656              | 4.0 ± 0.1 urad/mm | -0.5 ± 0.1 urad/mm | (17.9 ± 0.1 [stat])%   | (6122 ± 1) urad | (20 ± 1) urad | 97%              |
 
-"angle" and "sigma" are the mean and width of the Gaussian fit to the channeling peak in $\Delta\theta_x$. Final values (the efficiency, angle and sigma are the same as in [A.3](#a3-key-results)).
-
-### Studying the experimental setup
-
-- distances of the tracking planes from the crystal: [-12434.0, -10356.0, 487.0, 4714.0, ~~11004.0~~, ~~19533.0~~] (units not written down, presumably mm);
-- for the long crystals only the first four planes were used: two for the incoming track and two for the outgoing track;
-- the crystals are 74 mm long.
+"angle" and "sigma" are the mean and width of the Gaussian fit to the channelling peak in $\Delta\theta_x$. Final values (the efficiency, angle and sigma are the same as in [A.3](#a3-key-results)).
 
 ## WEEK 5
 
 ### Open points and checks
-
-**Edges** (the crystal width is $12.8\text{ mm}$):
-- correct how the edges along $y$ are found (they are statistically identical, since $\Delta y < \sigma_\mu$, compatibility 0.3): use a sliding window that maximizes the integral here too
-- rerun `compute_edges1.py` for each run to find the edges, and improve the step from 0.01 mm to 0.001 mm along $x$ and 0.01 mm along $y$
-- redo the plots of the spatial cut
-- redo the detector alignment check with the new edges and report the new results. A mean of $\sim 0.0029 \pm 0.0001$ is not compatible with zero, but it is negligible compared to the width of the Gaussian. The interpretation would change if the resolution were similar to the sigma of the Gaussian.
-- correct the margins in `compute_channeling.py`
 
 **Exclude the edges from the torsion analysis.** A local torsion angle cannot be measured where there is no beam, so only the beam-illuminated window is used:
 - `filter2_spatial_cut` and the fit need a different treatment of the edges: crop to where the data are
 - torsion-map grid range: along $y$, use $\mu\pm 3 \sigma$ of the beam or the quantiles (which do not assume Gaussian tails). It should be a separate, narrower range that follows where the beam actually has statistics
 - restricting the spatial-cut window too loses statistics. The data outside it are still used for the efficiency calculation, even if not for the fit
 
-**Run 8650** $\to$ compared in [compare_histo.py](../../data_analysis/preliminary_analysis/compare_histo.py):
+**Run 8650.**
 - Luigi and Melanie reported problems during data taking, including with one magnet. The run was taken at 150 GeV/c, and because of a beamline hardware constraint the current was also lowered (otherwise the particles would not follow the intended trajectory)
 - wider critical angle
-- wider channeling peak, because lower-momentum particles get kicked around more (MCS scales as $1/p$)
-- lower efficiency, because the dechanneling probability increases at lower energy (the trajectory is perturbed out of the channel more easily)
-- ❓ **open:** why is the channeling peak shifted by $\sim70\,\mu\text{rad}$? The tracker calibration is not the cause (see the [offset results](#calibrate-the-detectors-and-alignment-check))
-
-**Spikes in `d0Out_x`** (compare bins with spikes to bins without):
-- The periodic spikes in the downstream impact position of channeled particles are an instrumental artifact, purely geometric, not a beam or crystal effect. Each tracking plane measures a hit only to the precision of one readout strip, so the position from a single plane is quantized in steps of the strip pitch $p$. A track's slope is reconstructed from the difference between the hits on two planes separated by a baseline $L$, so the slope is quantized in steps of $p/L$. When the slope is extrapolated a distance $D$ back to the crystal exit (or any reference plane), the reconstructed position inherits a quantization step of order $Δx ≈ p × D / L$: a short baseline $L$ amplifies the step, a long one suppresses it.
-- In our setup the upstream arm spans $≈10\text{ m}$, while the downstream arm spans only $≈0.5\text{ m}$, a factor of $\sim20$ in $L$. For a comparable extrapolation distance $D$, the downstream reconstructed position is therefore quantized in steps roughly $20×$ coarser than upstream. This coarse grid shows up as periodic spikes in `d0Out_x`, while the much finer slope resolution of the upstream arm keeps its position distribution effectively continuous.
-
-**Other to-dos noted this week:**
-- confidence levels and similar
-- for each bin of the efficiency map, look at how different the $\Delta\theta$ vs $\theta$ plots are for different efficiencies
-- understand multiple Coulomb scattering (MCS) $\to$ [below](#multiple-coulomb-scattering)
-- MCS: select one outgoing angle and check the incoming one ([PDG on MCS](https://pdg.lbl.gov/2023/reviews/rpp2023-rev-passage-particles-matter.pdf#section.34.3))
-- draw a better experimental layout, ask Luigi about the beam window and confirm where the vacuum pipes are
+- wider channelling peak, because lower-momentum particles get kicked around more (MCS scales as $1/p$)
+- lower efficiency, because the dechannelling probability increases at lower energy (the trajectory is perturbed out of the channel more easily)
+- **open:** why is the channelling peak shifted by $\sim70\,\mu\text{rad}$? The tracker calibration is not the cause (see the [offset results](#calibrate-the-detectors-and-alignment-check))
 
 ### Multiple Coulomb Scattering
 ![Multiple Coulomb scattering](image-3.png)
@@ -492,9 +466,9 @@ $\theta_0=66.5 \,\mu\text{rad}$
 
 ### Measuring multiple coulomb scattering
 
-$\to$ implemented in [compute_edges2.py](../../data_analysis/compute_edges2.py). This method is independent of the channeling efficiency and of the torsion.
+$\to$ implemented in [compute_edges2.py](../../data_analysis/compute_edges2.py). This method is independent of the channelling efficiency and of the torsion.
 
-The current method ([compute_edges1.py](../../data_analysis/compute_edges1.py)) finds the crystal edges by isolating the channeled particles and using their impact positions: the densest region is taken as the crystal footprint. But this uses only the channeled fraction, ~20% of the particles that actually crossed the crystal. Luigi suggested a method that does not rely on channeling at all: every particle that physically traverses the crystal picks up extra multiple Coulomb scattering that a particle passing beside the crystal does not.
+The current method ([compute_edges1.py](../../data_analysis/compute_edges1.py)) finds the crystal edges by isolating the channeled particles and using their impact positions: the densest region is taken as the crystal footprint. But this uses only the channeled fraction, ~20% of the particles that actually crossed the crystal. Luigi suggested a method that does not rely on channelling at all: every particle that physically traverses the crystal picks up extra multiple Coulomb scattering that a particle passing beside the crystal does not.
 
 - in small $(x,y)$ bins across the beam spot, compute the width (Gaussian sigma or RMS) of the outgoing angular distribution $\Delta\theta_x$ (or $\theta_{out}$), instead of the position of the channeled peak
 - $\Delta\theta_x$ is taken only in a range of $\pm 150\,\mu\text{rad}$, to exclude channeled particles. MCS is a purely statistical process, described by a Gaussian around zero.
@@ -504,7 +478,6 @@ The current method ([compute_edges1.py](../../data_analysis/compute_edges1.py)) 
 2. why is the width outside the crystal $\sim12\,\mu\text{rad}$ and not zero? Even without the crystal, particles do not travel on a perfectly straight track (detector resolution, plus a little air; see [week 12](#to-do-about-mcs))
 
 RESULTS (first version):
-- along $y$ the width is $\sim 8.4\text{ mm}$ instead of $12.8\text{ mm}$. To try: use only one slice. It could also be because what we see is the *primary clean beam* (the torsion analysis does not use the edges anyway) $\to$ in fact the clamps and the clean beam are being detected
 - along $x$ the width is exactly $\sim2\text{ mm}$
 - along $x$ outside the crystal $\sigma\sim12\,\mu\text{rad}$, which corresponds to the detector resolution, and inside the crystal the width increases to the MCS value (final numbers in [week 13](#mcs-final-results))
 
@@ -516,14 +489,13 @@ RESULTS (first version):
 
 - angle errors:
     - $\theta_{in,x}$ and $\theta_{in,y}$: $\sim8.89\,\mu\text{rad}$ for 8430/8431 and $\sim9.67\,\mu\text{rad}$ for 8650/8655/8656
-    - $\theta_{out,x}$ and $\theta_{out,y}$: $\sim0\,\mu\text{rad}$
-    > ❓ This contradicts [week 1](#looking-at-data-structure), which gives `thetaOutErr` $\sim 8.9\,\mu$rad for 8430/8431. The next line assumes that the downstream angle has the same error as the upstream one.
-    - if the downstream angle has the same error, then $\Delta\theta$ has an error of $\sim12.57\,\mu\text{rad}$ (8430/8431) or $\sim13.67\,\mu\text{rad}$ (8650/8655/8656)
-    - they do not need to be taken into account in the edge finding
+    - then $\Delta\theta$ has an error of $\sim12.57\,\mu\text{rad}$ (8430/8431) or $\sim13.67\,\mu\text{rad}$ (8650/8655/8656)
+from Melanie documentation: $9.0\mu\text{rad}$ in $\theta_{in}$ and $9.1\mu\text{rad}$ in $\theta_{out}$
 
 - `d0` errors:
     - $d_{in,x}$ and $d_{in,y}$: $\sim0.105473\text{ mm}$ for 8430/8431 and $\sim0.115547\text{ mm}$ for 8650/8655/8656
     - $d_{out,x}$ and $d_{out,y}$: $\sim0.093297\text{ mm}$ for 8430/8431 and $\sim0.111709\text{ mm}$ for 8650/8655/8656
+we can use 0.1 mm
 
 In [`compute_edges1.py`](../../data_analysis/compute_edges1.py):
 - add in quadrature the `d0` errors (tracker resolution on the coordinates) and the uncertainty due to the binning choice
@@ -533,16 +505,12 @@ In [`compute_edges2.py`](../../data_analysis/compute_edges2.py):
 - resolution subtraction: the MCS width is a convolution of physics and tracker resolution, and the resolution adds in quadrature to a Gaussian width, not linearly
 - the transition parameter (parameter 4 of the erf fit) is where the d0 resolution shows up in the edge finding. It is already fitted from the data, but it can be cross-checked: if the fitted transition is clearly larger than the mean resolution, there is real edge roughness beyond pure detector blur.
     - the fitted transition along x is $\sim 0.092$ mm and the resolution is $0.105$ mm, so the edge is as sharp as the tracker resolution allows (good sign)
-- systematic smearing: quantify how much the cuts are affected by the finite d0 and theta resolution
-
-In [`compute_channeling.py`](../../data_analysis/compute_channeling.py):
-- error on the Lindhard cut: cut at $\theta_L/2\,\pm$ a variation instead of exactly $\theta_L/2$, to get an additional systematic error for theta
 
 ### Computing efficiency errors
 
 - torsion error (from the fit):
-    - every square bin now has a local $\theta_0\pm\sigma$ and a local $\epsilon_{ch}\pm\sigma$
-    - `h2_torsion_map` now carries real per-bin errors (from the local Gaussian fit above) instead of ROOT's default sqrt(content). This makes the surface fit a proper inverse-variance-weighted $\chi^2$ fit. Bins near the edges of the acceptance get a large `local_theta_0_err` and are automatically down-weighted, instead of weighing as much as the clean core bins.
+    - every square bin has a local $\theta_0\pm\sigma$ and a local $\epsilon_{ch}\pm\sigma$
+    - `h2_torsion_map` carries real per-bin errors (from the local Gaussian fit above) instead of ROOT's default sqrt(content). This makes the surface fit a proper inverse-variance-weighted $\chi^2$ fit. Bins near the edges of the acceptance get a large `local_theta_0_err` and are automatically down-weighted, instead of weighing as much as the clean core bins.
     - `eff_err_stat` is the binomial (statistical) error on eff_ch, as before. A systematic term is added for the uncertainty of the torsion-map baseline, `theta_0_baseline_err`: rerun the Lindhard cut and the efficiency with theta_0 shifted by ±1 sigma, and take half the resulting spread in eff_ch.
     - this is deliberately a re-evaluation rather than an analytic slope propagation, because the sensitivity of the acceptance is NOT uniform. It is large where the local efficiency is still near its ~25% core value, and it vanishes towards the edges, where the local efficiency drops to ~0%. Rerunning the actual cut captures that shape automatically instead of assuming one fixed slope.
 
@@ -566,7 +534,7 @@ Ratio (RMS/stat_err)  = 1.19  (consistent with binomial)
 
 How (shift-and-rerun):
 1. recompute `filter3_Lindhard_cut()` with the varied parameter
-2. recompute `channeling_efficiency()`
+2. recompute `channelling_efficiency()`
 3. systematic error = half the difference between the two efficiencies, $|\epsilon_{up}-\epsilon_{down}|/2$
 4. total error: add the errors in quadrature, assuming independence. Two of them are not obviously independent: the spatial-box shift changes which particles enter the torsion-map fit, which slightly changes `fit_params`. But the nominal `fit_params` are reused for the box variation, which assumes independence by construction. *Wording for the thesis: "systematics treated as uncorrelated; box and torsion-map re-fit not jointly propagated."*
 
@@ -576,18 +544,9 @@ Main sources:
 - *torsion map grid binning* (`nx_slices`, `ny_slices`):
 rerun `torsion_map` with a coarser (`nx_slices=5`) or finer x-binning and check the stability of $\tau_x$ (if $\tau_x$ shifts by more than its statistical error, it is a systematic worth quoting)
 - *n-sigma integration window for $N_{ch}$* (bin min / bin max):
-vary the lower bound (e.g. $2.5σ$ vs $3.5σ$) and take half the spread in efficiency. This is cheap: it needs only the final `channeling_efficiency` integration step, not the spatial/torsion/Lindhard chain.
-- *preliminary channeling selection cut* $\mu-3\sigma$:
+vary the lower bound (e.g. $2.5σ$ vs $3.5σ$) and take half the spread in efficiency. This is cheap: it needs only the final `channelling_efficiency` integration step, not the spatial/torsion/Lindhard chain.
+- *preliminary channelling selection cut* $\mu-3\sigma$:
 this threshold (`preliminary_cut_on_deltatheta`) decides which events count as "channeled" when building the torsion map and the spatial box, so it sits upstream of everything. Varying it (e.g. $μ − 2.5σ$ vs $μ − 3.5σ$) and checking how much $τ_x$, $τ_y$ and the final edges shift tests whether the downstream chain is sensitive to this somewhat arbitrary choice.
-- *crystal dimension box*:
-shift the x margins by ± the $d_0$ error ($0.1\text{ mm}=5\%$).
-As expected, the efficiency is higher with narrower margins and lower with broader ones. Statistics drop near the edges, and the local angular acceptance is less precise there (miscut, edge damage). This is consistent with cutting the edges when computing the efficiency, since the signal is less reliable near them. It is not an artifact of the method: 0.105 mm out of 2 mm is the spatial resolution relative to the smallest crystal dimension, so the efficiency is expected to be sensitive to it.
-- *crystal cut margins*:
-define where the final efficiency is computed, a subset of the entrance surface. Needs a refit of the torsion map with different margins.
-- *critical angle $\theta_L$*
-- *background subtraction*: not applied
-- *shift of $\theta_0$ by ± its fit error*:
-tests how much the efficiency changes if the baseline is shifted by ±1σ of its fit error
 
 ## WEEK 7
 
@@ -595,7 +554,7 @@ tests how much the efficiency changes if the baseline is shifted by ±1σ of its
 
 **Geant4** is a Monte Carlo toolkit for simulating particles passing through matter. Given a geometry, a set of materials, and a physics list (which processes are switched on: multiple scattering, ionization, hadronic interactions, etc.), it steps particles through space and simulates their interactions stochastically. `g4FTFP_BERT` is a standard hadronic physics list (Fritiof model at high energy, Bertini cascade at low energy): general-purpose, no crystal physics.
 
-**BDSIM** is a Geant4-based application built for accelerator beamlines. It turns an accelerator lattice description into Geant4 geometry and tracks the beam through it, including realistic material interactions in collimators, targets and, through an extension, bent-crystal channeling. Its input language, *gmad*, looks like MAD-X syntax but describes beamline elements, materials, beam parameters and physics options.
+**BDSIM** is a Geant4-based application built for accelerator beamlines. It turns an accelerator lattice description into Geant4 geometry and tracks the beam through it, including realistic material interactions in collimators, targets and, through an extension, bent-crystal channelling. Its input language, *gmad*, looks like MAD-X syntax but describes beamline elements, materials, beam parameters and physics options.
 
 **BDSIM-Link** (used by both scripts) is a hybrid tracking mode. An external code (here xtrack/xsuite) does the fast, analytic tracking through the magnets, and hands particles to Geant4/BDSIM only at the few elements where detailed matter interaction matters (a collimator jaw, a target, a crystal). This is much cheaper than tracking the whole ring in Geant4.
 
@@ -638,8 +597,6 @@ $\theta_{MCS} = \sqrt{\sigma_{high}^2-\sigma_{bsl}^2} = \sqrt{(\sigma_{bsl} + \s
 *but the jump $(\sigma_{high} - \sigma_{bsl})$ looks more compatible with $\theta_{mcs}^{th}$*
 
 **Considerations:**
-- besides the baseline and the high level, whose difference in quadrature should give $\theta_{mcs}$, I can also:
-- take into account the angular resolution (of $\Delta\theta_x$): $\sim 8.89$ µrad (8430/8431) or $9.67$ µrad (8650/8655/8656)
 - compare the impact position resolution with the width of the erf transition (how blurred the edge is), as a quality check. The gradient should not be arbitrary: it should be explained by the tracker's spatial resolution (`d0Err_x/y`, the uncertainty on the impact position). If the two numbers are comparable, the blurred edge in the fit is just the known instrumental resolution, not a physically gradual edge of the crystal (not edge damage or extensive mechanical damage). If the fitted transition were much wider than d0Err, something else would be going on.
 - **material of the clamps:** in the Highland formula $p, \beta, z$ depend on the beam, while $x, X_0$ depend on the material traversed. Assuming $x$ (thickness along $z$) equal to the crystal or slightly more ($\sim 80\,\text{mm}$), I can solve for $X_0$:
     - stainless steel (Fe based) $X_0\sim 1.76\,\text{cm}$ $\to$ $\theta_{MCS} = 191.99$ µrad (for $l=100\,\text{mm}$)
@@ -651,12 +608,6 @@ $\theta_{MCS} = \sqrt{\sigma_{high}^2-\sigma_{bsl}^2} = \sqrt{(\sigma_{bsl} + \s
     (measured clamp value: ≈100 µrad, [week 13](#mcs-final-results))
 
 ## WEEK 9
-
-To do (status at handover: see [A.6](#a6-open-points-and-known-issues)):
-- check the distribution of $\theta_{out}$ alone, not the angular deflection
-- use the original beam distribution from real data in the simulation $\to$ done in [weeks 10–11](#study-the-beam-distribution)
-- for the "bin at zero" problem, look at the other features of the particles that get zero change in angle, to find a common pattern
-- run pions (see `simulation/bdsim_shortcrystal/run_simulation_π.py`)
 
 ## WEEK 10
 
@@ -739,7 +690,7 @@ rng = np.random.default_rng(seed=82)
 samples = rng.multivariate_normal(mean=mu_avg, cov=cov_avg, size=npart)
 ```
 
-### Channeling Analysis on the simulated short crystal
+### Channelling Analysis on the simulated short crystal
 
 (The variables `delta` (momentum deviation), `zeta` (longitudinal coordinate), `ptau` (energy deviation), `pdg_id` and `weight` are currently not saved.)
 
@@ -748,7 +699,7 @@ samples = rng.multivariate_normal(mean=mu_avg, cov=cov_avg, size=npart)
 - aperture: it describes the surrounding vacuum pipe/housing, the mechanical structure around the crystal. `cry1.aper1` is now 50 mm. It was 100 m before, so many particles did not pass through the crystal and survived with $\Delta\theta=0$. Keeping it larger than the crystal also keeps the `state_out` filter physically meaningful, because it separates "survived the aperture" from "hit the crystal".
 - *spatial cut* (only the particles that actually enter the crystal), on the impact position: $|x_{in}| < x_{size}/2$ and $|y_{in}| < y_{size}/2$.
 - *Lindhard cut:* $|\theta_{in}| < \theta_L/2$, which selects the particles that can potentially be channeled.
-- the channeling efficiency is then computed on this subset (entered the crystal and within the angular acceptance)
+- the channelling efficiency is then computed on this subset (entered the crystal and within the angular acceptance)
 
 ### Simulation results - short crystal
 
@@ -999,7 +950,7 @@ $$T_{tot} = \frac{x_{air,1}}{X_{0,air}} + \frac{x_{crystal}}{X_{0,crystal}} + \f
 with $X_0^{air} \approx 30420 \text{ cm}$ and $X_0^{Si} \approx 9.36 \text{ cm}$.
 Contributions: for $74 \text{ mm}$ of crystal, $T_{cryst} = \frac{7.4}{9.36} \approx 0.79$; even assuming $100 \text{ cm}$ of air, $T_{air} = \frac{100}{30420} \approx 0.003$.
 
-Along $y$ the measurement should be cleaner, because channeling, volume reflection and dechanneling all happen along the bending direction, $x$, while along $y$ there is pure MCS.
+Along $y$ the measurement should be cleaner, because channelling, volume reflection and dechannelling all happen along the bending direction, $x$, while along $y$ there is pure MCS.
 
 (calculations in [week 12: to do about MCS](#to-do-about-mcs))
 
@@ -1008,11 +959,11 @@ Along $y$ the measurement should be cleaner, because channeling, volume reflecti
 Analyze the track deflections across the transverse coordinates to measure MCS.
 When the local angular spread $\sigma(\Delta\theta)$ is mapped as a function of the transverse track position ($x$, $y$), material transitions appear as sharp steps convolved with the spatial resolution of the telescope, and are modeled with error functions.
 
-Channeling, volume reflection and dechanneling depend on the orientation of the crystal planes, which in our crystal are bent to deflect in the $x$ direction (this is why the channeling peak appears in $Δθ_x$ and not in $Δθ_y$). The $y$ direction is transverse to the bending plane, so it is not affected by these effects. It is sensitive only to isotropic MCS (a projection of the same multiple Coulomb scattering) and to the instrumental resolution.
+Channelling, volume reflection and dechannelling depend on the orientation of the crystal planes, which in our crystal are bent to deflect in the $x$ direction (this is why the channelling peak appears in $Δθ_x$ and not in $Δθ_y$). The $y$ direction is transverse to the bending plane, so it is not affected by these effects. It is sensitive only to isotropic MCS (a projection of the same multiple Coulomb scattering) and to the instrumental resolution.
 
 1. make 2D distributions of track position vs deflection angle, to check whether a cut on the incoming angle is needed (VR or channeled particles must be excluded).
 2. filtering out channeled particles is easy ($\Delta\theta \ll \theta_b$). But unlike the short crystals, there is no way to isolate single regions (VR, channeled, dechanneled, amorphous) along $\Delta\theta_x$. Indeed, the analysis on $\Delta\theta_x$ gives unreliable results (distributions not Gaussian, not centered at zero, and too wide compared with the theory). This is consistent with the expectation that no filtering of $θ_{in}$ can remove the VR.
-3. use $\Delta\theta_y$ instead: it is not the channeling axis, so the interactions should be pure MCS (isotropic) plus detector resolution.
+3. use $\Delta\theta_y$ instead: it is not the channelling axis, so the interactions should be pure MCS (isotropic) plus detector resolution.
 4. iterative Gaussian slices: project each spatial bin of the crystal onto the deflection axis ($\Delta\theta_y$), do an initial Gaussian fit within $\pm 2.5\times RMS$, then automatically refine the fit range to $\mu\pm2.5\sigma$ with the fitted parameters (rejecting unstable fits).
 5. record the resulting profile: bin centers ($x$ or $y$) vs fitted width $\sigma$.
 6. erf fit along $x$ (air $\to$ crystal $\to$ air) and along $y$ (air $\to$ clamp $\to$ crystal $\to$ clamp $\to$ air).
@@ -1077,19 +1028,19 @@ Crystal edges and widths from the MCS method:
 1. keep surviving particles: `state_out == 1`
 2. geometrical cut: the simulation script centers the crystal at zero, so the cut is a box, $(|x_{in}|<cry_x/2, |y_{in}|<cry_y/2)$
 3. critical angle selection: within $\pm \theta_L/2$
-4. channeling analysis: Gaussian fit around the channeled peak and integral. Include in $N_{tot}$ also the particles that could have been channeled but did not survive.
+4. channelling analysis: Gaussian fit around the channeled peak and integral. Include in $N_{tot}$ also the particles that could have been channeled but did not survive.
 
 Also studied:
 - multiple Coulomb scattering
 - volume reflection fraction: near $\Delta\theta \approx -θ_L$ $\to$ $14\%$
-- dechanneling: histogram of $\Delta\theta_x$ between 0 and the peak, on the attempted population
+- dechannelling: histogram of $\Delta\theta_x$ between 0 and the peak, on the attempted population
 - energy lost in the crystal
 
 ## WEEK 15
 
 ### MCS in simulations
 
-In the simulation, MCS in silicon is already included, and so are nuclear interactions (for dechanneled and volume-reflected particles; for channeled particles their effect comes from the channeling model).
+In the simulation, MCS in silicon is already included, and so are nuclear interactions (for dechanneled and volume-reflected particles; for channeled particles their effect comes from the channelling model).
 What has to be added by hand is the **tracker uncertainty**.
 
 #### How to apply the smear
@@ -1159,7 +1110,7 @@ Example: [https://github.com/xsuite/xcoll/blob/main/examples/everest_crystal.py]
 | Block stability | The procedure. | The RMS/error ratio. |
 
 **Preliminary analysis**
-- **$\Delta\theta_x$ spectrum:** the first section of chapter 4 can present it with the peaks identified (unchanneled, volume reflection, channeled, dechanneling plateau).
+- **$\Delta\theta_x$ spectrum:** the first section of chapter 4 can present it with the peaks identified (unchanneled, volume reflection, channeled, dechannelling plateau).
 - **Beam profile and divergence:** if it is already in chapter 2 (`tab:beamdivergence`), leave it there. Otherwise it goes in chapter 4 as beam characterisation, because it is also the input to the simulation in chapter 5.
 - **8650 exploration:** this is a result, so it goes in chapter 4.
 - **Strip spikes:** keep a short paragraph in chapter 3, because it is an instrumental effect that explains a feature of the footprint figure.
@@ -1172,7 +1123,7 @@ The shared parts go in chapter 3: the efficiency definition, $N_{tot}$, $N_{ch}$
 ### Simulation results: BDSIM vs Xcoll, short and long crystal
 
 Notes per simulation:
-- BDSIM long: among the channeled particles, those that enter within $\Delta x\sim0.222\,\text{mm}$ of the right edge exit through the side face before reaching the end. They lose channeling or exit with a reduced $\Delta\theta$, and so are rejected. The cutoff is not entirely sharp: particles that exit the side within the last 20% of the length are not rejected, so there is a blurred band of $0.08\,\text{mm}$
+- BDSIM long: among the channeled particles, those that enter within $\Delta x\sim0.222\,\text{mm}$ of the right edge exit through the side face before reaching the end. They lose channelling or exit with a reduced $\Delta\theta$, and so are rejected. The cutoff is not entirely sharp: particles that exit the side within the last 20% of the length are not rejected, so there is a blurred band of $0.08\,\text{mm}$
 - BDSIM short: smearing added
 - Xcoll long: same analysis as BDSIM
 - Xcoll short
@@ -1188,7 +1139,7 @@ Notes per simulation:
 
 - $P_{inel}$: fraction of particles lost by inelastic nuclear interaction. In the simulation it is the fraction with `state_out != 1`; in theory $P_{inel}=1-e^{-L/\lambda}$ ([week 11](#simulation-results---short-crystal)).
 - $f_L$: fraction of particles within the Lindhard acceptance, in theory $f_L=\mathrm{erf}\big(\frac{\theta_L/2}{\sqrt{2}\,\sigma_x}\big)$ with $\sigma_x=\sqrt{\sigma_{x,beam}^2+\sigma_{detector}^2}$.
-- $\theta_b$, $\sigma$: mean and width of the Gaussian fit to the channeling peak.
+- $\theta_b$, $\sigma$: mean and width of the Gaussian fit to the channelling peak.
 
 Comparison plots: `simulation/compare/{long,short}_comparison_dtheta_x.{png,pdf}` (`python compare_crystal.py <long|short>`).
 Final values (smeared efficiency: same as [A.3](#a3-key-results)).
@@ -1282,7 +1233,7 @@ root [3]
 
 ### TCCP simulations
 
-$\to$ channeling efficiency vs bending radius:
+$\to$ channelling efficiency vs bending radius:
 - pencil beam
 - TWOCRYST H8 beam (with and without smearing)
 - my H8 beam (with and without smearing)
