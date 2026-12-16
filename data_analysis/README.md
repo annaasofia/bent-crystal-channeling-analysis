@@ -76,7 +76,7 @@ Single scripts (they can be launched from any folder; plots always go to `data_a
 | Event rate / spill statistics | `python preliminary_analysis/count_rate.py <run>` | `plots/plots_event_rate/` |
 | List branches of a file | `python preliminary_analysis/open.py <run>` | terminal |
 | Event counts with RDataFrame | `python preliminary_analysis/open_as_df.py <run>` | terminal |
-| Goniometer / run consistency | `python preliminary_analysis/checkdata1.py` (asks for the run) | terminal |
+| Goniometer / run consistency | `python preliminary_analysis/checkdata.py` (asks for the run) | terminal |
 
 `compute_channeling.py` also writes, in its plot folder, the events of the final
 selection: `dtheta_data.npy` (Δθx only) and `final_selection_raw.npz` (angles,
