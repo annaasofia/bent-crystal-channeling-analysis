@@ -5,8 +5,13 @@ import numpy as np
 # import matplotlib as mpl
 # import matplotlib.pyplot as plt
 import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../xcoll_longcrystal'))
-import simulation_functions as simfun
+# shared beam model and BDSIM interface file are in simulation/common/
+# (on HTCondor they are copied next to the script: then those copies are used)
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+COMMON_DIR = HERE if (HERE / "beam_model.py").exists() else Path(__file__).resolve().parents[2] / "common"
+sys.path.insert(0, str(COMMON_DIR))
+import beam_model as simfun
 
 import xobjects as xo
 import xtrack as xt

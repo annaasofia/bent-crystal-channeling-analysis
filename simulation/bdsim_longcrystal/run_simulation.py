@@ -4,9 +4,15 @@ import bdsim
 import xpart as xp
 from datetime import datetime
 from scipy.stats import norm
-import simulation.bdsim_longcrystal.simulation_functions as simfun
 import time
 import sys
+# shared beam model and BDSIM interface file are in simulation/common/
+# (on HTCondor they are copied next to the script: then those copies are used)
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+COMMON_DIR = HERE if (HERE / "beam_model.py").exists() else Path(__file__).resolve().parents[1] / "common"
+sys.path.insert(0, str(COMMON_DIR))
+import beam_model as simfun
 
 jobid = int(sys.argv[1])
 t0 = time.time()
@@ -14,7 +20,7 @@ drift = xt.Drift(length=1)
 line = xt.Line(elements=[drift])
 line.particle_ref = xt.Particles(mass0=xt.PROTON_MASS_EV, q0=1, energy0=180e9)
 
-bds_link = bdsim.BDSLinkTrackerInterface.GetInstance("./trackerInterface.gmad",
+bds_link = bdsim.BDSLinkTrackerInterface.GetInstance(str(COMMON_DIR / "trackerInterface.gmad"),
                                                      referenceParticlePDG=2212,
                                                      referenceKineticEnergy=180e3, # MeV
                                                     relativeEnergyCut=0.1,

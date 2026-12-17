@@ -1,3 +1,20 @@
+"""
+Beam model of the simulations: the incoming H8 beam measured in the data.
+
+For each of the 5 runs (run 1..5 = 8430, 8431, 8650, 8655, 8656) the mean vector and the
+covariance matrix of (x, y, theta_x, theta_y) of the beam core come from
+data_analysis/channeling_functions.beam_covariance(). The runs are combined weighted
+by their number of events (N_LIST).
+
+Units: the matrices below are in mm and urad; cov_matrix() and mean_vector() return
+them in m and rad (SCALE), ready for xtrack/xcoll particles.
+
+Used by every run_simulation*.py:
+    sys.path.insert(0, <path of simulation/common>)
+    import beam_model as simfun
+    mu = simfun.mean_vector()
+    cov, eigvals, n_list = simfun.cov_matrix(sigma_det_x=9e-6, sigma_det_y=9e-6)
+"""
 import numpy as np
 
 SCALE = np.array([1e-3, 1e-3, 1e-6, 1e-6])
