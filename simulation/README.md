@@ -3,11 +3,11 @@
 Simulations of 180 GeV/c protons crossing a bent silicon crystal, with the incoming
 beam sampled from the beam measured in the H8 data. Two codes are compared:
 
-- **BDSIM** (Geant4 with the crystal-channeling physics), driven from Xsuite through
+- **BDSIM** (Geant4 with the crystal-channelling physics), driven from Xsuite through
   `BDSLinkTrackerInterface` (BDSIM-link);
 - **Xcoll** (`EverestCrystal`, Xsuite collimation package).
 
-The simulated deflection distributions are analysed like the data (channeling
+The simulated deflection distributions are analysed like the data (channelling
 efficiency, peak, width, detector smearing) and compared with
 `data_analysis/` in `compare/`.
 
@@ -39,7 +39,7 @@ Each simulation folder has the same two steps:
 
 1. `run_simulation*.py` tracks the particles and writes one `.npz` file;
 2. `plot_simulation.py` reads the `.npz`, applies the detector smearing, computes the
-   channeling efficiency and makes the plots (`plots*/`); it also saves the final
+   channelling efficiency and makes the plots (`plots*/`); it also saves the final
    smeared Delta theta_x as `dtheta_x_final_smeared_<code>.npy`, used by `compare/`.
 
 ## Requirements
@@ -53,14 +53,14 @@ Python bindings (`import bdsim`).
 
 ```bash
 # short crystal
-python bdsim_shortcrystal/run_simulation.py           # -> cry1_<timestamp>.npz   (1e6 protons)
-python xcoll_shortcrystal/run_simulation.py           # -> runs/cry2_<timestamp>.npz (1e7)
+python bdsim_shortcrystal/run_simulation.py           # -> cry1_<timestamp>.npz   
+python xcoll_shortcrystal/run_simulation.py           # -> runs/cry2_<timestamp>.npz 
 
 # long crystal
-python bdsim_longcrystal/run_simulation.py <jobid>    # -> cry2_<jobid>.npz (1e4 protons per job,
-                                                      #    seed = jobid; many jobs are merged
-                                                      #    into runs/cry2_merged6_slim.npz)
-python xcoll_longcrystal/run_simulation.py            # -> runs/cry2_<timestamp>.npz (2e7)
+python bdsim_longcrystal/run_simulation.py <jobid>    # -> cry2_<jobid>.npz 
+                                                      #    seed = jobid; jobs are merged
+                                                      #    into runs/cry2_merged6_slim.npz
+python xcoll_longcrystal/run_simulation.py            # -> runs/cry2_<timestamp>.npz
 
 # analysis (in each folder; ROUTINE = bdsim or xcoll chooses the input file)
 python plot_simulation.py bdsim
@@ -112,7 +112,7 @@ p.show()
 
 | attribute | what it is | useful here? |
 |---|---|---|
-| `zeta`, `delta` | relative longitudinal position, relative momentum deviation | yes: energy–channeling correlations |
+| `zeta`, `delta` | relative longitudinal position, relative momentum deviation | yes: energy–channelling correlations |
 | `ptau`, `pzeta` | normalised energy / momentum | redundant with `delta` |
 | `s` | absolute longitudinal position along the line | no: the line is only drift + crystal |
 | `at_element` | element where the particle is / was lost | yes, for lost particles (`state != 1`) |
@@ -146,7 +146,7 @@ Bρ = 600.415 T·m), normalised emittances 2.5 µm (x) and 1 µm (y), `zeta = de
 
 `common/beam_model.py` reproduces the incoming H8 beam. For each of the five data runs
 (8430, 8431, 8650, 8655, 8656) the mean and covariance of (x, y, θx, θy) in the beam core
-come from `data_analysis/channeling_functions.beam_covariance()`; the runs are combined
+come from `data_analysis/channelling_functions.beam_covariance()`; the runs are combined
 weighted by their number of events. The particles are sampled with
 
 ```python
