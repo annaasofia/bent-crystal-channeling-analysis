@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm, colors
 
-ANGLES = np.array([6, 7, 8, 9, 10, 11])                 # bending angles [mrad]
+ANGLES = np.array([6, 7, 8, 9, 10, 11, 12, 13])                 # bending angles [mrad]
 REAL = [(74, 6), (70, 7)]                              # real crystals: (length [mm], angle [mrad])
 
 # (key, file tag, column: 0 = not smeared, 2 = smeared, color, label)
@@ -147,7 +147,7 @@ for ax in axes[0]:
 h, l = axes[0, 0].get_legend_handles_labels()
 h.append(plt.Line2D([], [], marker="o", ms=14, mfc="none", mec="black", mew=2, ls="none"))
 l.append("real crystals (74 mm at 6 mrad, 70 mm at 7 mrad)")
-fig.legend(h, l, loc="outside lower center", ncol=len(ANGLES) + 1, fontsize=13)
+fig.legend(h, l, loc="outside lower center", ncol=5, fontsize=13)
 fig.savefig("eff_ratios.png", dpi=200)
 plt.close(fig)
 print("saved eff_ratios.png")

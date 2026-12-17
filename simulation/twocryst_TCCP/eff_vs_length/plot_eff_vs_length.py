@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-ANGLES = [6, 7, 8, 9, 10, 11]   # bending angles [mrad]
+ANGLES = [6, 7, 8, 9, 10, 11, 12, 13]   # bending angles [mrad]
 
 # real crystals: length [mm] for a given bending angle [mrad]
 REAL = {7: 70, 6: 74}
@@ -57,8 +57,8 @@ for angle in ANGLES:
     plt.close(fig)
     print(f"saved eff_vs_length_{angle}mrad.png")
 
-# all angles in a single image: 2 rows x 3 columns, one common legend below
-fig, axes = plt.subplots(2, 3, figsize=(24, 13), layout="constrained", sharey=True)
+# all angles in a single image: 2 rows x 4 columns, one common legend below
+fig, axes = plt.subplots(2, 4, figsize=(32, 13), layout="constrained", sharey=True)
 fig.suptitle("Channelling efficiency vs crystal length - XCOLL", fontsize=20)
 for ax, angle in zip(axes.flat, ANGLES):
     plot_angle(ax, angle, legend=False)

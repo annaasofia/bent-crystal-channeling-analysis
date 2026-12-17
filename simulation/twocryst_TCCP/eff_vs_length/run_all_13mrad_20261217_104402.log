@@ -981,3 +981,1083 @@ theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
 Removed 78mm_xcoll_h8_13mrad.npz
 
 =================== L = 80 mm | beam = pencil | 11:04:30 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.10 seconds.
+Data saved in: 80mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 80.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.65 urad
+Total particles: 10000000
+Not survived: 823431 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 9176569 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 8.2%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 8.2%
+--------------------------------------------------
+Channeling peak = 12996.93 ± 0.43 urad | Sigma = 4.52 ± 0.19 | chi2/ndf = 19465.89 (33 bins)
+N_ch = 2631033 ± 226304 (fit)
+--------------------------------------------------
+Channeling peak = 12996.93 ± 0.43 urad | Sigma = 4.52 ± 0.19 | chi2/ndf = 19465.89 (33 bins)
+N_ch = 2631033 ± 226304 (fit)
+[not smeared] eff = (26.31 ± 2.26 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (26.31 ± 2.26 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (31.63 ± 0.01) %
+[smeared]     eff(3σ) = (31.63 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 80mm_xcoll_pencil_13mrad.npz
+
+=================== L = 80 mm | beam = beam | 11:05:19 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.97 seconds.
+Data saved in: 80mm_xcoll_beam_13mrad.npz
+crystal_length = 80.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.65 urad
+Total particles: 10000000
+Not survived: 589366 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3112786 = 33.1%
+Sopravvissute che hanno mancato il cristallo: 6297848 = 66.9%
+f = 306701/3656395 = 8.4%
+P_inel (tutte le geometriche)   = 14.9%
+P_inel (fuori finestra Lindhard) = 15.4%
+P_inel (dentro finestra)         = 8.8%
+--------------------------------------------------
+Channeling peak = 12997.92 ± 0.26 urad | Sigma = 6.34 ± 0.14 | chi2/ndf = 142.04 (34 bins)
+N_ch = 90040 ± 3577 (fit)
+--------------------------------------------------
+Channeling peak = 12998.20 ± 0.07 urad | Sigma = 10.06 ± 0.05 | chi2/ndf = 3.90 (36 bins)
+N_ch = 86002 ± 579 (fit)
+[not smeared] eff = (29.36 ± 1.17 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (28.11 ± 0.19 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (30.70 ± 0.08) %
+[smeared]     eff(3σ) = (28.07 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 80mm_xcoll_beam_13mrad.npz
+
+=================== L = 80 mm | beam = h8 | 11:05:59 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.51 seconds.
+Data saved in: 80mm_xcoll_h8_13mrad.npz
+crystal_length = 80.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.65 urad
+Total particles: 10000000
+Not survived: 465311 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2719739 = 28.5%
+Sopravvissute che hanno mancato il cristallo: 6814950 = 71.5%
+f = 634009/3149624 = 20.1%
+P_inel (tutte le geometriche)   = 13.6%
+P_inel (fuori finestra Lindhard) = 14.9%
+P_inel (dentro finestra)         = 8.6%
+--------------------------------------------------
+Channeling peak = 12997.75 ± 0.26 urad | Sigma = 6.28 ± 0.13 | chi2/ndf = 300.79 (37 bins)
+N_ch = 185132 ± 7463 (fit)
+--------------------------------------------------
+Channeling peak = 12998.24 ± 0.05 urad | Sigma = 11.48 ± 0.04 | chi2/ndf = 2.65 (36 bins)
+N_ch = 137744 ± 604 (fit)
+[not smeared] eff = (29.20 ± 1.18 [fit]) %   (binomiale: ±0.06)
+[smeared]     eff = (23.10 ± 0.10 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (30.72 ± 0.06) %
+[smeared]     eff(3σ) = (23.05 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 80mm_xcoll_h8_13mrad.npz
+
+=================== L = 82 mm | beam = pencil | 11:06:39 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.13 seconds.
+Data saved in: 82mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 82.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.67 urad
+Total particles: 10000000
+Not survived: 844337 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 9155663 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 8.4%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 8.4%
+--------------------------------------------------
+Channeling peak = 12997.36 ± 0.39 urad | Sigma = 4.84 ± 0.17 | chi2/ndf = 15263.16 (30 bins)
+N_ch = 2747743 ± 204787 (fit)
+--------------------------------------------------
+Channeling peak = 12997.36 ± 0.39 urad | Sigma = 4.84 ± 0.17 | chi2/ndf = 15263.16 (30 bins)
+N_ch = 2747743 ± 204787 (fit)
+[not smeared] eff = (27.48 ± 2.05 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (27.48 ± 2.05 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (31.52 ± 0.01) %
+[smeared]     eff(3σ) = (31.52 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 82mm_xcoll_pencil_13mrad.npz
+
+=================== L = 82 mm | beam = beam | 11:07:24 ===================
+Tracking 10000000 particles (Everest)...     Done in 5.06 seconds.
+Data saved in: 82mm_xcoll_beam_13mrad.npz
+crystal_length = 82.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.67 urad
+Total particles: 10000000
+Not survived: 604517 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3099651 = 33.0%
+Sopravvissute che hanno mancato il cristallo: 6295832 = 67.0%
+f = 307089/3656395 = 8.4%
+P_inel (tutte le geometriche)   = 15.2%
+P_inel (fuori finestra Lindhard) = 15.8%
+P_inel (dentro finestra)         = 9.0%
+--------------------------------------------------
+Channeling peak = 12997.77 ± 0.25 urad | Sigma = 6.37 ± 0.13 | chi2/ndf = 126.58 (36 bins)
+N_ch = 88574 ± 3349 (fit)
+--------------------------------------------------
+Channeling peak = 12998.14 ± 0.07 urad | Sigma = 10.09 ± 0.05 | chi2/ndf = 3.64 (36 bins)
+N_ch = 85055 ± 556 (fit)
+[not smeared] eff = (28.84 ± 1.09 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (27.77 ± 0.18 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (30.10 ± 0.08) %
+[smeared]     eff(3σ) = (27.72 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 82mm_xcoll_beam_13mrad.npz
+
+=================== L = 82 mm | beam = h8 | 11:08:05 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.54 seconds.
+Data saved in: 82mm_xcoll_h8_13mrad.npz
+crystal_length = 82.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.67 urad
+Total particles: 10000000
+Not survived: 477292 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2709666 = 28.5%
+Sopravvissute che hanno mancato il cristallo: 6813042 = 71.5%
+f = 634823/3149624 = 20.2%
+P_inel (tutte le geometriche)   = 14.0%
+P_inel (fuori finestra Lindhard) = 15.2%
+P_inel (dentro finestra)         = 8.9%
+--------------------------------------------------
+Channeling peak = 12997.72 ± 0.27 urad | Sigma = 6.24 ± 0.14 | chi2/ndf = 324.14 (36 bins)
+N_ch = 181290 ± 7667 (fit)
+--------------------------------------------------
+Channeling peak = 12998.22 ± 0.05 urad | Sigma = 11.44 ± 0.04 | chi2/ndf = 2.97 (38 bins)
+N_ch = 135618 ± 635 (fit)
+[not smeared] eff = (28.56 ± 1.21 [fit]) %   (binomiale: ±0.06)
+[smeared]     eff = (22.71 ± 0.11 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (30.14 ± 0.06) %
+[smeared]     eff(3σ) = (22.66 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 82mm_xcoll_h8_13mrad.npz
+
+=================== L = 84 mm | beam = pencil | 11:08:44 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.26 seconds.
+Data saved in: 84mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 84.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.68 urad
+Total particles: 10000000
+Not survived: 867885 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 9132115 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 8.7%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 8.7%
+--------------------------------------------------
+Channeling peak = 12997.35 ± 0.39 urad | Sigma = 4.64 ± 0.16 | chi2/ndf = 16539.95 (32 bins)
+N_ch = 2627293 ± 208463 (fit)
+--------------------------------------------------
+Channeling peak = 12997.35 ± 0.39 urad | Sigma = 4.64 ± 0.16 | chi2/ndf = 16539.95 (32 bins)
+N_ch = 2627293 ± 208463 (fit)
+[not smeared] eff = (26.27 ± 2.08 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (26.27 ± 2.08 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (30.83 ± 0.01) %
+[smeared]     eff(3σ) = (30.83 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 84mm_xcoll_pencil_13mrad.npz
+
+=================== L = 84 mm | beam = beam | 11:09:33 ===================
+Tracking 10000000 particles (Everest)...     Done in 5.13 seconds.
+Data saved in: 84mm_xcoll_beam_13mrad.npz
+crystal_length = 84.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.68 urad
+Total particles: 10000000
+Not survived: 619080 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3087548 = 32.9%
+Sopravvissute che hanno mancato il cristallo: 6293372 = 67.1%
+f = 307482/3656395 = 8.4%
+P_inel (tutte le geometriche)   = 15.6%
+P_inel (fuori finestra Lindhard) = 16.1%
+P_inel (dentro finestra)         = 9.3%
+--------------------------------------------------
+Channeling peak = 12997.86 ± 0.23 urad | Sigma = 6.48 ± 0.12 | chi2/ndf = 102.32 (37 bins)
+N_ch = 87751 ± 2997 (fit)
+--------------------------------------------------
+Channeling peak = 12998.14 ± 0.07 urad | Sigma = 10.09 ± 0.05 | chi2/ndf = 3.74 (37 bins)
+N_ch = 83573 ± 559 (fit)
+[not smeared] eff = (28.54 ± 0.97 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (27.25 ± 0.18 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (29.59 ± 0.08) %
+[smeared]     eff(3σ) = (27.20 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 84mm_xcoll_beam_13mrad.npz
+
+=================== L = 84 mm | beam = h8 | 11:10:13 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.48 seconds.
+Data saved in: 84mm_xcoll_h8_13mrad.npz
+crystal_length = 84.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.68 urad
+Total particles: 10000000
+Not survived: 489856 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2698805 = 28.4%
+Sopravvissute che hanno mancato il cristallo: 6811339 = 71.6%
+f = 635583/3149624 = 20.2%
+P_inel (tutte le geometriche)   = 14.3%
+P_inel (fuori finestra Lindhard) = 15.6%
+P_inel (dentro finestra)         = 9.3%
+--------------------------------------------------
+Channeling peak = 12997.58 ± 0.28 urad | Sigma = 6.26 ± 0.14 | chi2/ndf = 324.33 (36 bins)
+N_ch = 178025 ± 7600 (fit)
+--------------------------------------------------
+Channeling peak = 12998.17 ± 0.06 urad | Sigma = 11.48 ± 0.04 | chi2/ndf = 3.41 (36 bins)
+N_ch = 133028 ± 674 (fit)
+[not smeared] eff = (28.01 ± 1.20 [fit]) %   (binomiale: ±0.06)
+[smeared]     eff = (22.25 ± 0.11 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (29.58 ± 0.06) %
+[smeared]     eff(3σ) = (22.20 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 84mm_xcoll_h8_13mrad.npz
+
+=================== L = 86 mm | beam = pencil | 11:10:52 ===================
+Tracking 10000000 particles (Everest)...     Done in 9.94 seconds.
+Data saved in: 86mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 86.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.70 urad
+Total particles: 10000000
+Not survived: 893721 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 9106279 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 8.9%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 8.9%
+--------------------------------------------------
+Channeling peak = 12997.40 ± 0.36 urad | Sigma = 4.99 ± 0.16 | chi2/ndf = 12617.46 (30 bins)
+N_ch = 2710773 ± 184939 (fit)
+--------------------------------------------------
+Channeling peak = 12997.40 ± 0.36 urad | Sigma = 4.99 ± 0.16 | chi2/ndf = 12617.46 (30 bins)
+N_ch = 2710773 ± 184939 (fit)
+[not smeared] eff = (27.11 ± 1.85 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (27.11 ± 1.85 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (30.45 ± 0.01) %
+[smeared]     eff(3σ) = (30.45 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 86mm_xcoll_pencil_13mrad.npz
+
+=================== L = 86 mm | beam = beam | 11:11:39 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.92 seconds.
+Data saved in: 86mm_xcoll_beam_13mrad.npz
+crystal_length = 86.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.70 urad
+Total particles: 10000000
+Not survived: 635598 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3073783 = 32.8%
+Sopravvissute che hanno mancato il cristallo: 6290619 = 67.2%
+f = 307882/3656395 = 8.4%
+P_inel (tutte le geometriche)   = 15.9%
+P_inel (fuori finestra Lindhard) = 16.5%
+P_inel (dentro finestra)         = 9.4%
+--------------------------------------------------
+Channeling peak = 12997.63 ± 0.25 urad | Sigma = 6.33 ± 0.14 | chi2/ndf = 129.45 (38 bins)
+N_ch = 85343 ± 3325 (fit)
+--------------------------------------------------
+Channeling peak = 12998.11 ± 0.06 urad | Sigma = 10.10 ± 0.04 | chi2/ndf = 2.83 (36 bins)
+N_ch = 82023 ± 482 (fit)
+[not smeared] eff = (27.72 ± 1.08 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (26.71 ± 0.16 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (29.08 ± 0.08) %
+[smeared]     eff(3σ) = (26.65 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 86mm_xcoll_beam_13mrad.npz
+
+=================== L = 86 mm | beam = h8 | 11:12:19 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.54 seconds.
+Data saved in: 86mm_xcoll_h8_13mrad.npz
+crystal_length = 86.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.70 urad
+Total particles: 10000000
+Not survived: 500444 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2689674 = 28.3%
+Sopravvissute che hanno mancato il cristallo: 6809882 = 71.7%
+f = 636332/3149624 = 20.2%
+P_inel (tutte le geometriche)   = 14.6%
+P_inel (fuori finestra Lindhard) = 15.9%
+P_inel (dentro finestra)         = 9.5%
+--------------------------------------------------
+Channeling peak = 12997.61 ± 0.27 urad | Sigma = 6.30 ± 0.14 | chi2/ndf = 307.63 (34 bins)
+N_ch = 176425 ± 7368 (fit)
+--------------------------------------------------
+Channeling peak = 12998.10 ± 0.05 urad | Sigma = 11.50 ± 0.04 | chi2/ndf = 2.68 (32 bins)
+N_ch = 130999 ± 593 (fit)
+[not smeared] eff = (27.73 ± 1.16 [fit]) %   (binomiale: ±0.06)
+[smeared]     eff = (21.89 ± 0.10 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (29.12 ± 0.06) %
+[smeared]     eff(3σ) = (21.83 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 86mm_xcoll_h8_13mrad.npz
+
+=================== L = 88 mm | beam = pencil | 11:12:58 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.15 seconds.
+Data saved in: 88mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 88.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.71 urad
+Total particles: 10000000
+Not survived: 917541 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 9082459 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 9.2%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 9.2%
+--------------------------------------------------
+Channeling peak = 12996.72 ± 0.49 urad | Sigma = 4.55 ± 0.21 | chi2/ndf = 22104.34 (28 bins)
+N_ch = 2442930 ± 232383 (fit)
+--------------------------------------------------
+Channeling peak = 12996.72 ± 0.49 urad | Sigma = 4.55 ± 0.21 | chi2/ndf = 22104.34 (28 bins)
+N_ch = 2442930 ± 232383 (fit)
+[not smeared] eff = (24.43 ± 2.32 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (24.43 ± 2.32 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (29.44 ± 0.01) %
+[smeared]     eff(3σ) = (29.44 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 88mm_xcoll_pencil_13mrad.npz
+
+=================== L = 88 mm | beam = beam | 11:13:44 ===================
+Tracking 10000000 particles (Everest)...     Done in 5.42 seconds.
+Data saved in: 88mm_xcoll_beam_13mrad.npz
+crystal_length = 88.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.71 urad
+Total particles: 10000000
+Not survived: 650372 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3061052 = 32.7%
+Sopravvissute che hanno mancato il cristallo: 6288576 = 67.3%
+f = 308247/3656395 = 8.4%
+P_inel (tutte le geometriche)   = 16.3%
+P_inel (fuori finestra Lindhard) = 16.9%
+P_inel (dentro finestra)         = 9.7%
+--------------------------------------------------
+Channeling peak = 12997.76 ± 0.24 urad | Sigma = 6.51 ± 0.13 | chi2/ndf = 109.62 (34 bins)
+N_ch = 84772 ± 3049 (fit)
+--------------------------------------------------
+Channeling peak = 12998.09 ± 0.08 urad | Sigma = 10.10 ± 0.05 | chi2/ndf = 4.49 (35 bins)
+N_ch = 80574 ± 602 (fit)
+[not smeared] eff = (27.50 ± 0.99 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (26.21 ± 0.20 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (28.52 ± 0.08) %
+[smeared]     eff(3σ) = (26.17 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 88mm_xcoll_beam_13mrad.npz
+
+=================== L = 88 mm | beam = h8 | 11:14:25 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.46 seconds.
+Data saved in: 88mm_xcoll_h8_13mrad.npz
+crystal_length = 88.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.71 urad
+Total particles: 10000000
+Not survived: 512459 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2679614 = 28.2%
+Sopravvissute che hanno mancato il cristallo: 6807927 = 71.8%
+f = 637034/3149624 = 20.2%
+P_inel (tutte le geometriche)   = 14.9%
+P_inel (fuori finestra Lindhard) = 16.2%
+P_inel (dentro finestra)         = 9.7%
+--------------------------------------------------
+Channeling peak = 12997.78 ± 0.24 urad | Sigma = 6.44 ± 0.13 | chi2/ndf = 235.46 (35 bins)
+N_ch = 175224 ± 6424 (fit)
+--------------------------------------------------
+Channeling peak = 12998.10 ± 0.05 urad | Sigma = 11.50 ± 0.04 | chi2/ndf = 2.91 (34 bins)
+N_ch = 128666 ± 612 (fit)
+[not smeared] eff = (27.51 ± 1.01 [fit]) %   (binomiale: ±0.06)
+[smeared]     eff = (21.47 ± 0.10 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (28.62 ± 0.06) %
+[smeared]     eff(3σ) = (21.42 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 88mm_xcoll_h8_13mrad.npz
+
+=================== L = 90 mm | beam = pencil | 11:15:04 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.04 seconds.
+Data saved in: 90mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 90.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.73 urad
+Total particles: 10000000
+Not survived: 940613 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 9059387 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 9.4%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 9.4%
+--------------------------------------------------
+Channeling peak = 12997.17 ± 0.43 urad | Sigma = 4.52 ± 0.18 | chi2/ndf = 19304.43 (30 bins)
+N_ch = 2421906 ± 216221 (fit)
+--------------------------------------------------
+Channeling peak = 12997.17 ± 0.43 urad | Sigma = 4.52 ± 0.18 | chi2/ndf = 19304.43 (30 bins)
+N_ch = 2421906 ± 216221 (fit)
+[not smeared] eff = (24.22 ± 2.16 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (24.22 ± 2.16 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (29.06 ± 0.01) %
+[smeared]     eff(3σ) = (29.06 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 90mm_xcoll_pencil_13mrad.npz
+
+=================== L = 90 mm | beam = beam | 11:15:49 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.97 seconds.
+Data saved in: 90mm_xcoll_beam_13mrad.npz
+crystal_length = 90.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.73 urad
+Total particles: 10000000
+Not survived: 663794 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3049861 = 32.7%
+Sopravvissute che hanno mancato il cristallo: 6286345 = 67.3%
+f = 308573/3656395 = 8.4%
+P_inel (tutte le geometriche)   = 16.6%
+P_inel (fuori finestra Lindhard) = 17.2%
+P_inel (dentro finestra)         = 9.9%
+--------------------------------------------------
+Channeling peak = 12997.55 ± 0.29 urad | Sigma = 6.32 ± 0.15 | chi2/ndf = 156.15 (34 bins)
+N_ch = 82044 ± 3580 (fit)
+--------------------------------------------------
+Channeling peak = 12998.07 ± 0.06 urad | Sigma = 10.17 ± 0.04 | chi2/ndf = 3.10 (34 bins)
+N_ch = 79305 ± 496 (fit)
+[not smeared] eff = (26.59 ± 1.16 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (25.77 ± 0.16 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (28.05 ± 0.08) %
+[smeared]     eff(3σ) = (25.72 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 90mm_xcoll_beam_13mrad.npz
+
+=================== L = 90 mm | beam = h8 | 11:16:28 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.48 seconds.
+Data saved in: 90mm_xcoll_h8_13mrad.npz
+crystal_length = 90.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.73 urad
+Total particles: 10000000
+Not survived: 527142 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2666935 = 28.2%
+Sopravvissute che hanno mancato il cristallo: 6805923 = 71.8%
+f = 637750/3149624 = 20.2%
+P_inel (tutte le geometriche)   = 15.3%
+P_inel (fuori finestra Lindhard) = 16.7%
+P_inel (dentro finestra)         = 10.0%
+--------------------------------------------------
+Channeling peak = 12997.65 ± 0.25 urad | Sigma = 6.49 ± 0.14 | chi2/ndf = 249.79 (32 bins)
+N_ch = 171837 ± 6553 (fit)
+--------------------------------------------------
+Channeling peak = 12998.07 ± 0.06 urad | Sigma = 11.53 ± 0.04 | chi2/ndf = 3.56 (33 bins)
+N_ch = 126558 ± 671 (fit)
+[not smeared] eff = (26.94 ± 1.03 [fit]) %   (binomiale: ±0.06)
+[smeared]     eff = (21.10 ± 0.11 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (28.00 ± 0.06) %
+[smeared]     eff(3σ) = (21.05 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 90mm_xcoll_h8_13mrad.npz
+
+=================== L = 92 mm | beam = pencil | 11:17:07 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.07 seconds.
+Data saved in: 92mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 92.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.74 urad
+Total particles: 10000000
+Not survived: 966058 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 9033942 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 9.7%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 9.7%
+--------------------------------------------------
+Channeling peak = 12997.11 ± 0.41 urad | Sigma = 4.60 ± 0.17 | chi2/ndf = 16458.78 (32 bins)
+N_ch = 2416702 ± 199445 (fit)
+--------------------------------------------------
+Channeling peak = 12997.11 ± 0.41 urad | Sigma = 4.60 ± 0.17 | chi2/ndf = 16458.78 (32 bins)
+N_ch = 2416702 ± 199445 (fit)
+[not smeared] eff = (24.17 ± 1.99 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (24.17 ± 1.99 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (28.62 ± 0.01) %
+[smeared]     eff(3σ) = (28.62 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 92mm_xcoll_pencil_13mrad.npz
+
+=================== L = 92 mm | beam = beam | 11:17:52 ===================
+Tracking 10000000 particles (Everest)...     Done in 5.00 seconds.
+Data saved in: 92mm_xcoll_beam_13mrad.npz
+crystal_length = 92.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.74 urad
+Total particles: 10000000
+Not survived: 678337 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3037997 = 32.6%
+Sopravvissute che hanno mancato il cristallo: 6283666 = 67.4%
+f = 308894/3656395 = 8.4%
+P_inel (tutte le geometriche)   = 16.9%
+P_inel (fuori finestra Lindhard) = 17.5%
+P_inel (dentro finestra)         = 10.2%
+--------------------------------------------------
+Channeling peak = 12997.65 ± 0.24 urad | Sigma = 6.47 ± 0.13 | chi2/ndf = 104.35 (37 bins)
+N_ch = 81828 ± 2923 (fit)
+--------------------------------------------------
+Channeling peak = 12997.94 ± 0.07 urad | Sigma = 10.12 ± 0.05 | chi2/ndf = 4.23 (39 bins)
+N_ch = 78213 ± 575 (fit)
+[not smeared] eff = (26.49 ± 0.95 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (25.39 ± 0.19 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (27.55 ± 0.08) %
+[smeared]     eff(3σ) = (25.35 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 92mm_xcoll_beam_13mrad.npz
+
+=================== L = 92 mm | beam = h8 | 11:18:30 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.48 seconds.
+Data saved in: 92mm_xcoll_h8_13mrad.npz
+crystal_length = 92.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.74 urad
+Total particles: 10000000
+Not survived: 536654 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2659253 = 28.1%
+Sopravvissute che hanno mancato il cristallo: 6804093 = 71.9%
+f = 638363/3149624 = 20.3%
+P_inel (tutte le geometriche)   = 15.6%
+P_inel (fuori finestra Lindhard) = 16.9%
+P_inel (dentro finestra)         = 10.3%
+--------------------------------------------------
+Channeling peak = 12997.61 ± 0.27 urad | Sigma = 6.37 ± 0.14 | chi2/ndf = 280.98 (34 bins)
+N_ch = 167867 ± 6869 (fit)
+--------------------------------------------------
+Channeling peak = 12998.04 ± 0.05 urad | Sigma = 11.56 ± 0.04 | chi2/ndf = 2.61 (33 bins)
+N_ch = 124929 ± 572 (fit)
+[not smeared] eff = (26.30 ± 1.08 [fit]) %   (binomiale: ±0.06)
+[smeared]     eff = (20.81 ± 0.10 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (27.56 ± 0.06) %
+[smeared]     eff(3σ) = (20.75 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 92mm_xcoll_h8_13mrad.npz
+
+=================== L = 94 mm | beam = pencil | 11:19:10 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.12 seconds.
+Data saved in: 94mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 94.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.75 urad
+Total particles: 10000000
+Not survived: 990839 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 9009161 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 9.9%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 9.9%
+--------------------------------------------------
+Channeling peak = 12997.30 ± 0.38 urad | Sigma = 4.92 ± 0.17 | chi2/ndf = 13073.43 (30 bins)
+N_ch = 2489700 ± 180416 (fit)
+--------------------------------------------------
+Channeling peak = 12997.30 ± 0.38 urad | Sigma = 4.92 ± 0.17 | chi2/ndf = 13073.43 (30 bins)
+N_ch = 2489700 ± 180416 (fit)
+[not smeared] eff = (24.90 ± 1.80 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (24.90 ± 1.80 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (28.36 ± 0.01) %
+[smeared]     eff(3σ) = (28.36 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 94mm_xcoll_pencil_13mrad.npz
+
+=================== L = 94 mm | beam = beam | 11:19:55 ===================
+Tracking 10000000 particles (Everest)...     Done in 5.15 seconds.
+Data saved in: 94mm_xcoll_beam_13mrad.npz
+crystal_length = 94.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.75 urad
+Total particles: 10000000
+Not survived: 693967 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3024429 = 32.5%
+Sopravvissute che hanno mancato il cristallo: 6281604 = 67.5%
+f = 309197/3656395 = 8.5%
+P_inel (tutte le geometriche)   = 17.3%
+P_inel (fuori finestra Lindhard) = 17.9%
+P_inel (dentro finestra)         = 10.4%
+--------------------------------------------------
+Channeling peak = 12997.62 ± 0.24 urad | Sigma = 6.47 ± 0.13 | chi2/ndf = 107.06 (37 bins)
+N_ch = 80217 ± 2931 (fit)
+--------------------------------------------------
+Channeling peak = 12997.98 ± 0.07 urad | Sigma = 10.14 ± 0.05 | chi2/ndf = 4.00 (37 bins)
+N_ch = 76474 ± 553 (fit)
+[not smeared] eff = (25.94 ± 0.95 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (24.80 ± 0.18 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (27.03 ± 0.08) %
+[smeared]     eff(3σ) = (24.76 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 94mm_xcoll_beam_13mrad.npz
+
+=================== L = 94 mm | beam = h8 | 11:20:35 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.59 seconds.
+Data saved in: 94mm_xcoll_h8_13mrad.npz
+crystal_length = 94.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.75 urad
+Total particles: 10000000
+Not survived: 549773 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2647699 = 28.0%
+Sopravvissute che hanno mancato il cristallo: 6802528 = 72.0%
+f = 638965/3149624 = 20.3%
+P_inel (tutte le geometriche)   = 15.9%
+P_inel (fuori finestra Lindhard) = 17.3%
+P_inel (dentro finestra)         = 10.5%
+--------------------------------------------------
+Channeling peak = 12997.43 ± 0.27 urad | Sigma = 6.32 ± 0.14 | chi2/ndf = 283.67 (36 bins)
+N_ch = 163913 ± 6819 (fit)
+--------------------------------------------------
+Channeling peak = 12997.99 ± 0.06 urad | Sigma = 11.53 ± 0.04 | chi2/ndf = 3.25 (36 bins)
+N_ch = 122321 ± 630 (fit)
+[not smeared] eff = (25.65 ± 1.07 [fit]) %   (binomiale: ±0.05)
+[smeared]     eff = (20.35 ± 0.10 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (27.02 ± 0.06) %
+[smeared]     eff(3σ) = (20.30 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 94mm_xcoll_h8_13mrad.npz
+
+=================== L = 96 mm | beam = pencil | 11:21:15 ===================
+Tracking 10000000 particles (Everest)...     Done in 11.06 seconds.
+Data saved in: 96mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 96.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.76 urad
+Total particles: 10000000
+Not survived: 1014762 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 8985238 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 10.1%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 10.1%
+--------------------------------------------------
+Channeling peak = 12997.06 ± 0.42 urad | Sigma = 4.61 ± 0.18 | chi2/ndf = 16663.25 (31 bins)
+N_ch = 2324538 ± 196814 (fit)
+--------------------------------------------------
+Channeling peak = 12997.06 ± 0.42 urad | Sigma = 4.61 ± 0.18 | chi2/ndf = 16663.25 (31 bins)
+N_ch = 2324538 ± 196814 (fit)
+[not smeared] eff = (23.25 ± 1.97 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (23.25 ± 1.97 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (27.61 ± 0.01) %
+[smeared]     eff(3σ) = (27.61 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 96mm_xcoll_pencil_13mrad.npz
+
+=================== L = 96 mm | beam = beam | 11:22:05 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.99 seconds.
+Data saved in: 96mm_xcoll_beam_13mrad.npz
+crystal_length = 96.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.76 urad
+Total particles: 10000000
+Not survived: 708479 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 3012533 = 32.4%
+Sopravvissute che hanno mancato il cristallo: 6278988 = 67.6%
+f = 309474/3656395 = 8.5%
+P_inel (tutte le geometriche)   = 17.6%
+P_inel (fuori finestra Lindhard) = 18.2%
+P_inel (dentro finestra)         = 10.7%
+--------------------------------------------------
+Channeling peak = 12997.75 ± 0.21 urad | Sigma = 6.59 ± 0.12 | chi2/ndf = 81.85 (36 bins)
+N_ch = 79308 ± 2548 (fit)
+--------------------------------------------------
+Channeling peak = 12997.99 ± 0.06 urad | Sigma = 10.14 ± 0.04 | chi2/ndf = 2.94 (34 bins)
+N_ch = 75210 ± 470 (fit)
+[not smeared] eff = (25.63 ± 0.82 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (24.37 ± 0.15 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (26.43 ± 0.08) %
+[smeared]     eff(3σ) = (24.32 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 96mm_xcoll_beam_13mrad.npz
+
+=================== L = 96 mm | beam = h8 | 11:22:44 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.52 seconds.
+Data saved in: 96mm_xcoll_h8_13mrad.npz
+crystal_length = 96.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.76 urad
+Total particles: 10000000
+Not survived: 562692 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2636926 = 27.9%
+Sopravvissute che hanno mancato il cristallo: 6800382 = 72.1%
+f = 639606/3149624 = 20.3%
+P_inel (tutte le geometriche)   = 16.3%
+P_inel (fuori finestra Lindhard) = 17.7%
+P_inel (dentro finestra)         = 10.8%
+--------------------------------------------------
+Channeling peak = 12997.40 ± 0.28 urad | Sigma = 6.33 ± 0.14 | chi2/ndf = 287.61 (35 bins)
+N_ch = 161146 ± 6808 (fit)
+--------------------------------------------------
+Channeling peak = 12997.91 ± 0.07 urad | Sigma = 11.49 ± 0.05 | chi2/ndf = 3.90 (35 bins)
+N_ch = 120138 ± 685 (fit)
+[not smeared] eff = (25.19 ± 1.06 [fit]) %   (binomiale: ±0.05)
+[smeared]     eff = (19.97 ± 0.11 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (26.53 ± 0.06) %
+[smeared]     eff(3σ) = (19.92 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 96mm_xcoll_h8_13mrad.npz
+
+=================== L = 98 mm | beam = pencil | 11:23:23 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.73 seconds.
+Data saved in: 98mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 98.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.77 urad
+Total particles: 10000000
+Not survived: 1040798 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 8959202 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 10.4%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 10.4%
+--------------------------------------------------
+Channeling peak = 12996.62 ± 0.44 urad | Sigma = 4.54 ± 0.19 | chi2/ndf = 17092.43 (33 bins)
+N_ch = 2229598 ± 195212 (fit)
+--------------------------------------------------
+Channeling peak = 12996.62 ± 0.44 urad | Sigma = 4.54 ± 0.19 | chi2/ndf = 17092.43 (33 bins)
+N_ch = 2229598 ± 195212 (fit)
+[not smeared] eff = (22.30 ± 1.95 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (22.30 ± 1.95 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (26.92 ± 0.01) %
+[smeared]     eff(3σ) = (26.92 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 98mm_xcoll_pencil_13mrad.npz
+
+=================== L = 98 mm | beam = beam | 11:24:12 ===================
+Tracking 10000000 particles (Everest)...     Done in 5.07 seconds.
+Data saved in: 98mm_xcoll_beam_13mrad.npz
+crystal_length = 98.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.77 urad
+Total particles: 10000000
+Not survived: 724121 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2999750 = 32.3%
+Sopravvissute che hanno mancato il cristallo: 6276129 = 67.7%
+f = 309768/3656395 = 8.5%
+P_inel (tutte le geometriche)   = 18.0%
+P_inel (fuori finestra Lindhard) = 18.6%
+P_inel (dentro finestra)         = 11.0%
+--------------------------------------------------
+Channeling peak = 12997.76 ± 0.21 urad | Sigma = 6.58 ± 0.12 | chi2/ndf = 78.48 (38 bins)
+N_ch = 78343 ± 2480 (fit)
+--------------------------------------------------
+Channeling peak = 12997.92 ± 0.07 urad | Sigma = 10.18 ± 0.05 | chi2/ndf = 3.51 (36 bins)
+N_ch = 74112 ± 510 (fit)
+[not smeared] eff = (25.29 ± 0.80 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (23.99 ± 0.17 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (26.10 ± 0.08) %
+[smeared]     eff(3σ) = (23.94 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 98mm_xcoll_beam_13mrad.npz
+
+=================== L = 98 mm | beam = h8 | 11:24:51 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.57 seconds.
+Data saved in: 98mm_xcoll_h8_13mrad.npz
+crystal_length = 98.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.77 urad
+Total particles: 10000000
+Not survived: 573407 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2628270 = 27.9%
+Sopravvissute che hanno mancato il cristallo: 6798323 = 72.1%
+f = 640174/3149624 = 20.3%
+P_inel (tutte le geometriche)   = 16.6%
+P_inel (fuori finestra Lindhard) = 18.0%
+P_inel (dentro finestra)         = 10.9%
+--------------------------------------------------
+Channeling peak = 12997.52 ± 0.25 urad | Sigma = 6.42 ± 0.13 | chi2/ndf = 236.95 (35 bins)
+N_ch = 159711 ± 6153 (fit)
+--------------------------------------------------
+Channeling peak = 12997.93 ± 0.06 urad | Sigma = 11.47 ± 0.04 | chi2/ndf = 3.60 (33 bins)
+N_ch = 118450 ± 653 (fit)
+[not smeared] eff = (24.95 ± 0.96 [fit]) %   (binomiale: ±0.05)
+[smeared]     eff = (19.67 ± 0.11 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (26.05 ± 0.05) %
+[smeared]     eff(3σ) = (19.63 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 98mm_xcoll_h8_13mrad.npz
+
+=================== L = 100 mm | beam = pencil | 11:25:29 ===================
+Tracking 10000000 particles (Everest)...     Done in 10.22 seconds.
+Data saved in: 100mm_xcoll_pencil_13mrad.npz
+/home/amoro/Desktop/tesi/simulation/twocryst_TCCP/eff_vs_length/plot_simulation.py:1010: RuntimeWarning: invalid value encountered in scalar divide
+  P_inel_out = lost_in[out_win].sum() / out_win.sum()
+crystal_length = 100.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.79 urad
+Total particles: 10000000
+Not survived: 1065027 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 8934973 = 100.0%
+Sopravvissute che hanno mancato il cristallo: 0 = 0.0%
+f = 10000000/10000000 = 100.0%
+P_inel (tutte le geometriche)   = 10.7%
+P_inel (fuori finestra Lindhard) = nan%
+P_inel (dentro finestra)         = 10.7%
+--------------------------------------------------
+Channeling peak = 12996.86 ± 0.42 urad | Sigma = 4.44 ± 0.18 | chi2/ndf = 16900.15 (34 bins)
+N_ch = 2173344 ± 191647 (fit)
+--------------------------------------------------
+Channeling peak = 12996.86 ± 0.42 urad | Sigma = 4.44 ± 0.18 | chi2/ndf = 16900.15 (34 bins)
+N_ch = 2173344 ± 191647 (fit)
+[not smeared] eff = (21.73 ± 1.92 [fit]) %   (binomiale: ±0.01)
+[smeared]     eff = (21.73 ± 1.92 [fit]) %   (binomiale: ±0.01)
+[not smeared] eff(3σ) = (26.46 ± 0.01) %
+[smeared]     eff(3σ) = (26.46 ± 0.01) %
+theta_x: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+theta_y: sigma originale = 0.00 urad, smeared = 0.00 urad, atteso = 0.00 urad
+==================================================
+Removed 100mm_xcoll_pencil_13mrad.npz
+
+=================== L = 100 mm | beam = beam | 11:26:17 ===================
+Tracking 10000000 particles (Everest)...     Done in 5.05 seconds.
+Data saved in: 100mm_xcoll_beam_13mrad.npz
+crystal_length = 100.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.79 urad
+Total particles: 10000000
+Not survived: 738065 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2988441 = 32.3%
+Sopravvissute che hanno mancato il cristallo: 6273494 = 67.7%
+f = 310034/3656395 = 8.5%
+P_inel (tutte le geometriche)   = 18.3%
+P_inel (fuori finestra Lindhard) = 18.9%
+P_inel (dentro finestra)         = 11.3%
+--------------------------------------------------
+Channeling peak = 12997.50 ± 0.25 urad | Sigma = 6.52 ± 0.14 | chi2/ndf = 107.67 (34 bins)
+N_ch = 76393 ± 2869 (fit)
+--------------------------------------------------
+Channeling peak = 12997.92 ± 0.07 urad | Sigma = 10.14 ± 0.05 | chi2/ndf = 3.05 (36 bins)
+N_ch = 72959 ± 471 (fit)
+[not smeared] eff = (24.64 ± 0.93 [fit]) %   (binomiale: ±0.08)
+[smeared]     eff = (23.60 ± 0.15 [fit]) %   (binomiale: ±0.08)
+[not smeared] eff(3σ) = (25.64 ± 0.08) %
+[smeared]     eff(3σ) = (23.55 ± 0.08) %
+theta_x: sigma originale = 60.02 urad, smeared = 60.20 urad, atteso = 60.19 urad
+theta_y: sigma originale = 60.01 urad, smeared = 60.18 urad, atteso = 60.18 urad
+==================================================
+Removed 100mm_xcoll_beam_13mrad.npz
+
+=================== L = 100 mm | beam = h8 | 11:26:58 ===================
+Tracking 10000000 particles (Everest)...     Done in 4.71 seconds.
+Data saved in: 100mm_xcoll_h8_13mrad.npz
+crystal_length = 100.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.79 urad
+Total particles: 10000000
+Not survived: 585450 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2618185 = 27.8%
+Sopravvissute che hanno mancato il cristallo: 6796365 = 72.2%
+f = 640730/3149624 = 20.3%
+P_inel (tutte le geometriche)   = 16.9%
+P_inel (fuori finestra Lindhard) = 18.3%
+P_inel (dentro finestra)         = 11.3%
+--------------------------------------------------
+Channeling peak = 12997.26 ± 0.29 urad | Sigma = 6.27 ± 0.15 | chi2/ndf = 305.70 (36 bins)
+N_ch = 154531 ± 6875 (fit)
+--------------------------------------------------
+Channeling peak = 12997.89 ± 0.06 urad | Sigma = 11.58 ± 0.04 | chi2/ndf = 3.23 (34 bins)
+N_ch = 116013 ± 612 (fit)
+[not smeared] eff = (24.12 ± 1.07 [fit]) %   (binomiale: ±0.05)
+[smeared]     eff = (19.25 ± 0.10 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (25.58 ± 0.05) %
+[smeared]     eff(3σ) = (19.20 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 100mm_xcoll_h8_13mrad.npz
+
+Finished Thu Dec 17 11:27:38 AM CET 2026
+All runs completed successfully.
+Log: run_all_13mrad_20261217_104402.log
