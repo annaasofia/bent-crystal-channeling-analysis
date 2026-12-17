@@ -951,3 +951,33 @@ Removed 78mm_xcoll_beam_13mrad.npz
 =================== L = 78 mm | beam = h8 | 11:03:49 ===================
 Tracking 10000000 particles (Everest)...     Done in 4.43 seconds.
 Data saved in: 78mm_xcoll_h8_13mrad.npz
+crystal_length = 78.00 mm
+crystal_x = 2.00 mm
+crystal_y = 8.00 mm
+bending_angle = 13.00 mrad
+theta_L = 12.63 urad
+Total particles: 10000000
+Not survived: 453343 | state -333: 0
+--------------------------------------------------
+Sopravvissute che hanno colpito geometricamente il cristallo: 2729832 = 28.6%
+Sopravvissute che hanno mancato il cristallo: 6816825 = 71.4%
+f = 633169/3149624 = 20.1%
+P_inel (tutte le geometriche)   = 13.3%
+P_inel (fuori finestra Lindhard) = 14.5%
+P_inel (dentro finestra)         = 8.6%
+--------------------------------------------------
+Channeling peak = 12997.91 ± 0.23 urad | Sigma = 6.40 ± 0.12 | chi2/ndf = 234.98 (37 bins)
+N_ch = 190428 ± 6690 (fit)
+--------------------------------------------------
+Channeling peak = 12998.23 ± 0.05 urad | Sigma = 11.47 ± 0.04 | chi2/ndf = 3.06 (34 bins)
+N_ch = 139631 ± 654 (fit)
+[not smeared] eff = (30.08 ± 1.06 [fit]) %   (binomiale: ±0.06)
+[smeared]     eff = (23.45 ± 0.11 [fit]) %   (binomiale: ±0.05)
+[not smeared] eff(3σ) = (31.26 ± 0.06) %
+[smeared]     eff(3σ) = (23.39 ± 0.05) %
+theta_x: sigma originale = 29.56 urad, smeared = 30.90 urad, atteso = 30.90 urad
+theta_y: sigma originale = 44.83 urad, smeared = 45.73 urad, atteso = 45.73 urad
+==================================================
+Removed 78mm_xcoll_h8_13mrad.npz
+
+=================== L = 80 mm | beam = pencil | 11:04:30 ===================
