@@ -54,25 +54,30 @@ Two 74 mm long, 6 mrad bent Si (110) crystals were tested on the SPS H8 beam (ru
 
 ## A.4 Where things are
 
-Paths are relative to the repository root `~/tesi/`, a git repository on Anna Sofia's personal GitHub: [github.com/annaasofia/tesi](https://github.com/annaasofia/tesi).
+Paths are relative to the repository root, a git repository on Anna Sofia's personal GitHub: [github.com/annaasofia/bent-crystal-channeling-analysis](https://github.com/annaasofia/bent-crystal-channeling-analysis). Each folder has its own README with the details.
 
 | Path | Content |
 |---|---|
-| `data_analysis/data/` | the 5 reconstructed ROOT files `recoDataSimple_<run>_xtalMerging.root` (original source: [CERNBox, P. Hermes](https://cernbox.cern.ch/files/spaces/eos/user/p/pahermes/018_crystals/260701_Anna_Background_Infos/)) |
-| [data_analysis/compute_edges1.py](../../data_analysis/compute_edges1.py) | crystal edges from the channeled particles (sliding window). The run is hard-coded (`file = 8430`, line 49) |
+| [README.md](../../README.md) | overview of the repository, where the results are, open points |
+| `data_analysis/data/` | the 5 reconstructed ROOT files `recoDataSimple_<run>_xtalMerging.root` (not in git; original source: [CERNBox, P. Hermes](https://cernbox.cern.ch/files/spaces/eos/user/p/pahermes/018_crystals/260701_Anna_Background_Infos/)) |
+| [data_analysis/README.md](../../data_analysis/README.md) | how to run the data analysis, options, run parameters |
+| [data_analysis/run_all.py](../../data_analysis/run_all.py) | runs the three scripts on all (or some) runs and writes `results/summary.md` |
+| [data_analysis/compute_channeling.py](../../data_analysis/compute_channeling.py) | torsion map, Lindhard cut, efficiency and (optional) systematics (`python compute_channeling.py <run>`) |
+| [data_analysis/compute_edges1.py](../../data_analysis/compute_edges1.py) | crystal edges from the channeled particles (sliding window) (`python compute_edges1.py <run>`) |
 | [data_analysis/compute_edges2.py](../../data_analysis/compute_edges2.py) | edges and MCS from the scattering method (`python compute_edges2.py <run>`) |
-| [data_analysis/compute_channelling.py](../../data_analysis/compute_channeling.py) | torsion map, Lindhard cut, efficiency and systematics (`python compute_channelling.py <run>`) |
-| [data_analysis/channelling_functions.py](../../data_analysis/channeling_functions.py), [plotting_utils.py](../../data_analysis/plotting_utils.py) | shared functions |
-| `data_analysis/preliminary_analysis/` | first-look scripts: `open.py`, `open_as_df.py`, `checkdata/2.py`, `check_alignment_detectors.py`, `compare_histo.py`, `count_rate.py` |
-| `data_analysis/plots/plots_<run>_{py,edges1,edges2}/` | output plots (earlier `_old`/`_debug` versions are no longer tracked by git) |
-| `simulation/bdsim_shortcrystal/`, `bdsim_longcrystal/` | BDSIM-Link simulations (`run_simulation.py`, `plot_simulation.py`; shared `simulation/common/trackerInterface.gmad`) |
-| `simulation/xcoll_shortcrystal/`, `xcoll_longcrystal/` | Xsuite/Xcoll simulations |
+| [run_config.py](../../data_analysis/run_config.py), [selection.py](../../data_analysis/selection.py), [channeling_functions.py](../../data_analysis/channeling_functions.py), [plotting_utils.py](../../data_analysis/plotting_utils.py) | run parameters (momentum per run, deflection peak found in the data, θ_L), data loading, shared functions, plot style |
+| `data_analysis/preliminary_analysis/` | first-look scripts: `open.py`, `open_as_df.py`, `checkdata.py`, `check_alignment_detectors.py`, `count_rate.py` / `count_rate.C` |
+| `data_analysis/plots/plots_<run>_{py,edges1,edges2}/` | output plots |
+| `data_analysis/results/` | `results_<run>.json` and `summary.md` / `summary.csv` (all numbers of all runs) |
+| [simulation/README.md](../../simulation/README.md) | simulation studies, how to run, `.npz` content, crystal and beam parameters |
+| [simulation/common/](../../simulation/common/) | `sim_analysis.py` (analysis of every simulated sample), `beam_model.py` (H8 beam), `crystals.py`, `trackerInterface.gmad` (BDSIM input) |
+| `simulation/bdsim_shortcrystal/`, `bdsim_longcrystal/` | BDSIM runs and `plot_simulation.py` (analysis of both BDSIM and Xcoll samples) |
+| `simulation/xcoll_shortcrystal/`, `xcoll_longcrystal/` | Xcoll runs and their plots |
 | `simulation/twocryst_TCCP/`, `twocryst_TCCPA/` | TWOCRYST crystals: `eff_vs_radius/`, `eff_vs_length/`, `eff_vs_smear/` |
-| `simulation/compare/` | BDSIM vs Xcoll $\Delta\theta_x$ comparison plots |
-| [simulation/README.md](../../simulation/README.md) | simulation folders, how to run, `.npz` content, crystal and beam parameters |
+| `simulation/compare/` | BDSIM vs Xcoll (vs data) $\Delta\theta_x$ comparison (`python compare_crystal.py <long|short|tccp|tccpa>`) |
 | `old_data/` | H8 2023 data: `explore.py`, first-look plots, beam-time logbook PDF |
 | [docs/references/bibliography.md](../references/bibliography.md) | bibliography |
-| `slides/`, `thesis/` | weekly meeting slides, presentations, thesis PDF |
+| `thesis/` | thesis and presentations (PDF) |
 
 **lxplus (long-crystal simulations):** `/afs/cern.ch/work/a/amoro/public/simulations/` contains `condor/` (job submission), `plot/` and the BDSIM build in `/afs/cern.ch/work/a/amoro/public/bdsim/`. The mamba installation is in `/eos/home-a/amoro/miniforge3`.
 > ⚠ These folders are in Anna Sofia's personal CERN account (`amoro`). Copy anything still needed (simulation outputs, the BDSIM build, the condor files) to a shared location **before the account is closed**.
@@ -80,10 +85,16 @@ Paths are relative to the repository root `~/tesi/`, a git repository on Anna So
 ## A.5 How to rerun
 
 ```bash
-# data analysis (from data_analysis/)
-for v in 8430 8431 8650 8655 8656; do python compute_channelling.py "$v"; done
-for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
-# compute_edges1.py: change `file = ...` at line 49, then run it
+# data analysis: everything for all runs (or --runs 8430 ...), table in data_analysis/results/summary.md
+python data_analysis/run_all.py
+# single scripts
+python data_analysis/compute_channeling.py <run>
+python data_analysis/compute_edges1.py <run>
+python data_analysis/compute_edges2.py <run>
+
+# simulations: analysis of the existing samples and comparison (details in simulation/README.md)
+python simulation/bdsim_longcrystal/plot_simulation.py <bdsim|xcoll>
+python simulation/compare/compare_crystal.py <long|short|tccp|tccpa>
 ```
 - Local BDSIM simulation: see [week 7](#simulation).
 - BDSIM build and condor submission on lxplus: see [week 12](#simulation-for-the-long-crystal-bdsim-on-lxplus) and [submit jobs](#submit-the-jobs-on-the-cluster).
@@ -98,9 +109,13 @@ for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
 
 1. **BDSIM vs Xcoll, long crystal:** 22.4 % vs 27.6 % efficiency ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)). The measured data give $\approx$ 19.5 %.
 2. **Run 8650:** the channelling peak is shifted by ≈64 µrad (6073 vs 6009 µrad; $\approx$ 70 µrad in the first estimate of week 5) compared with crystal-1 runs at 180 GeV/c. The tracker calibration is excluded as the cause, and the shift is still unexplained ([week 5](#open-points-and-checks)).
-3. **Systematic error on $\epsilon_{ch}$:** the tables give only the statistical error. The method is in [week 6](#systematics), but the final systematic total is not recorded in this logbook: rerun `compute_channelling.py` to get it.
+3. **Systematic error on $\epsilon_{ch}$:** the tables give only the statistical error. The method is in [week 6](#systematics); the systematics are switched off by default: set `RUN_SYSTEMATICS = True` (and choose the sources in `SYSTEMATICS`) at the top of `compute_channeling.py`.
 4. **Efficiency vs detector resolution and vs bending radius / length (TCCP):** in progress ([week 20](#efficiency-vs-detector-resolution), [week 22](#tccp-simulations)). The folders `eff_vs_sigma/`, `eff_vs_smear/`, `eff_vs_radius/` and `eff_vs_length/` exist.
 5. **Measured efficiency overestimated**: 
+6. **Runs 8650/8655/8656:** the fitted channelling peak is ≈40 µrad wide (≈18 µrad in 8430/8431) and its centre lies below the start of the fit window (peak − 20 µrad): the asymmetric window probably does not describe a broader or double peak.
+7. **Edges from the scattering width (`compute_edges2.py`):** for 8650 and 8655 the four-step fit in y gives 15–19 mm, wider than the crystal (12.8 mm).
+8. **Fit uncertainty on $\epsilon_{ch}$:** integrated from µ−3σ to 8000 µrad, while the nominal efficiency uses µ±3σ.
+9. **TCCP simulation:** the fit window starts at 5990 µrad (value of the 6 mrad crystal, TCCP bends 7 mrad); the BDSIM sample uses the H8 beam model, the Xcoll one the Gaussian TWOCRYST beam. **TCCPA:** BDSIM edge cut 0.458 mm vs L·θ_b/2 = 0.469 mm.
 
 ---
 
@@ -874,6 +889,7 @@ echo "Starting job with ID: $1"
 
 cp /afs/cern.ch/work/a/amoro/public/simulations/condor/job.py . # where to take the sim
 cp /afs/cern.ch/work/a/amoro/public/simulations/condor/beam_model.py .   # copy of simulation/common/beam_model.py
+cp /afs/cern.ch/work/a/amoro/public/simulations/condor/crystals.py .     # copy of simulation/common/crystals.py
 cp /afs/cern.ch/work/a/amoro/public/simulations/condor/trackerInterface.gmad .   # copy of simulation/common/trackerInterface.gmad
 
 export MAMBA_ROOT_PREFIX="/eos/home-a/amoro/miniforge3"
@@ -883,7 +899,7 @@ source "/eos/home-a/amoro/miniforge3/etc/profile.d/mamba.sh"
 mamba activate bdsim
 export PYTHONPATH="/afs/cern.ch/work/a/amoro/public/bdsim/.install/lib/python:$PYTHONPATH"
 
-python job.py $1 # actual running the simulation
+python job.py $1 # actual running the simulation (python job.py $1 tccp for the TCCP crystal)
 ```
 
 To log into a running job:
