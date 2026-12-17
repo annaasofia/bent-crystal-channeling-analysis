@@ -193,8 +193,9 @@ def main():
         "stat_binomial_percent": eff_err_stat_binomial,
         "stat_fit_percent": eff_err_stat_fitunc,
         "stat_percent": eff_err_stat,
-        "syst_percent": eff_err_syst,
-        "total_error_percent": eff_err_total,
+        # None = systematics not evaluated (RUN_SYSTEMATICS = False)
+        "syst_percent": eff_err_syst if systematics else None,
+        "total_error_percent": eff_err_total if systematics else None,
         "systematics_percent": systematics,
         "channeling_peak_urad": {"value": fit_efficiency[0], "error": fit_efficiency[1]},
         "channeling_peak_sigma_urad": {"value": fit_efficiency[2], "error": fit_efficiency[3]},

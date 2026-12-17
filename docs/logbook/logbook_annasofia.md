@@ -61,15 +61,15 @@ Paths are relative to the repository root `~/tesi/`, a git repository on Anna So
 | `data_analysis/data/` | the 5 reconstructed ROOT files `recoDataSimple_<run>_xtalMerging.root` (original source: [CERNBox, P. Hermes](https://cernbox.cern.ch/files/spaces/eos/user/p/pahermes/018_crystals/260701_Anna_Background_Infos/)) |
 | [data_analysis/compute_edges1.py](../../data_analysis/compute_edges1.py) | crystal edges from the channeled particles (sliding window). The run is hard-coded (`file = 8430`, line 49) |
 | [data_analysis/compute_edges2.py](../../data_analysis/compute_edges2.py) | edges and MCS from the scattering method (`python compute_edges2.py <run>`) |
-| [data_analysis/compute_channelling.py](../../data_analysis/compute_channelling.py) | torsion map, Lindhard cut, efficiency and systematics (`python compute_channelling.py <run>`) |
-| [data_analysis/channelling_functions.py](../../data_analysis/channelling_functions.py), [plotting_utils.py](../../data_analysis/plotting_utils.py) | shared functions |
+| [data_analysis/compute_channelling.py](../../data_analysis/compute_channeling.py) | torsion map, Lindhard cut, efficiency and systematics (`python compute_channelling.py <run>`) |
+| [data_analysis/channelling_functions.py](../../data_analysis/channeling_functions.py), [plotting_utils.py](../../data_analysis/plotting_utils.py) | shared functions |
 | `data_analysis/preliminary_analysis/` | first-look scripts: `open.py`, `open_as_df.py`, `checkdata/2.py`, `check_alignment_detectors.py`, `compare_histo.py`, `count_rate.py` |
 | `data_analysis/plots/plots_<run>_{py,edges1,edges2}/` | output plots (earlier `_old`/`_debug` versions are no longer tracked by git) |
-| `simulation/bdsim_shortcrystal/`, `bdsim_longcrystal/` | BDSIM-Link simulations (`run_simulation.py`, `plot_simulation.py`, `trackerInterface.gmad`) |
+| `simulation/bdsim_shortcrystal/`, `bdsim_longcrystal/` | BDSIM-Link simulations (`run_simulation.py`, `plot_simulation.py`; shared `simulation/common/trackerInterface.gmad`) |
 | `simulation/xcoll_shortcrystal/`, `xcoll_longcrystal/` | Xsuite/Xcoll simulations |
 | `simulation/twocryst_TCCP/`, `twocryst_TCCPA/` | TWOCRYST crystals: `eff_vs_radius/`, `eff_vs_length/`, `eff_vs_smear/` |
 | `simulation/compare/` | BDSIM vs Xcoll $\Delta\theta_x$ comparison plots |
-| [simulation/runs_npz_list.md](../../simulation/runs_npz_list.md) | settings of every simulation run (`.npz` files) |
+| [simulation/README.md](../../simulation/README.md) | simulation folders, how to run, `.npz` content, crystal and beam parameters |
 | `old_data/` | H8 2023 data: `explore.py`, first-look plots, beam-time logbook PDF |
 | [docs/references/bibliography.md](../references/bibliography.md) | bibliography |
 | `slides/`, `thesis/` | weekly meeting slides, presentations, thesis PDF |
@@ -170,7 +170,7 @@ for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
 
 ### Some bibliography
 Full list in [bibliography.md](../references/bibliography.md).
-- [_Crystal channelling and its application at high-energy accelerators_](../references/CrystalChannelling_Biryukov.pdf) by Biryukov, Chesnokov, Kotov
+- [_Crystal channelling and its application at high-energy accelerators_](../references/CrystalChanneling_Biryukov.pdf) by Biryukov, Chesnokov, Kotov
 - [_Performance of short and long bent crystals for the TWOCRYST experiment at the Large Hadron Collider_](../references/s10052-025-15092-y.pdf), The European Physical Journal C (2025)
 - [_New directions for bent crystals_](https://cerncourier.com/new-directions-for-bent-crystals/), CERN Courier, P. Hermes, I. Meinke, S. Redaelli (2026)
 
@@ -333,7 +333,7 @@ Planned steps (implemented in weeks 3–4):
 ## WEEK 3
 
 ### Measure the torsion correction
-Checkerboard grid search for the torsion correction (see [week 2](#measure-the-channelling-efficiency)) $\to$ [compute_channelling.py](../../data_analysis/compute_channelling.py):
+Checkerboard grid search for the torsion correction (see [week 2](#measure-the-channelling-efficiency)) $\to$ [compute_channelling.py](../../data_analysis/compute_channeling.py):
 - in every small square of the $xy$ beam distribution, find the $\theta_{x,in}$ that maximizes the efficiency with the $\frac{1}{2}\theta_L$ cut
 - build a 2D torsion map ($x$, $y$, angle shift). Fit these values over the whole crystal surface to get a continuous map: $z=p_0+p_1 x + p_2 y + p_3 y^2$, where $p_0$ is $\theta_{baseline}$, $p_1$ is $\tau_x$ and $p_2$ is $\tau_y$. The fit gives an average torsion along $y$, while the torsion along $x$ is negligible ($\tau_x\sim 0$).
 - the cut becomes $|\theta_{in,x}-(\theta_{0,center}+\tau_y\cdot d0_y)|\leq\frac{1}{2}\theta_L$. It accepts only the particles whose entry angle $\theta_{in}$ is at most $\theta_L/2$ away from the optimal local angle of the crystal plane at height $y$ ($\theta_{off} + \tau_y \cdot y$). This way the cut accounts for both the goniometer offset ($\theta_{off}$) and the twist ($\tau_y$) at the same time.
@@ -571,17 +571,17 @@ OR
 ```
 python run_simulation.py &
 ```
-to run the simulation in the background (it keeps going if the terminal is closed). The data are saved to a file with a timestamp for the analysis (list of runs in [runs_npz_list.md](../../simulation/runs_npz_list.md)).
+to run the simulation in the background (it keeps going if the terminal is closed). The data are saved to a file with a timestamp for the analysis (see [simulation/README.md](../../simulation/README.md)).
 To check the progress (`USER PID %CPU %MEM VSZ RSS TTY STAT START TIME`):
 ```
 ps aux | grep run_simulation
 ```
 
-The folder [simulation/bdsim_test](../../simulation/bdsim_test/) contains [demo.py](../../simulation/bdsim_test/demo.py), a script that:
+The folder [simulation/bdsim_test](../../simulation/bdsim_test_example/) contains [demo.py](../../simulation/bdsim_test_example/demo.py), a script that:
 - tracks protons in a ring accelerator
 - with 2 objects: a helium target (generates a halo) and a tungsten jaw collimator (absorbs the halo)
 - runs 100 turns. Each turn the particles are sent through coll1 and the emittances are recorded, then xtrack propagates the surviving particles through the arc to coll2 and back to the start $\to$ the counts and coordinates of the surviving particles at both elements are logged each turn
-- needs the file [trackerInterface.gmad](../../simulation/bdsim_test/trackerInterface.gmad) for the specifics
+- needs the file [trackerInterface.gmad](../../simulation/bdsim_test_example/trackerInterface.gmad) for the specifics
 
 The folder [simulation/bdsim_shortcrystal](../../simulation/bdsim_shortcrystal/) contains [demo_crystal.py](../../simulation/bdsim_shortcrystal/demo_crystal.py), a script that:
 - tracks 180 GeV protons through the short/long crystal
@@ -873,8 +873,8 @@ Queue 2000 # how many jobs!!
 echo "Starting job with ID: $1"
 
 cp /afs/cern.ch/work/a/amoro/public/simulations/condor/job.py . # where to take the sim
-cp /afs/cern.ch/work/a/amoro/public/simulations/condor/simulation_functions.py .
-cp /afs/cern.ch/work/a/amoro/public/simulations/condor/trackerInterface.gmad .
+cp /afs/cern.ch/work/a/amoro/public/simulations/condor/beam_model.py .   # copy of simulation/common/beam_model.py
+cp /afs/cern.ch/work/a/amoro/public/simulations/condor/trackerInterface.gmad .   # copy of simulation/common/trackerInterface.gmad
 
 export MAMBA_ROOT_PREFIX="/eos/home-a/amoro/miniforge3"
 source "/eos/home-a/amoro/miniforge3/etc/profile.d/conda.sh"
