@@ -11,7 +11,7 @@
 MIN=60          # minimum length [mm]
 MAX=100         # maximum length [mm]
 STEP=2          # step [mm]
-ANGLE=7         # bending angle [mrad]
+ANGLE=11        # bending angle [mrad]
 BEAMS=(pencil beam h8)
 PYTHON=python
 # --------------------------------------------
