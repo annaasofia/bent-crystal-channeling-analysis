@@ -1,129 +1,138 @@
-import sys
-import numpy as np
-import matplotlib.pyplot as plt
+"""
+BDSIM vs Xcoll (vs data) comparison of the final smeared Delta theta_x distribution.
 
+    python compare_crystal.py <long|short|tccp|tccpa>      -> <crystal>_comparison_dtheta_x.png/.pdf
+
+Inputs (written by the plot_simulation.py of each folder):
+    <plots>/dtheta_x_final_smeared_<code>.npy   final smeared Delta theta_x [rad]
+    <plots>/results_<code>.json                 efficiencies (the +-3 sigma ones of the smeared sample are shown)
+Data (long crystal only): data_analysis/plots/plots_8430_py/dtheta_data.npy [urad] and
+data_analysis/results/results_8430.json.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
+
+plt.rcParams.update({'font.size': 16, 'axes.titlesize': 18, 'axes.labelsize': 16, 'xtick.labelsize': 14,
+                     'ytick.labelsize': 14, 'legend.fontsize': 14, 'figure.titlesize': 20})
+
+HERE = Path(__file__).resolve().parent
+SIM = HERE.parent
+REPO = SIM.parent
+
+CASES = {
+    # plots folder of BDSIM and Xcoll, full and zoom range [urad], bins of the zoom panel, colours
+    "long":  dict(bdsim=SIM / "bdsim_longcrystal/plots", xcoll=SIM / "xcoll_longcrystal/plots",
+                  full=(-750, 6200), zoom=(5950, 6050), zoom_bins=6950, logy=True, ylim=(3e-6, 1e-2),
+                  colors=('#FF0000', 'blue'), data_run=8430, figsize=(16, 5)),
+    "short": dict(bdsim=SIM / "bdsim_shortcrystal/plots", xcoll=SIM / "xcoll_shortcrystal/plots",
+                  full=(-100, 120), zoom=(20, 80), zoom_bins=440, logy=False, ylim=None,
+                  colors=("#0072B2", "#228833"), data_run=None, figsize=(16, 5)),
+    "tccp":  dict(bdsim=SIM / "twocryst_TCCP/plots_bdsim", xcoll=SIM / "twocryst_TCCP/plots_xcoll",
+                  full=(-750, 7500), zoom=(6950, 7050), zoom_bins=8000, logy=True, ylim=None,
+                  colors=("#0072B2", "#228833"), data_run=None, figsize=(12, 5)),
+    "tccpa": dict(bdsim=SIM / "twocryst_TCCPA/plots_bdsim", xcoll=SIM / "twocryst_TCCPA/plots_xcoll",
+                  full=(-500, 13500), zoom=(13250, 13350), zoom_bins=13000, logy=True, ylim=None,
+                  colors=("#982916", "#68238B"), data_run=None, figsize=(12, 5)),
+}
+LABELS = {"bdsim": "Geant4/BDSIM", "xcoll": "Xsuite/XColl"}
+
 
 def gauss(x, A, mu, s):
     return A * np.exp(-0.5 * ((x - mu) / s) ** 2)
 
-def fit_peak(arr, lo=5950, hi=6050, bins=100):
-    # arr in urad; ritorna (mu, sigma, errore su mu)
+
+def fit_peak(arr, lo, hi, bins=100):
+    """Gaussian fit of the channeling peak; arr in urad. Returns (mu, sigma, error on mu)."""
     h, e = np.histogram(arr, bins=bins, range=(lo, hi))
     c = 0.5 * (e[:-1] + e[1:])
     p, cov = curve_fit(gauss, c, h, p0=[h.max(), c[np.argmax(h)], 5])
     return p[1], abs(p[2]), np.sqrt(cov[1, 1])
 
-plt.rcParams.update({
-    'font.size': 16,          # Dimensione generale del font
-    'axes.titlesize': 18,     # Dimensione dei titoli dei singoli assi/subplot
-    'axes.labelsize': 16,     # Dimensione delle etichette (asse x, y)
-    'xtick.labelsize': 14,    # Dimensione dei numeri sull'asse x
-    'ytick.labelsize': 14,    # Dimensione dei numeri sull'asse y
-    'legend.fontsize': 14,    # Dimensione del testo nella legenda
-    'figure.titlesize': 20    # Dimensione del suptitle (titolo globale della figura)
-})
+
+def peak_fraction(arr, mu, full, half=40):
+    """Fraction of the events in the full range that are within +-half urad of the peak."""
+    tot = np.sum((arr > full[0]) & (arr < full[1]))
+    return np.sum(np.abs(arr - mu) < half) / tot
 
 
-CRYSTAL = sys.argv[1] if len(sys.argv) > 1 else 'long'
-
-if CRYSTAL == 'long':
-    file1 = '../bdsim_longcrystal/plots6/dtheta_x_final_smeared_bdsim.npy'
-    file2 = '../xcoll_longcrystal/plots/dtheta_x_final_smeared_xcoll.npy' 
-    xrange = (-750, 6200)
-    xrange_zoom = (5950, 6050)
-    bin_num = 6950
-    eff1 = (0.224, 0.001)
-    eff2 = (0.276, 0.001)
-    EFF3 = (0.195, 0.003)
-    color1 = '#FF0000' #"#982916"
-    color2 = 'blue'#"#68238B"
-elif CRYSTAL == 'short':
-    file1 = '../bdsim_shortcrystal/plots/dtheta_x_final_smeared_bdsim.npy'
-    file2 = '../xcoll_shortcrystal/plots/dtheta_x_final_smeared_xcoll.npy' 
-    xrange = (-100, 120)
-    xrange_zoom = (20, 80)
-    bin_num = 440
-    eff1 = (0.633, 0.005)
-    eff2 = (0.635, 0.002)
-    color1 = "#0072B2"
-    color2 = "#228833"
-
-def comparison_plot(dtheta_1, dtheta_2, xrange, xrange_zoom, label1='Long 1', label2='Long 2', angle_unit='urad', eff1=None, eff2=None, add_data=False):
-    if CRYSTAL == 'short': add_data = False
-
-    scale = 1e6 if angle_unit == 'urad' else 1.0
-    unit_str = r'\mu rad' if angle_unit == 'urad' else 'rad'
-
-    fig, graph = plt.subplots(1, 2, figsize=(16, 5))
-
-    graph[0].hist(dtheta_1 * scale, bins=200, range=xrange, 
-                  color=color1, alpha=1, label=label1, density=True, rasterized=True)
-    graph[0].hist(dtheta_2 * scale, bins=200, range=xrange, 
-                  color=color2, alpha=0.7, label=label2, density=True, rasterized=True)
-
-    if add_data:
-        data_file = f'../../data_analysis/plots/plots_8430_py/dtheta_data.npy'
-        dtheta_data = np.load(data_file)
-        y, edges = np.histogram(dtheta_data, bins=200, range=xrange, density=True)
-        graph[0].plot(0.5 * (edges[:-1] + edges[1:]), y, 'ok', ms=3, alpha=1, label='Data')
+def load_sim(folder, code):
+    dtheta = np.load(folder / f"dtheta_x_final_smeared_{code}.npy") * 1e6     # urad
+    res_file = folder / f"results_{code}.json"
+    eff = None
+    if res_file.exists():
+        r = json.loads(res_file.read_text())
+        eff = (r["eff3_s"], r["eff3_err_s"])
+    else:
+        print(f"Warning: {res_file} not found (rerun plot_simulation.py), efficiency not shown")
+    return dtheta, eff
 
 
-    if CRYSTAL == 'long':
+def main():
+    crystal = sys.argv[1] if len(sys.argv) > 1 else "long"
+    c = CASES[crystal]
+    series = []   # (label, dtheta [urad], eff, colour)
+    for code, color in zip(("bdsim", "xcoll"), c["colors"]):
+        dtheta, eff = load_sim(c[code], code)
+        series.append((LABELS[code], dtheta, eff, color))
+
+    data, eff_data = None, None
+    if c["data_run"] is not None:
+        data = np.load(REPO / f"data_analysis/plots/plots_{c['data_run']}_py/dtheta_data.npy")
+        res_file = REPO / f"data_analysis/results/results_{c['data_run']}.json"
+        if res_file.exists():
+            ch = json.loads(res_file.read_text())["channeling"]
+            err = ch["total_error_percent"] if ch.get("total_error_percent") else ch["stat_percent"]
+            eff_data = (ch["efficiency_percent"] / 100, err / 100)
+
+    fig, graph = plt.subplots(1, 2, figsize=c["figsize"])
+    for ax, bins in ((graph[0], 200), (graph[1], c["zoom_bins"])):
+        for i, (label, d, _, color) in enumerate(series):
+            ax.hist(d, bins=bins, range=c["full"], color=color, alpha=1 if i == 0 else 0.7,
+                    label=label, density=True, rasterized=True)
+        if data is not None:
+            y, edges = np.histogram(data, bins=bins, range=c["full"], density=True)
+            ax.plot(0.5 * (edges[:-1] + edges[1:]), y, 'ok', ms=3, alpha=1 if ax is graph[0] else 0.8, label='Data')
+        ax.set_xlabel(r'$\Delta\theta_x$ [$\mu rad$]')
+        ax.set_ylabel('Normalized Counts')
+        ax.grid(alpha=0.3)
+
+    if c["logy"]:
         graph[0].set_yscale('log')
-        graph[0].set_ylim(3e-6, 1e-2)
-    graph[0].set_xlabel(rf'$\Delta\theta_x$ [${unit_str}$]')
-    graph[0].set_ylabel('Normalized Counts')
-    graph[0].set_title(rf'$\Delta\theta_x$ distribution comparison')
-    graph[0].grid(alpha=0.3)
+    if c["ylim"]:
+        graph[0].set_ylim(*c["ylim"])
+    graph[0].set_title(r'$\Delta\theta_x$ distribution comparison')
     graph[0].legend()
+    graph[1].set_xlim(*c["zoom"])
+    graph[1].set_title(r'$\Delta\theta_x$ distribution (zoom)')
 
-    graph[1].hist(dtheta_1 * scale, bins=bin_num, range=xrange, 
-                  color=color1, alpha=1, label=label1, density=True, rasterized=True)
-    graph[1].hist(dtheta_2 * scale, bins=bin_num, range=xrange, 
-                  color=color2, alpha=0.7, label=label2, density=True, rasterized=True)
-    if add_data:
-        y, edges = np.histogram(dtheta_data, bins=bin_num, range=xrange, density=True)
-        graph[1].plot(0.5 * (edges[:-1] + edges[1:]), y, 'ok', ms=3, alpha=0.8, label='Data')
-
-    graph[1].set_xlabel(rf'$\Delta\theta_x$ [${unit_str}$]')
-    graph[1].set_ylabel('Normalized Counts')
-    graph[1].set_xlim(xrange_zoom[0], xrange_zoom[1])
-    graph[1].set_title(rf'$\Delta\theta_x$ distribution (zoom)')
-    graph[1].grid(alpha=0.3)
-    if eff1 is not None and eff2 is not None:
-            txt = (rf'$\epsilon$ ({label1[-5:]}) = ({eff1[0]*100:.1f} ± {eff1[1]*100:.1f}) %' '\n'
-                   rf'$\epsilon$ ({label2[-5:]}) = ({eff2[0]*100:.1f} ± {eff2[1]*100:.1f}) %' '\n'
-                   rf'$\epsilon$ (data) = ({EFF3[0]*100:.1f} ± {EFF3[1]*100:.1f}) %')
-            graph[1].text(0.97, 0.95, txt, transform=graph[1].transAxes,
-                          ha='right', va='top', fontsize=12,
-                          bbox=dict(boxstyle='round', facecolor='white', edgecolor='gray', alpha=0.85))
+    lines = [rf'$\epsilon$ ({label[-5:]}) = ({eff[0]*100:.1f} ± {eff[1]*100:.1f}) %'
+             for label, _, eff, _ in series if eff is not None]
+    if eff_data is not None:
+        lines.append(rf'$\epsilon$ (data) = ({eff_data[0]*100:.1f} ± {eff_data[1]*100:.1f}) %')
+    if lines:
+        graph[1].text(0.97, 0.95, "\n".join(lines), transform=graph[1].transAxes, ha='right', va='top', fontsize=12,
+                      bbox=dict(boxstyle='round', facecolor='white', edgecolor='gray', alpha=0.85))
 
     fig.tight_layout()
-    plt.savefig(f'{CRYSTAL}_comparison_dtheta_x.png', dpi=300)
-    plt.savefig(f'{CRYSTAL}_comparison_dtheta_x.pdf')
+    out = HERE / f"{crystal}_comparison_dtheta_x"
+    fig.savefig(f"{out}.png", dpi=300)
+    fig.savefig(f"{out}.pdf")
     plt.close(fig)
-    print(f"Plot saved as '{CRYSTAL}_comparison_dtheta_x.png'")
+    print(f"Plot saved as {out}.png")
 
-    def peak_stats(arr, mu, half=40):
-        # arr in urad; frazione di eventi nel picco rispetto al totale nel range
-        tot = np.sum((arr > xrange[0]) & (arr < xrange[1]))
-        in_peak = np.sum(np.abs(arr - mu) < half)
-        return in_peak / tot
-
-    for name, arr, sc in [('BDSIM', dtheta_1, 1e6), ('XColl', dtheta_2, 1e6), ('Data', dtheta_data, 1)]:
-        a = arr * sc
-        mu, s, err = fit_peak(a)
-        print(f'{name}: sigma = {s:.2f} urad, frazione nel picco = {peak_stats(a, mu):.3f}')
+    # width of the peak and fraction of events in it
+    arrays = [(label, d) for label, d, _, _ in series] + ([("Data", data)] if data is not None else [])
+    for name, a in arrays:
+        mu, s, _ = fit_peak(a, *c["zoom"])
+        print(f"{name}: peak = {mu:.1f} urad, sigma = {s:.2f} urad, fraction in the peak = {peak_fraction(a, mu, c['full']):.3f}")
 
 
-dtheta_x_1 = np.load(file1)
-dtheta_x_2 = np.load(file2)
-
-
-comparison_plot(dtheta_x_1, dtheta_x_2, xrange, xrange_zoom, label1='Geant4/BDSIM', label2='Xsuite/XColl', eff1=eff1, eff2=eff2, add_data=True)
-
-
-
-
-
+if __name__ == "__main__":
+    main()

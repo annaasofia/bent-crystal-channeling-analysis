@@ -53,7 +53,7 @@ print(f"Done in {time.time() - start:.2f} seconds.")
 part.sort(interleave_lost_particles=True)
 
 timestamp = datetime.now().strftime('%Y%m%d_%H')
-outfile = f'runs/cry2_{timestamp}.npz'
+outfile = f'runs/cry1_{timestamp}.npz'   # cry1 = short crystal (same prefix as BDSIM)
 
 np.savez(outfile,
     # input

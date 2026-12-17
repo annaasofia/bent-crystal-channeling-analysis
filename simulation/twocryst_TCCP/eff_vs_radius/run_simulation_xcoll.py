@@ -104,7 +104,7 @@ np.savez(outfile,
     pdg_id_in=part_init.pdg_id, pdg_id_out=part.pdg_id,
 
     # metadata beam
-    bending_angle=7e-3,
+    bending_angle=ANGLE,
     crystal_length=coll.length,
     crystal_x=coll.width,
     crystal_y=coll.height,

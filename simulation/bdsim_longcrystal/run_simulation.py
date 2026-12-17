@@ -13,8 +13,12 @@ HERE = Path(__file__).resolve().parent
 COMMON_DIR = HERE if (HERE / "beam_model.py").exists() else Path(__file__).resolve().parents[1] / "common"
 sys.path.insert(0, str(COMMON_DIR))
 import beam_model as simfun
+from crystals import CRYSTALS
 
+# usage: python run_simulation.py <jobid> [crystal]     crystal = long (default), tccp, tccpa
 jobid = int(sys.argv[1])
+CRYSTAL = sys.argv[2] if len(sys.argv) > 2 else "long"
+cry = CRYSTALS[CRYSTAL]
 t0 = time.time()
 drift = xt.Drift(length=1)
 line = xt.Line(elements=[drift])
@@ -28,18 +32,18 @@ bds_link = bdsim.BDSLinkTrackerInterface.GetInstance(str(COMMON_DIR / "trackerIn
                                                     seed = jobid)
 l = bds_link.GetBDSIMLink()
 
-# long crystal 74 mm
+# crystal (dimensions from common/crystals.py)
 cry2 = bdsim.Element()
 cry2.type = bdsim.elementtype.ElementType.USERCOMPONENT
 cry2.userTypeName = "crystaldeflector"
 cry2.name = "crystaldeflector"
 cry2.material="G4_Si"
-cry2.xsize = 2e-3 # m
-cry2.ysize = 12.8e-3 # m
-cry2.materialThickness = 74e-3 # m
-cry2.l = 74e-3
+cry2.xsize = cry["x"]                    # m
+cry2.ysize = cry["y"]                    # m
+cry2.materialThickness = cry["length"]   # m
+cry2.l = cry["length"]                   # m (box around the crystal, same length)
 cry2.horizontalWidth = 0.1
-cry2.userParameters="crystalRegion:crystaldeflector crystalLattice:(110) crystalBendingAngle:6e-3;"
+cry2.userParameters=f"crystalRegion:crystaldeflector crystalLattice:(110) crystalBendingAngle:{cry['bending_angle']};"
 cry2.apertureType = "rectangular" # aperture of box around crystal
 cry2.aper1 = 10e1 # m
 cry2.aper2 = 10e1 # m
@@ -94,7 +98,7 @@ np.savez(outfile,
     pdg_id_in=particles10.pdg_id, pdg_id_out=particles1.pdg_id,
 
     # metadata beam
-    bending_angle=6e-3,
+    bending_angle=cry["bending_angle"],
     crystal_length=cry2.l,
     crystal_x=cry2.xsize,
     crystal_y=cry2.ysize,
@@ -105,7 +109,7 @@ np.savez(outfile,
     # metadata simulation
     npart=npart,
     sigma_det_deconv=SIGMA_DET,
-    label='cry2',
+    label=CRYSTAL,
     cov_avg=cov_avg,
     mu_avg=mu_avg,
 )
