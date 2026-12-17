@@ -15,69 +15,135 @@ efficiency, peak, width, detector smearing) and compared with
 
 ```
 simulation/
-├── common/                   shared by all the run scripts
-│   ├── beam_model.py         H8 beam: mean vector and covariance of (x, y, theta_x, theta_y)
-│   └── trackerInterface.gmad BDSIM input: beam, physics list (channelling), materials
+├── common/                    shared by every script
+│   ├── sim_analysis.py        THE ANALYSIS of one .npz (matching, smearing, cuts, fit, efficiency, plots)
+│   ├── beam_model.py          H8 beam: mean vector and covariance of (x, y, theta_x, theta_y)
+│   ├── crystals.py            dimensions and bending angle of the four crystals
+│   └── trackerInterface.gmad  BDSIM input: beam, physics list (channelling), materials
 │
-├── bdsim_shortcrystal/       short crystal (TCCS-like, 4 mm, 50 urad), BDSIM
-├── xcoll_shortcrystal/       same crystal, Xcoll
-├── bdsim_longcrystal/        long crystal of the H8 data (74 mm, 6 mrad), BDSIM
-│   └── eff_vs_sigma/         efficiency vs detector smearing (BDSIM and Xcoll)
-├── xcoll_longcrystal/        same crystal, Xcoll
-├── compare/                  BDSIM vs Xcoll vs data (Delta theta_x), short and long crystal
+├── bdsim_shortcrystal/        short crystal (TCCS-like, 4 mm, 50 urad), BDSIM run + analysis of both codes
+│   └── regions.py             angular scan with the interaction regions (AM/TR/DCH/CH/VC/VR)
+├── xcoll_shortcrystal/        same crystal, Xcoll run (its plots/ are written by bdsim_shortcrystal/)
+├── bdsim_longcrystal/         long crystal of the H8 data (74 mm, 6 mrad), BDSIM run + analysis of both codes
+│   └── eff_vs_sigma/          efficiency vs detector resolution (BDSIM and Xcoll)
+├── xcoll_longcrystal/         same crystal, Xcoll run (its plots/ are written by bdsim_longcrystal/)
+├── compare/                   BDSIM vs Xcoll (vs data) Delta theta_x, all four crystals
 │
-├── twocryst_TCCP/            TWOCRYST TCCP crystal (70 mm, 7 mrad), Xcoll
-│   ├── eff_vs_length/        efficiency vs crystal length, for bending angles 6..13 mrad
-│   ├── eff_vs_radius/        efficiency vs bending angle (radius) at fixed length 70 / 74 mm
-│   └── eff_vs_smear/         efficiency vs detector smearing
-├── twocryst_TCCPA/           TWOCRYST TCCPA crystal (70.5 mm, 13.3 mrad), Xcoll
+├── twocryst_TCCP/             TWOCRYST TCCP crystal (70 mm, 7 mrad)
+│   ├── eff_vs_length/         efficiency vs crystal length, bending angles 6..13 mrad, three beams
+│   ├── eff_vs_radius/         efficiency vs bending angle (radius) at fixed length 70 / 74 mm
+│   └── eff_vs_smear/          efficiency vs detector resolution
+├── twocryst_TCCPA/            TWOCRYST TCCPA crystal (70.5 mm, 13.3 mrad)
 │
-└── bdsim_test_example/       BDSIM-link example (demo.py with its own .gmad), not part of the analysis
+└── bdsim_test_example/        BDSIM-link example (demo.py with its own .gmad), not part of the analysis
 ```
 
-Each simulation folder has the same two steps:
+Every study has two steps:
 
 1. `run_simulation*.py` tracks the particles and writes one `.npz` file;
-2. `plot_simulation.py` reads the `.npz`, applies the detector smearing, computes the
-   channelling efficiency and makes the plots (`plots*/`); it also saves the final
-   smeared Delta theta_x as `dtheta_x_final_smeared_<code>.npy`, used by `compare/`.
+2. `plot_simulation.py` analyses it. All the `plot_simulation.py` call the same code,
+   `common/sim_analysis.py`; each one only fills a `Settings(...)` with what is specific to
+   that study (input file, detector resolution, fit window, plot ranges, extra outputs).
+
+The analysis of one sample:
+
+1. matches incoming and outgoing particles by `particle_id` and keeps the survivors;
+2. adds the detector resolution to the angles (and to the impact positions for the
+   long/short crystal), keeping a smeared and a non-smeared copy;
+3. keeps particles hitting the crystal face (BDSIM: minus a strip of L·θb/2 at the right
+   edge) and inside the Lindhard window |θx,in| < θL/2;
+4. fits the channelling peak with a Gaussian and computes the efficiency in two ways:
+   integral of the fit, and count within ±3σ of the peak (the one used in the thesis);
+   denominator = all particles inside the cuts, lost ones included;
+5. writes plots, `results_<code>.json` (efficiencies, peak, width) and
+   `dtheta_x_final_smeared_<code>.npy` (input of `compare/`).
 
 ## Requirements
 
 Python 3 with numpy, scipy, matplotlib, and
 [Xsuite](https://xsuite.readthedocs.io) (`xobjects`, `xtrack`, `xpart`, `xcoll`).
-The BDSIM folders also need [BDSIM](http://www.pp.rhul.ac.uk/bdsim/manual/) built with
-Python bindings (`import bdsim`).
+The BDSIM runs also need [BDSIM](http://www.pp.rhul.ac.uk/bdsim/manual/) built with
+Python bindings (`import bdsim`). The analysis (`plot_simulation.py`, `compare/`) needs
+only numpy, scipy and matplotlib.
 
 ## How to run
 
+### Simulations
+
 ```bash
 # short crystal
-python bdsim_shortcrystal/run_simulation.py           # -> cry1_<timestamp>.npz   
-python xcoll_shortcrystal/run_simulation.py           # -> runs/cry2_<timestamp>.npz 
+python bdsim_shortcrystal/run_simulation.py           # -> cry1_<timestamp>.npz        (1e6 protons)
+python xcoll_shortcrystal/run_simulation.py           # -> runs/cry1_<timestamp>.npz   (1e7)
 
-# long crystal
-python bdsim_longcrystal/run_simulation.py <jobid>    # -> cry2_<jobid>.npz 
-                                                      #    seed = jobid; jobs are merged
-                                                      #    into runs/cry2_merged6_slim.npz
-python xcoll_longcrystal/run_simulation.py            # -> runs/cry2_<timestamp>.npz
+# long crystal (and TCCP / TCCPA with BDSIM)
+python bdsim_longcrystal/run_simulation.py <jobid> [long|tccp|tccpa]
+                                                      # -> cry2_<jobid>.npz (1e4 protons, seed = jobid);
+                                                      #    run as many HTCondor jobs and merged
+python xcoll_longcrystal/run_simulation.py            # -> runs/cry2_<timestamp>.npz   (2e7)
 
-# analysis (in each folder; ROUTINE = bdsim or xcoll chooses the input file)
-python plot_simulation.py bdsim
-python plot_simulation.py xcoll
-
-# TWOCRYST TCCP: efficiency vs length (all lengths, beams; deletes each .npz after analysis)
-cd twocryst_TCCP/eff_vs_length && ./run_all.sh
-python plot_eff_vs_length.py ; python plot_eff_maps.py
+# TWOCRYST with Xcoll
+python twocryst_TCCP/run_simulation_xcoll.py          # -> long_xcoll.npz (1e7, Gaussian 'beam')
+python twocryst_TCCPA/run_simulation_xcoll.py         # -> long_xcoll.npz
 ```
 
-The `run_simulation.py` scripts write their output in the folder they are launched
-from (`runs/` must exist for the Xcoll ones).
+The run scripts write in the folder they are launched from (`runs/` must exist for the
+Xcoll long/short ones). The merged BDSIM files used by the analysis are
+`bdsim_longcrystal/runs/cry2_merged6_slim.npz` (long) and `twocryst_TCCP*/long_bdsim.npz`
+(TCCP, TCCPA); the script that merged the HTCondor outputs is not in the repository.
+
+### Analysis
+
+```bash
+python bdsim_longcrystal/plot_simulation.py bdsim     # long crystal, BDSIM  -> bdsim_longcrystal/plots/
+python bdsim_longcrystal/plot_simulation.py xcoll     # long crystal, Xcoll  -> xcoll_longcrystal/plots/
+python bdsim_shortcrystal/plot_simulation.py bdsim    # short crystal        -> bdsim_shortcrystal/plots/
+python bdsim_shortcrystal/plot_simulation.py xcoll    #                      -> xcoll_shortcrystal/plots/
+python twocryst_TCCP/plot_simulation.py xcoll [sigma_in sigma_out] [--csv]   # -> twocryst_TCCP/plots_xcoll/
+python twocryst_TCCPA/plot_simulation.py xcoll        #                      -> twocryst_TCCPA/plots_xcoll/
+# any of them: --npz <file.npz> to analyse another sample
+
+python compare/compare_crystal.py long                # long | short | tccp | tccpa
+```
+
+The scripts can be launched from any folder. Parameter scans:
+
+```bash
+# efficiency vs detector resolution, long crystal: one row of eff_vs_sigma/values_<code>.csv per call
+python bdsim_longcrystal/eff_vs_sigma/plot_simulation.py xcoll 9 9
+python bdsim_longcrystal/eff_vs_sigma/plot_values.py
+
+# efficiency vs resolution, TCCP: one row of eff_vs_smear/values_diff_xcoll.csv per call
+python twocryst_TCCP/plot_simulation.py xcoll 4.5 7.2 --csv
+python twocryst_TCCP/eff_vs_smear/plot_values.py
+
+# efficiency vs length: simulation + analysis + delete .npz for every length and beam
+cd twocryst_TCCP/eff_vs_length && ./run_all.sh        # parameters at the top of run_all.sh
+python plot_eff_vs_length.py ; python plot_eff_maps.py
+
+# efficiency vs bending angle at 70 mm
+python twocryst_TCCP/eff_vs_radius/run_simulation_xcoll.py <angle_mrad> h8
+python twocryst_TCCP/eff_vs_radius/plot_simulation.py xcoll <angle_mrad>
+python twocryst_TCCP/eff_vs_radius/plot_values.py
+```
+
+### Settings of each study
+
+| study | detector resolution [µrad] (in / out) | fit window of the peak | notes |
+|---|---|---|---|
+| long crystal | 9 / 9, positions 0.1 mm | 5990 µrad … peak + 50 | BDSIM edge cut 0.22 mm, dechannelling length |
+| short crystal | 9 / 9, positions 0.1 mm | peak ± 35 µrad | interaction regions, bootstrap error |
+| TCCP | 4.5 / 7.2 | 5990 µrad … peak + 50 (see below) | BDSIM edge cut 0.245 mm |
+| TCCPA | x 4.5, y 7.2 | 13000 µrad … peak + 100 | BDSIM edge cut 0.458 mm |
+| eff_vs_length / radius | pencil 0, beam 4.5 / 7.2, h8 9 / 9 | θb − 50 … peak + 50 µrad | no plots by default |
+
+The TCCP fit window starts at 5990 µrad, a value copied from the long crystal
+(θb = 6 mrad) although the TCCP bends by 7 mrad: it is kept as it was to reproduce the
+numbers in the thesis, and it can be changed in `twocryst_TCCP/plot_simulation.py`.
 
 ### Long crystal with BDSIM on HTCondor (lxplus)
 
-The long-crystal BDSIM sample was produced as many small jobs on HTCondor: each job
-runs `bdsim_longcrystal/run_simulation.py <jobid>` with `beam_model.py` and
+The BDSIM samples were produced as many small jobs on HTCondor: each job runs
+`bdsim_longcrystal/run_simulation.py <jobid>` with `beam_model.py`, `crystals.py` and
 `trackerInterface.gmad` copied next to it (the script uses those copies when they are in
 its own folder, otherwise the ones in `common/`). The submit file, `run.sh` and the
 lxplus paths are described in `docs/logbook/logbook_annasofia.md` (HTCondor section).
@@ -93,7 +159,7 @@ Every run script saves the same keys:
 | output (after the crystal) | `x_out`, `px_out`, `y_out`, `py_out`, `zeta_out`, `delta_out`, `ptau_out` |
 | identifiers | `particle_id_in/out`, `state_in/out` (1 = alive), `at_element_out`, `pdg_id_in/out` |
 | crystal | `bending_angle` [rad], `crystal_length`, `crystal_x`, `crystal_y` [m], `crystal_material` |
-| beam / run | `p0c`, `mass0`, `npart`, `label`, `cov_avg`, `mu_avg`, `sigma_det_deconv` (BDSIM) |
+| beam / run | `p0c`, `mass0`, `npart`, `label`, `cov_avg`, `mu_avg`, `sigma_det_deconv` (BDSIM), `angle` (TWOCRYST scans) |
 
 Positions in m, angles (`px`, `py`) in rad. Delta theta_x = `px_out - px_in`.
 
@@ -127,6 +193,8 @@ properties of the reference particle, the same for all particles.
 
 ## Crystals
 
+Also in `common/crystals.py`.
+
 | | short crystal | long crystal (H8 data) | TCCP | TCCPA |
 |---|---|---|---|---|
 | material | Si | Si | Si | Si |
@@ -134,8 +202,8 @@ properties of the reference particle, the same for all particles.
 | x (bending plane) | 2 mm | 2 mm | 2 mm | 2 mm |
 | y | 35 mm | 12.8 mm | 8 mm | 22.5 mm |
 | bending angle | 50 µrad | 6 mrad | 7 mrad | 13.3 mrad |
-| planes (BDSIM) | (110) | (110) | – | – |
-| codes | BDSIM, Xcoll | BDSIM, Xcoll | Xcoll | Xcoll |
+| planes (BDSIM) | (110) | (110) | (110) | (110) |
+| codes | BDSIM, Xcoll | BDSIM, Xcoll | BDSIM, Xcoll | BDSIM, Xcoll |
 
 The short crystal has the dimensions of a TCCS. In BDSIM the crystal is a
 `crystaldeflector` user component inside a large rectangular box (`aper1 = aper2 = 100`,
@@ -146,7 +214,7 @@ Bρ = 600.415 T·m), normalised emittances 2.5 µm (x) and 1 µm (y), `zeta = de
 
 `common/beam_model.py` reproduces the incoming H8 beam. For each of the five data runs
 (8430, 8431, 8650, 8655, 8656) the mean and covariance of (x, y, θx, θy) in the beam core
-come from `data_analysis/channelling_functions.beam_covariance()`; the runs are combined
+come from `data_analysis/channeling_functions.beam_covariance()`; the runs are combined
 weighted by their number of events. The particles are sampled with
 
 ```python
@@ -170,6 +238,8 @@ Reference values of run 8430 (Gaussian fits, before the 5σ core selection):
 The TWOCRYST studies use three beams (`BEAM` argument): `pencil` (uniform on the crystal
 face, no divergence), `beam` (Gaussian, σx = σy = 2 mm, σθ = 60 µrad, as in the TWOCRYST
 H8 article) and `h8` (the beam model above).
+The TCCP/TCCPA Xcoll samples use `beam`, the BDSIM ones the `h8` beam model: keep this in
+mind when comparing the two codes for these crystals.
 
 ## Useful commands
 
