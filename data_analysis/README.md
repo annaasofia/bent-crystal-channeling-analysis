@@ -74,6 +74,7 @@ Single scripts (they can be launched from any folder; plots always go to `data_a
 | Edges, scattering width | `python compute_edges2.py <run>` (default 8430) | `plots/plots_<run>_edges2/` |
 | Detector alignment check | `python preliminary_analysis/check_alignment_detectors.py` (run set inside, `file_num`) | `plots/plots_<run>_py/` |
 | Event rate / spill statistics | `python preliminary_analysis/count_rate.py <run>` | `plots/plots_event_rate/` |
+| (same, as ROOT macro) | `root -l data/recoDataSimple_<run>_xtalMerging.root`, then `.L preliminary_analysis/count_rate.C` and `count_rate(simpleEvent)` | canvas |
 | List branches of a file | `python preliminary_analysis/open.py <run>` | terminal |
 | Event counts with RDataFrame | `python preliminary_analysis/open_as_df.py <run>` | terminal |
 | Goniometer / run consistency | `python preliminary_analysis/checkdata.py` (asks for the run) | terminal |
@@ -81,7 +82,8 @@ Single scripts (they can be launched from any folder; plots always go to `data_a
 `compute_channeling.py` also writes, in its plot folder, the events of the final
 selection: `dtheta_data.npy` (Δθx only) and `final_selection_raw.npz` (angles,
 positions, run and event number). `dtheta_data.npy` of run 8430 is read by
-`simulation/compare/compare_crystal.py` for the data-simulation comparison.
+`simulation/compare/compare_crystal.py` for the data-simulation comparison, together
+with the efficiency in `results/results_8430.json`.
 These numpy files are not tracked by git: rerun the script to regenerate them.
 
 ## Run parameters
