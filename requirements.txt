@@ -1,0 +1,21 @@
+# Python packages for this repository: pip install -r requirements.txt
+
+# Needed by everything (data analysis, simulation analysis, comparison plots)
+numpy
+scipy
+matplotlib
+
+# Only to run new Xsuite/Xcoll simulations (simulation/*/run_simulation.py, xcoll branch)
+xobjects
+xpart
+xtrack
+xcoll
+
+# Only for old_data/explore.py (reads the 2023 ROOT files without PyROOT)
+uproot
+
+# Not installable with pip from this file:
+# - ROOT with PyROOT (data_analysis/): install from root.cern, conda-forge (conda install -c conda-forge root)
+#   or use it on lxplus (source /cvmfs/sft.cern.ch/lcg/views/LCG_<version>/x86_64-el9-gcc13-opt/setup.sh)
+# - BDSIM with Python bindings (simulation/bdsim_*/run_simulation.py): build from source, see
+#   docs/logbook/logbook_annasofia.md (lxplus/HTCondor section) and https://bdsim-collaboration.github.io/web/

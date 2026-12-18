@@ -35,7 +35,7 @@ python simulation/bdsim_longcrystal/plot_simulation.py xcoll
 python simulation/compare/compare_crystal.py long
 ```
 
-Requirements: Python 3 with numpy, scipy and matplotlib; ROOT (PyROOT) for `data_analysis/`; Xsuite/Xcoll and BDSIM (Python bindings) only to run new simulations.
+Requirements (`pip install -r requirements.txt`): Python 3 with numpy, scipy and matplotlib; ROOT (PyROOT) for `data_analysis/`; Xsuite/Xcoll and BDSIM (Python bindings) only to run new simulations.
 
 ## Where the results are
 
@@ -43,7 +43,7 @@ Requirements: Python 3 with numpy, scipy and matplotlib; ROOT (PyROOT) for `data
 |---|---|
 | efficiency, peak, torsion, edges of each data run | `data_analysis/results/summary.md`, `results_<run>.json` |
 | plots of each data run | `data_analysis/plots/plots_<run>_<script>/` |
-| efficiencies of each simulation | `simulation/<folder>/plots/results_<code>.json` |
+| efficiencies of each simulation | `simulation/<folder>/plots/results_<code>.json` (`plots_bdsim/`, `plots_xcoll/` for `twocryst_TCCP`, `twocryst_TCCPA`) |
 | BDSIM vs Xcoll vs data | `simulation/compare/<crystal>_comparison_dtheta_x.png` |
 | scans (length, bending angle, resolution) | `simulation/twocryst_TCCP/eff_vs_*/*.csv` and plots |
 
