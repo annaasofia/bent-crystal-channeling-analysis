@@ -61,8 +61,8 @@ def main():
     chfun.PLOT_DIR = PLOT_DIR
     chfun.MAKE_EXTRA_PLOTS = MAKE_EXTRA_PLOTS
 
-    # ===================== FILTERS =====================
-    # FILTER 1: single tracks
+    # ===================== FILTERS ===================================
+    # FILTER 1: single tracks ==========================================
     df, df_phys = load_run(file)
     count_0 = df.Count()
     count_1 = df_phys.Count()
