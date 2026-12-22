@@ -89,7 +89,8 @@ python twocryst_TCCPA/run_simulation_xcoll.py         # -> long_xcoll.npz
 The run scripts write in the folder they are launched from (`runs/` must exist for the
 Xcoll long/short ones). The merged BDSIM files used by the analysis are
 `bdsim_longcrystal/runs/cry2_merged6_slim.npz` (long) and `twocryst_TCCP*/long_bdsim.npz`
-(TCCP, TCCPA); the script that merged the HTCondor outputs is not in the repository.
+(TCCP, TCCPA). They were merged on lxplus with `merge_npz.py`
+(in the lxplus simulations area, not in this repository; see the logbook, week 14).
 
 ### Analysis
 
@@ -98,8 +99,9 @@ python bdsim_longcrystal/plot_simulation.py bdsim     # long crystal, BDSIM  -> 
 python bdsim_longcrystal/plot_simulation.py xcoll     # long crystal, Xcoll  -> xcoll_longcrystal/plots/
 python bdsim_shortcrystal/plot_simulation.py bdsim    # short crystal        -> bdsim_shortcrystal/plots/
 python bdsim_shortcrystal/plot_simulation.py xcoll    #                      -> xcoll_shortcrystal/plots/
-python twocryst_TCCP/plot_simulation.py xcoll [sigma_in sigma_out] [--csv]   # -> twocryst_TCCP/plots_xcoll/
-python twocryst_TCCPA/plot_simulation.py xcoll        #                      -> twocryst_TCCPA/plots_xcoll/
+python twocryst_TCCP/plot_simulation.py <bdsim|xcoll> [sigma_in sigma_out] [--csv]   # -> twocryst_TCCP/plots_<code>/
+python twocryst_TCCPA/plot_simulation.py <bdsim|xcoll>                               # -> twocryst_TCCPA/plots_<code>/
+# TCCP/TCCPA: default bdsim (long_bdsim.npz), xcoll reads long_xcoll.npz
 # any of them: --npz <file.npz> to analyse another sample
 
 python compare/compare_crystal.py long                # long | short | tccp | tccpa
@@ -117,7 +119,9 @@ python twocryst_TCCP/plot_simulation.py xcoll 4.5 7.2 --csv
 python twocryst_TCCP/eff_vs_smear/plot_values.py
 
 # efficiency vs length: simulation + analysis + delete .npz for every length and beam
-cd twocryst_TCCP/eff_vs_length && ./run_all.sh        # parameters at the top of run_all.sh
+cd twocryst_TCCP/eff_vs_length && ./run_all.sh        # parameters at the top of run_all.sh:
+                                                      # MIN/MAX/STEP length [mm], ANGLE [mrad] (set to
+                                                      # the last scan run, 13), BEAMS; one angle per call
 python plot_eff_vs_length.py ; python plot_eff_maps.py
 
 # efficiency vs bending angle at 70 mm
@@ -133,8 +137,20 @@ python twocryst_TCCP/eff_vs_radius/plot_values.py
 | long crystal | 9 / 9, positions 0.1 mm | 5990 µrad … peak + 50 | BDSIM edge cut 0.22 mm, dechannelling length |
 | short crystal | 9 / 9, positions 0.1 mm | peak ± 35 µrad | interaction regions, bootstrap error |
 | TCCP | 4.5 / 7.2 | 5990 µrad … peak + 50 (see below) | BDSIM edge cut 0.245 mm |
-| TCCPA | x 4.5, y 7.2 | 13000 µrad … peak + 100 | BDSIM edge cut 0.458 mm |
+| TCCPA | 4.5 / 7.2 | 13000 µrad … peak + 100 | BDSIM edge cut 0.458 mm |
 | eff_vs_length / radius | pencil 0, beam 4.5 / 7.2, h8 9 / 9 | θb − 50 … peak + 50 µrad | no plots by default |
+
+For the TCCPA, the efficiencies quoted in the thesis and in the logbook (week 20) were
+obtained with an earlier setting, 4.5 µrad in x and 7.2 µrad in y for both arms; the code now
+uses 4.5 µrad in / 7.2 µrad out in both planes, like the TCCP, and those numbers were not
+recomputed.
+
+In every study the detector resolution is the only smearing: the air between the tracker
+planes and the crystal is set to zero (`L_up = L_down = 0` in `sim_analysis.py`), so its
+Highland term vanishes. This is justified because the air contribution is negligible:
+≈0.8 µrad for 74 mm of air (logbook, week 12), added in quadrature to 9 µrad it changes
+the resolution by less than 0.04 µrad. To include it, set `L_up` and `L_down` (in m) in
+`common/sim_analysis.py`.
 
 The TCCP fit window starts at 5990 µrad, a value copied from the long crystal
 (θb = 6 mrad) although the TCCP bends by 7 mrad: it is kept as it was to reproduce the
@@ -151,7 +167,7 @@ lxplus paths are described in `docs/logbook/logbook_annasofia.md` (HTCondor sect
 ## Output files (.npz)
 
 The `.npz` files are not in git because of their size (`.gitignore`).
-Every run script saves the same keys:
+The run scripts save these keys (not all of them in every script, see below):
 
 | group | keys |
 |---|---|
@@ -162,6 +178,11 @@ Every run script saves the same keys:
 | beam / run | `p0c`, `mass0`, `npart`, `label`, `cov_avg`, `mu_avg`, `sigma_det_deconv` (BDSIM), `angle` (TWOCRYST scans) |
 
 Positions in m, angles (`px`, `py`) in rad. Delta theta_x = `px_out - px_in`.
+
+Differences between scripts: `cov_avg`, `mu_avg` only where the H8 beam model is used (not in
+the TCCP/TCCPA Xcoll runs, which use the Gaussian `beam`); `sigma_det_deconv` only in the BDSIM
+runs (the Xcoll long/short runs also subtract 9 µrad, but do not save it); the
+`eff_vs_radius`/`eff_vs_length` scripts do not save `zeta`, `delta`, `ptau`; `angle` only there.
 
 ### Other particle attributes available in Xsuite
 
@@ -226,13 +247,15 @@ The angular part of the covariance has the detector resolution removed
 (`sigma_det = 9 µrad` subtracted in quadrature, `cov_matrix(sigma_det_x, sigma_det_y)`),
 and `plot_simulation.py` adds it back as smearing before comparing with the data.
 
-Reference values of run 8430 (Gaussian fits, before the 5σ core selection):
+Reference values of run 8430: the Gaussian fits used to select the ±5σ core before computing
+the covariance (`BEAM_FIT` in `data_analysis/channeling_functions.py`; all runs in the
+logbook, week 10):
 
 | | µ | σ |
 |---|---|---|
-| θx [µrad] | −0.93 ± 0.01 | 26.92 ± 0.01 |
-| θy [µrad] | 6.79 ± 0.01 | 40.22 ± 0.02 |
-| x [mm] | −0.21 ± 0.00 | 2.30 ± 0.00 |
+| θx [µrad] | −0.93 ± 0.01 | 26.97 ± 0.01 |
+| θy [µrad] | 6.56 ± 0.01 | 41.09 ± 0.01 |
+| x [mm] | −0.21 ± 0.00 | 2.32 ± 0.00 |
 | y [mm] | 0.60 ± 0.00 | 2.40 ± 0.00 |
 
 The TWOCRYST studies use three beams (`BEAM` argument): `pencil` (uniform on the crystal

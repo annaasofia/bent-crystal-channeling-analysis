@@ -542,7 +542,7 @@ BEAM_FIT = {
 def beam_covariance(df, run, n_sigma=5.0):
     """Covariance matrix of the incoming beam (x, y, theta_x, theta_y) in the core
     |v - mean| < n_sigma * sigma. Used as beam model in the simulations
-    (COV_LIST in simulation/*/simulation_functions.py)."""
+    (COV_LIST in simulation/common/beam_model.py)."""
     data = df.AsNumpy(columns=["Tracks.d0_x", "Tracks.d0_y", "thetaIn_x", "thetaIn_y"])
     data_matrix = np.vstack([np.asarray(data["Tracks.d0_x"]), np.asarray(data["Tracks.d0_y"]),
                              np.asarray(data["thetaIn_x"]), np.asarray(data["thetaIn_y"])])

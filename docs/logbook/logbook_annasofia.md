@@ -713,7 +713,7 @@ samples = rng.multivariate_normal(mean=mu_avg, cov=cov_avg, size=npart)
 
 - no single-track selection or detector alignment checks are needed.
 - select the surviving particles (`state_out == 1`), i.e. those that made it through without being absorbed. `state_in == 1` only confirms that a slot is a real, active particle at the start.
-- aperture: it describes the surrounding vacuum pipe/housing, the mechanical structure around the crystal. `cry1.aper1` is now 50 mm. It was 100 m before, so many particles did not pass through the crystal and survived with $\Delta\theta=0$. Keeping it larger than the crystal also keeps the `state_out` filter physically meaningful, because it separates "survived the aperture" from "hit the crystal".
+- aperture: it describes the surrounding vacuum pipe/housing, the mechanical structure around the crystal. `cry1.aper1 = cry1.aper2 = 100` m, much larger than the crystal, so many particles do not pass through the crystal and survive with $\Delta\theta=0$; they are removed by the spatial cut below. Keeping it larger than the crystal also keeps the `state_out` filter physically meaningful, because it separates "survived the aperture" from "hit the crystal".
 - *spatial cut* (only the particles that actually enter the crystal), on the impact position: $|x_{in}| < x_{size}/2$ and $|y_{in}| < y_{size}/2$.
 - *Lindhard cut:* $|\theta_{in}| < \theta_L/2$, which selects the particles that can potentially be channeled.
 - the channelling efficiency is then computed on this subset (entered the crystal and within the angular acceptance)
@@ -1197,6 +1197,8 @@ outgoing $\sigma_{\theta} = 7.2$ µrad
 "(-3% mixed beam)": the simulations use a beam of 100% protons (Xsuite does not simulate positive pions), while the real H8 beam is about 70% protons and 30% $\pi^+$. Following the [2025 article](../references/s10052-025-15092-y.pdf) (Bandiera et al.), 3 percentage points are subtracted from the simulated efficiency; this should correspond to the effect of a mixed beam compared with a pure proton beam.
 
 > ❓ To clarify: the meaning of the "efficiency BEFORE" column.
+
+> Note: the TCCPA smeared efficiencies above were computed with 4.5 µrad in $x$ and 7.2 µrad in $y$ for both arms. The code (`twocryst_TCCPA/plot_simulation.py`) now uses 4.5 µrad in / 7.2 µrad out in both planes, like the TCCP; the numbers were not recomputed.
 
 ### Efficiency vs detector resolution
 
