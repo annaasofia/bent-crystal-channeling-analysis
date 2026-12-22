@@ -79,8 +79,8 @@ Paths are relative to the repository root, a git repository on Anna Sofia's pers
 | [docs/references/bibliography.md](../references/bibliography.md) | bibliography |
 | `thesis/` | thesis and presentations (PDF) |
 
-**lxplus (long-crystal simulations):** `/afs/cern.ch/work/a/amoro/public/simulations/` contains `condor/` (job submission), `plot/` and the BDSIM build in `/afs/cern.ch/work/a/amoro/public/bdsim/`. The mamba installation is in `/eos/home-a/amoro/miniforge3`.
-> ⚠ These folders are in Anna Sofia's personal CERN account (`amoro`). Copy anything still needed (simulation outputs, the BDSIM build, the condor files) to a shared location **before the account is closed**.
+**lxplus (long-crystal simulations):** `/afs/cern.ch/work/a/amoro/public/simulations/` and the BDSIM build in `/afs/cern.ch/work/a/amoro/public/bdsim/`. The mamba installation is in `/eos/home-a/amoro/miniforge3`.
+> ⚠ These folders are in Anna Sofia's personal CERN account (`amoro`). Copy anything **before the account is closed**.
 
 ## A.5 How to rerun
 
@@ -111,7 +111,7 @@ python simulation/compare/compare_crystal.py <long|short|tccp|tccpa>
 2. **Run 8650:** the channelling peak is shifted by ≈64 µrad (6073 vs 6009 µrad; $\approx$ 70 µrad in the first estimate of week 5) compared with crystal-1 runs at 180 GeV/c. The tracker calibration is excluded as the cause, and the shift is still unexplained ([week 5](#open-points-and-checks)).
 3. **Systematic error on $\epsilon_{ch}$:** the tables give only the statistical error. The method is in [week 6](#systematics); the systematics are switched off by default: set `RUN_SYSTEMATICS = True` (and choose the sources in `SYSTEMATICS`) at the top of `compute_channeling.py`.
 4. **Efficiency vs detector resolution and vs bending radius / length (TCCP):** in progress ([week 20](#efficiency-vs-detector-resolution), [week 22](#tccp-simulations)). The folders `eff_vs_sigma/`, `eff_vs_smear/`, `eff_vs_radius/` and `eff_vs_length/` exist.
-5. **Measured efficiency overestimated**: 
+5. **Measured efficiency overestimated**: the measured $\epsilon_{ch}$ is certainly an overestimate. The data analysis uses only complete tracks (particles reconstructed both before and after the crystal), so $N_{tot}$ is underestimated: it should also include the particles that could have been channelled (inside the crystal and within $\pm\theta_L/2$) but were absorbed or lost in the crystal. In the simulation these particles are counted in $N_{tot}$ ([week 14](#analysis-and-plots-for-the-long-crystal-simulations)).
 6. **Runs 8650/8655/8656:** the fitted channelling peak is ≈40 µrad wide (≈18 µrad in 8430/8431) and its centre lies below the start of the fit window (peak − 20 µrad): the asymmetric window probably does not describe a broader or double peak.
 7. **Edges from the scattering width (`compute_edges2.py`):** for 8650 and 8655 the four-step fit in y gives 15–19 mm, wider than the crystal (12.8 mm).
 8. **Fit uncertainty on $\epsilon_{ch}$:** integrated from µ−3σ to 8000 µrad, while the nominal efficiency uses µ±3σ.
@@ -348,7 +348,7 @@ Planned steps (implemented in weeks 3–4):
 ## WEEK 3
 
 ### Measure the torsion correction
-Checkerboard grid search for the torsion correction (see [week 2](#measure-the-channelling-efficiency)) $\to$ [compute_channelling.py](../../data_analysis/compute_channeling.py):
+Checkerboard grid search for the torsion correction (see [week 2](#measure-the-channelling-efficiency)) $\to$ [compute_channeling.py](../../data_analysis/compute_channeling.py):
 - in every small square of the $xy$ beam distribution, find the $\theta_{x,in}$ that maximizes the efficiency with the $\frac{1}{2}\theta_L$ cut
 - build a 2D torsion map ($x$, $y$, angle shift). Fit these values over the whole crystal surface to get a continuous map: $z=p_0+p_1 x + p_2 y + p_3 y^2$, where $p_0$ is $\theta_{baseline}$, $p_1$ is $\tau_x$ and $p_2$ is $\tau_y$. The fit gives an average torsion along $y$, while the torsion along $x$ is negligible ($\tau_x\sim 0$).
 - the cut becomes $|\theta_{in,x}-(\theta_{0,center}+\tau_y\cdot d0_y)|\leq\frac{1}{2}\theta_L$. It accepts only the particles whose entry angle $\theta_{in}$ is at most $\theta_L/2$ away from the optimal local angle of the crystal plane at height $y$ ($\theta_{off} + \tau_y \cdot y$). This way the cut accounts for both the goniometer offset ($\theta_{off}$) and the twist ($\tau_y$) at the same time.
@@ -378,8 +378,8 @@ Results:
 ### Crystal edges found for each run
 
 Since the detectors are aligned, the shift we see between `d0` and `d0Out` has only physical causes.
-Selecting only the channelled particles, their footprint in the (x,y) plane, reveal the crzstal position with respect to the beam since if the particles get a deflection at around $\theta_b$ they are for sure getting channelled. And if they are getting channelled, they have for sure entered the crystal.  
-To find the precise position we search the position in the (x,y) plane with a fixed window of 2 mm $\times$ 12.8 mm (crystal face dimensions) that maximize the integral (number of particles inside the window). This search is conducted on the (x,y) map of the exit face (more clean) and then to project the position to the entry face we have to take into account the drift of the channelled particles along the x-axis.
+If only the channelled particles are selected, their footprint in the $(x,y)$ plane reveals the position of the crystal with respect to the beam: a particle deflected by about $\theta_b$ has certainly been channelled, and a channelled particle has certainly entered the crystal.
+To find the precise position, a fixed window of 2 mm $\times$ 12.8 mm (the crystal face) is moved across the $(x,y)$ plane, and the position that maximizes the integral (the number of particles inside the window) is kept. The search is done on the map of the exit face, which is cleaner. To project the position back to the entry face, the drift of the channelled particles along $x$ must be taken into account.
 
 We can compute the $x$ shift of channeled particles precisely:
 - curvature radius $R=\frac{L}{\theta}\sim 12$ m
@@ -391,11 +391,11 @@ Edges from [compute_edges1.py](../../data_analysis/compute_edges1.py) (channelli
 
 | **run** | **$x_{min}$** | **$x_{max}$** | **$y_{min}$** | **$y_{max}$** |
 |-|-|-|-|-|
-|**8430**|-1.1044 ± 0.1055 mm | 0.8965 ± 0.0933 mm|-5.0250 ± 0.1055 mm | 7.7750 ± 0.0933 mm|
-|**8431**|-1.1044 ± 0.1055 mm | 0.8956 ± 0.0933 mm|-5.1000 ± 0.1055 mm | 7.7000 ± 0.0933 mm|
-|**8650**|-0.2744 ± 0.1155 mm | 1.7256 ± 0.1117 mm|-5.7450 ± 0.1156 mm | 7.0550 ± 0.1117 mm|
-|**8655**|0.5536 ± 0.1155 mm | 2.5536 ± 0.1117 mm|-6.9150 ± 0.1156 mm | 5.8850 ± 0.1117 mm|
-|**8656**|0.5546 ± 0.1155 mm | 2.5546 ± 0.1117 mm|-6.8750 ± 0.1156 mm | 5.9250 ± 0.1117 mm|
+|**8430**|-1.10 ± 0.11 mm | 0.90 ± 0.09 mm|-5.03 ± 0.11 mm | 7.78 ± 0.09 mm|
+|**8431**|-1.10 ± 0.11 mm | 0.90 ± 0.09 mm|-5.10 ± 0.11 mm | 7.70 ± 0.09 mm|
+|**8650**|-0.27 ± 0.12 mm | 1.73 ± 0.11 mm|-5.75 ± 0.12 mm | 7.06 ± 0.11 mm|
+|**8655**|0.55 ± 0.12 mm | 2.55 ± 0.11 mm|-6.92 ± 0.12 mm | 5.89 ± 0.11 mm|
+|**8656**|0.55 ± 0.12 mm | 2.55 ± 0.11 mm|-6.88 ± 0.12 mm | 5.93 ± 0.11 mm|
 
 
 ### Mapping the torsion
@@ -504,7 +504,7 @@ RESULTS (first version):
 
 - angle errors:
     - $\theta_{in,x}$ and $\theta_{in,y}$: $\sim8.89\,\mu\text{rad}$ for 8430/8431 and $\sim9.67\,\mu\text{rad}$ for 8650/8655/8656
-    - then $\Delta\theta$ has an error of $\sim12.57\,\mu\text{rad}$ (8430/8431) or $\sim13.67\,\mu\text{rad}$ (8650/8655/8656)
+    - then $\Delta\theta$ has an error of $\sim12.57\,\mu\text{rad}$ (8430/8431) or $\sim13.68\,\mu\text{rad}$ (8650/8655/8656)
 from Melanie documentation: $9.0\mu\text{rad}$ in $\theta_{in}$ and $9.1\mu\text{rad}$ in $\theta_{out}$
 
 - `d0` errors:
@@ -592,7 +592,7 @@ To check the progress (`USER PID %CPU %MEM VSZ RSS TTY STAT START TIME`):
 ps aux | grep run_simulation
 ```
 
-The folder [simulation/bdsim_test](../../simulation/bdsim_test_example/) contains [demo.py](../../simulation/bdsim_test_example/demo.py), a script that:
+The folder [simulation/bdsim_test_example](../../simulation/bdsim_test_example/) contains [demo.py](../../simulation/bdsim_test_example/demo.py), a script that:
 - tracks protons in a ring accelerator
 - with 2 objects: a helium target (generates a halo) and a tungsten jaw collimator (absorbs the halo)
 - runs 100 turns. Each turn the particles are sent through coll1 and the emittances are recorded, then xtrack propagates the surviving particles through the arc to coll2 and back to the start $\to$ the counts and coordinates of the surviving particles at both elements are logged each turn
@@ -643,7 +643,9 @@ Units: positions in mm, angles in µrad.
 | 8650             | -0.60 ± 0.00 | 2.51 ± 0.00 | 0.55 ± 0.00  | 2.62 ± 0.00 | -2.79 ± 0.01     | 29.82 ± 0.01        | 5.64 ± 0.02      | 44.30 ± 0.01        |
 | 8655             | -0.42 ± 0.00 | 2.22 ± 0.00 | -0.02 ± 0.00 | 2.53 ± 0.00 | -1.73 ± 0.01     | 29.63 ± 0.01        | -1.51 ± 0.01     | 43.59 ± 0.01        |
 | 8656             | -0.38 ± 0.00 | 2.23 ± 0.00 | -0.04 ± 0.00 | 2.53 ± 0.00 | -1.37 ± 0.01     | 29.66 ± 0.01        | -1.24 ± 0.01     | 43.58 ± 0.01        |
-| weighted average | -0.37867394  | 2.01454317  | 0.3615005    | 2.80776263  | -1.62272038      | 30.89146025         | 3.64729974       | 45.734049           |
+| combined (simulation input) | -0.38 | 2.01 | 0.36 | 2.81 | -1.62 | 30.89 | 3.65 | 45.73 |
+
+The "combined" row is **not** a weighted average of the fitted values above. The means are averaged with weights $w_i=n_i/n_{tot}$, but the widths are the square roots of the diagonal of the combined covariance matrix used in the simulation ([beam_model.py](../../simulation/common/beam_model.py)), $C_{tot}=\sum_i w_i\,[C_i+(\mu_i-\mu)(\mu_i-\mu)^T]$. Two things make them differ from the fitted $\sigma$: each $C_i$ is computed from the data within $\pm5\sigma$, not from the Gaussian fit (along $x$ the distribution is not really Gaussian, so the two differ), and the second term adds the spread of the means between runs. This is why some combined widths lie outside the range of the single runs. The detector resolution (9 µrad) is still included in the angular widths here; it is subtracted before generating the beam ([week 15](#how-to-apply-the-smear)).
 
 Variable order in the matrices: $(x, y, \theta_x, \theta_y)$.
 
@@ -725,7 +727,7 @@ Two sanity checks on the simulation pipeline:
     - short crystal ($L=4\,\text{mm}$): $1-e^{-4/462}=0.9\%$
     - long crystal ($L=74\,\text{mm}$): $1-e^{-74/462}=14.8\%$
     - in the simulation, $P_{inel}$ is the fraction of particles with `state_out != 1`
-- **Fraction within the Lindhard window** ($f_L$): for a Gaussian angular distribution of width $\sigma_x$, the fraction of particles inside a symmetric window $\pm\theta_L/2$ around the mean is $f_L=\mathrm{erf}\big(\frac{\theta_L/2}{\sqrt{2}\,\sigma_x}\big)$. Here $\sigma_x=\sqrt{\sigma_{x,beam}^2+\sigma_{detector}^2}$, which includes the detector smearing, and this gives $f_L=20.6\%$.
+- **Fraction within the Lindhard window** ($f_L$): for a Gaussian angular distribution of width $\sigma_x$, the fraction of particles inside a symmetric window $\pm\theta_L/2$ around the mean is $f_L=\mathrm{erf}\big(\frac{\theta_L/2}{\sqrt{2}\,\sigma_x}\big)$. The relevant $\sigma_x$ is the angular width of the particles that hit the crystal, not the width of the whole beam. Because of the $x-\theta_x$ correlation ($\rho=0.54$ in the combined covariance, [week 10](#study-the-beam-distribution)), at a fixed $x$ the width is $\sigma_x=\sigma_{\theta_x}\sqrt{1-\rho^2}$. With the beam width without detector resolution, $\sigma_{\theta_x}=\sqrt{30.9^2-9^2}=29.6$ µrad, this gives $\sigma_x=24.9$ µrad and $f_L=20.6\%$. (With the detector smearing added, $\sigma_x=\sqrt{24.9^2+9^2}=26.4$ µrad and $f_L=19.4\%$.)
     - only about 1 particle in 5 falls inside the acceptance: the beam is simply more divergent than the crystal's angular acceptance.
 
 Final results ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)):
@@ -770,18 +772,15 @@ even though the $\sigma^2_{74mm, air}$ contribution is really small (well below 
 $$\Delta\theta=\frac{\sigma^2_{74mm, air}}{2\theta_{cryst}}=\frac{0.812^2}{2\cdot70}\sim0.005\,\mu\text{rad}$$
 
 To compare inside and outside in the same way (the processes are independent, so the pure crystal scattering is obtained by inverting the sum of squares), compute:
-- $\theta_{MCS,air}=\sqrt{\sigma^2_{fit,bsl} - \sigma^2_{tracker}}$, to compare with $\theta_{MCS,air}^{th}=0.8\,\mu\text{rad}$
+- $\theta_{MCS,air}=\sqrt{\sigma^2_{fit,bsl} - \sigma^2_{tracker}}$, to compare with $\theta_{MCS,air}^{th}=0.8\,\mu\text{rad}$ *(not possible in practice: the fitted $\sigma_{bsl}$ is smaller than $\sigma_{tracker}$, see [MCS final results](#mcs-final-results))*
 - $\theta_{MCS,cryst}=\sqrt{\sigma^2_{fit,high} - \sigma^2_{fit,bsl}}$, to compare with $\theta_{MCS,cryst}^{th}=66.5\,\mu\text{rad}$
 
 **Beam distribution:**
 - the correlation is physically expected.
 In beam optics, position and angle at a given location are correlated whenever the beam is not exactly at a **waist** (a point where the beta function has a local minimum and the Twiss `alpha` parameter is zero). The phase-space ellipse (x vs px) is tilted according to `alpha`: $\langle x·p_x\rangle = -\alpha \cdot \text{emittance}$.
 If $\alpha ≠ 0$ at the crystal (the general case: the optics would have to be designed specifically to put a waist there), x and px are correlated by construction. This is not an artifact or noise: it is a direct consequence of how the beam was transported (focusing, drifts) upstream of the measurement point. A correlation of this size is plausible for a real beamline where the crystal is not exactly at a waist.
-> ❓ "~0.15" was written here originally, but [week 10](#study-the-beam-distribution) measures $x-\theta_x\approx0.51$ (after cut).
 
 Possible cross-check (**open**): compare the measured correlation with the Twiss parameters of the beamline at the crystal (from the MAD-X/xsuite optics model, if available). The expected relation is $corr(x, p_x) = -\alpha / \sqrt{1 + \alpha^2}$. If it roughly agrees with the measured value, the correlation comes from the beam optics and not from a reconstruction/tracking artifact of the telescope.
-
-- spikes (**open**): check whether rebinning changes them, whether they also appear for "all" particles, and whether the remaining "not entered" particles are compatible with the others
 
 **Digits:**
 The rule of metrology (ISO/GUM) is that the decimal places of the central value align with the first significant digit of its total uncertainty.
@@ -952,7 +951,7 @@ Most scatters are tiny "glancing" interactions that build up a Gaussian core, bu
 Because of these large-angle Rutherford scatters, the overall shape of the distribution (described by Molière theory) depends on the thickness of the material. To define a useful "width" (RMS) for the central 98% of this non-Gaussian distribution, the Highland formula introduces a logarithmic correction for the thickness:
 $$\theta_0 = \frac{13.6 \text{ MeV}}{\beta c p} z \sqrt{\frac{x}{X_0}} \left[ 1 + 0.038 \ln\left(\frac{x}{X_0}\right) \right]$$
 Because of the $\ln(x/X_0)$ term, quadrature no longer holds exactly. Computing the Highland $\theta_0$ of two layers separately and adding them in quadrature makes the logarithmic terms combine incorrectly.
-> ❓ This contradicts the PDG text quoted in [week 5](#multiple-coulomb-scattering), which says that the sum in quadrature is systematically *too small*. Check which is right before using it in the thesis.
+> The PDG text quoted in [week 5](#multiple-coulomb-scattering) says that the sum in quadrature is incorrect and systematically *too small*. The conclusion is not quite the same: the logarithmic contribution was computed explicitly for our setup and the difference is very small. With 74 mm of silicon ($T_{cryst}=0.79$) and even 100 cm of air ($T_{air}=0.003$, values below), applying the Highland formula once to $T_{cryst}+T_{air}$ gives $\theta_0=66.69$ µrad, while adding the two Highland angles in quadrature gives $66.63$ µrad: a difference of 0.06 µrad, about 0.1%, well below the statistical uncertainty of the measured $\theta_{mcs}$ (0.2–0.5 µrad). So it can be neglected. The difference is largest for two equal layers, where the logarithmic factor changes by $0.038\cdot\ln 2 \approx 2.6\%$ ([week 15](#mcs-in-simulations)); here the air layer is negligible compared with the crystal.
 
 Adding in quadrature is still widely used as a practical approximation. It is good enough for first-order estimates, highly uniform materials and macroscopic vacuum gaps.
 
@@ -963,8 +962,8 @@ Summing the radiation lengths first makes the logarithmic correction scale corre
 
 *For the crystal:*
 $$T_{tot} = \frac{x_{air,1}}{X_{0,air}} + \frac{x_{crystal}}{X_{0,crystal}} + \frac{x_{air,2}}{X_{0,air}}$$
-with $X_0^{air} \approx 30420 \text{ cm}$ and $X_0^{Si} \approx 9.36 \text{ cm}$.
-Contributions: for $74 \text{ mm}$ of crystal, $T_{cryst} = \frac{7.4}{9.36} \approx 0.79$; even assuming $100 \text{ cm}$ of air, $T_{air} = \frac{100}{30420} \approx 0.003$.
+with $X_0^{air} \approx 30420 \text{ cm}$ and $X_0^{Si} \approx 9.37 \text{ cm}$.
+Contributions: for $74 \text{ mm}$ of crystal, $T_{cryst} = \frac{7.4}{9.37} \approx 0.79$; even assuming $100 \text{ cm}$ of air, $T_{air} = \frac{100}{30420} \approx 0.003$.
 
 Along $y$ the measurement should be cleaner, because channelling, volume reflection and dechannelling all happen along the bending direction, $x$, while along $y$ there is pure MCS.
 
@@ -1018,6 +1017,8 @@ run [urad] | resolution | **x:** $\sigma_{bsl}$ |  $\sqrt{\sigma_{high}^2-\sigma
 8656       | 9.7        | 14.3 ± 0.1          | 72.0 ± 0.7     | 13.4 ± 0.1          | 69.5 ± 0.4     | –
 The $x$ column is shown for completeness only: $x$ is not suitable for this measurement (see [above](#my-analysis)). Theory: $\theta_{MCS}^{th}=66.5$ µrad.
 
+> Note on $\sigma_{bsl}$: the "resolution" column is the angular error of one arm. The expected baseline on $\Delta\theta$ is $\sqrt{2}\times$ that, i.e. 12.6 µrad (8430/8431) and 13.7 µrad (8650/8655/8656), plus 0.8 µrad of air in quadrature. The fitted $\sigma_{bsl}$ is instead *smaller* in most cases (along $y$: 11.5 µrad for 8430/8431, 13.0 and 13.4 µrad for 8650 and 8656; only 8655 reaches 13.8 µrad). So the track errors stored in the files (`thetaInErr`, `thetaOutErr`) probably overestimate the real resolution slightly, and $\theta_{MCS,air}=\sqrt{\sigma_{bsl}^2-\sigma_{tracker}^2}$ cannot be extracted (the argument of the square root is negative). $\theta_{mcs}$ and $\theta_{clamp}$ are not affected, because they subtract the *fitted* $\sigma_{bsl}$, not the nominal resolution.
+
 Even with a resolution of $\sim 7$ µm, decimal digits are justified here, because they refer to the statistical uncertainty of the fit: the statistics are large enough to support that precision on the parameter.
 $\delta\sigma \approx \frac{\sigma}{\sqrt{2N}}$: for $N \approx 10^6$ events and $\sigma \approx 12$, $\delta\sigma \approx 12 / \sqrt{2 \cdot 10^6} \approx 0.01$.
 
@@ -1025,8 +1026,8 @@ Crystal edges and widths from the MCS method:
 
 | **run**         | **$x$ width [mm]**    | $x_{min}$        | $x_{max}$       | **$y$ width [mm]**     | $y_{clamp}$       | $y_{min}$        | $y_{max}$       |
 |-----------------|-----------------|------------------|-----------------|------------------|-------------------|------------------|-----------------|
-| **8430**        | 2.11 ± 0.01 | -1.07 ± 0.0003 | 1.05 ± 0.01 | 14.09 ± 0.04 | -11.07 ± 0.01 | -5.43 ± 0.01 | 8.66 ± 0.03 |
-| **8431**        | 2.11 ± 0.01 | -1.07 ± 0.0003 | 1.05 ± 0.01 | 14.03 ± 0.04 | -11.08 ± 0.01 | -5.41 ± 0.01 | 8.62 ± 0.03 |
+| **8430**        | 2.11 ± 0.01 | -1.07 ± <0.01 | 1.05 ± 0.01 | 14.09 ± 0.04 | -11.07 ± 0.01 | -5.43 ± 0.01 | 8.66 ± 0.03 |
+| **8431**        | 2.11 ± 0.01 | -1.07 ± <0.01 | 1.05 ± 0.01 | 14.03 ± 0.04 | -11.08 ± 0.01 | -5.41 ± 0.01 | 8.62 ± 0.03 |
 <!-- | **8650**        | 2.0971 ± 0.0001 | -0.2709 ± 0.0001 | 1.8261 ± 0.0000 | 13.7271 ± 0.0156 | -11.8176 ± 0.0094 | -6.3653 ± 0.0156 | 7.3618 ± 0.0015 |
 | **8655**        | 2.1200 ± 0.0006 | 0.6031 ± 0.0005  | 2.7232 ± 0.0004 | 12.6059 ± 0.0717 | -10.3721 ± 0.0581 | -6.9081 ± 0.0570 | 5.6978 ± 0.0436 |
 | **8656**        | 2.1224 ± 0.0006 | 0.6015 ± 0.0004  | 2.7239 ± 0.0004 | 13.0073 ± 0.1430 | -10.2544 ± 0.0557 | -7.1044 ± 0.0575 | 5.9029 ± 0.1309 | -->
@@ -1062,11 +1063,11 @@ What has to be added by hand is the **tracker uncertainty**.
 #### How to apply the smear
 $\to$ Question: is this effect not already included in the beam distribution taken from real data?
 Yes, but the individual angles in the simulation carry no error, so the smearing is still needed.
-The $\sigma_{track}$ could be subtracted from the incoming beam distribution (this needs a new simulation run) and the error then reapplied. Not doing it should not be a big problem, since the effect is:
+To avoid counting the tracker resolution twice, $\sigma_{track}$ is subtracted from the incoming beam distribution and then reapplied as smearing in the analysis. **This is done in all the simulations:** every `run_simulation*.py` calls `beam_model.cov_matrix(sigma_det_x=SIGMA_DET, sigma_det_y=SIGMA_DET)` with `SIGMA_DET = 9e-6` rad. The size of the effect is:
 - $θ_x: \sqrt{27^2 − 9^2} ≈ 25.5$ µrad vs $27$, $\sim 5\%$ less
 - $θ_y: \sqrt{40^2 − 9^2} ≈ 39$ µrad vs $40$, $\sim 2.5\%$ less
 
-To do it properly, subtract $9^2 \,\mu\text{rad}^2$ from the angular diagonal of the covariance matrix before generating the beam:
+`cov_matrix()` subtracts $9^2 \,\mu\text{rad}^2$ from the angular diagonal of the covariance matrix before the beam is generated, equivalent to:
 ```python
 cov_true = cov_avg.copy()
 cov_true[2, 2] -= (9e-6)**2     # theta_x
@@ -1154,7 +1155,7 @@ Notes per simulation:
 |*theory, short* | | *0.9%* | *20.6%* | | | | | |
 
 - $P_{inel}$: fraction of particles lost by inelastic nuclear interaction. In the simulation it is the fraction with `state_out != 1`; in theory $P_{inel}=1-e^{-L/\lambda}$ ([week 11](#simulation-results---short-crystal)).
-- $f_L$: fraction of particles within the Lindhard acceptance, in theory $f_L=\mathrm{erf}\big(\frac{\theta_L/2}{\sqrt{2}\,\sigma_x}\big)$ with $\sigma_x=\sqrt{\sigma_{x,beam}^2+\sigma_{detector}^2}$.
+- $f_L$: fraction of particles within the Lindhard acceptance, in theory $f_L=\mathrm{erf}\big(\frac{\theta_L/2}{\sqrt{2}\,\sigma_x}\big)$ with $\sigma_x=\sigma_{\theta_x}\sqrt{1-\rho^2}=24.9$ µrad, the angular width at fixed $x$ without detector smearing ([week 11](#simulation-results---short-crystal)).
 - $\theta_b$, $\sigma$: mean and width of the Gaussian fit to the channelling peak.
 
 Comparison plots: `simulation/compare/{long,short}_comparison_dtheta_x.{png,pdf}` (`python compare_crystal.py <long|short>`).
@@ -1193,7 +1194,9 @@ outgoing $\sigma_{\theta} = 7.2$ µrad
 | TCCPA   | BDSIM      | 31.9%                    | 26.9%                 | 23.9%            |                                    |
 |         | Xcoll      | 33.1%                    | 30.5%                 | 27.5%            | 29.2%                              |
 
-> ❓ To clarify: the meaning of the "(-3% mixed beam)" and "efficiency BEFORE" columns.
+"(-3% mixed beam)": the simulations use a beam of 100% protons (Xsuite does not simulate positive pions), while the real H8 beam is about 70% protons and 30% $\pi^+$. Following the [2025 article](../references/s10052-025-15092-y.pdf) (Bandiera et al.), 3 percentage points are subtracted from the simulated efficiency; this should correspond to the effect of a mixed beam compared with a pure proton beam.
+
+> ❓ To clarify: the meaning of the "efficiency BEFORE" column.
 
 ### Efficiency vs detector resolution
 
