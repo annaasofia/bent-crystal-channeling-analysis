@@ -30,21 +30,21 @@ Two 74 mm long, 6 mrad bent Si (110) crystals were tested on the SPS H8 beam (ru
 
 ## A.3 Key results
 
-**Channelling efficiency, data** (parabolic torsion model, [week 4](#mapping-the-torsion)):
+**Channelling efficiency, data** (parabolic torsion model, [week 4](#mapping-the-torsion); final values from [`data_analysis/results/summary.md`](../../data_analysis/results/summary.md)):
 
 | run | crystal | $p$ [GeV/c] | $\tau_y$ [µrad/mm] | $\epsilon_{ch}$ | peak $\Delta\theta_x$ [µrad] | peak $\sigma$ [µrad] | discarded data |
 |---|---|---|---|---|---|---|---|
-| 8430 | 1 | 180 | 7.8 ± 0.1 | (19.5 ± 0.1 stat)% | 6009 ± 1 | 21 ± 1 | 98% |
-| 8431 | 1 | 180 | 8.0 ± 0.1 | (19.1 ± 0.1 stat)% | 6009 ± 1 | 21 ± 1 | 98% |
-| 8650 | 1 | 150 | 4.0 ± 0.1 | (17.1 ± 0.1 stat)% | 6073 ± 1 | 31 ± 1 | 96% |
-| 8655 | 2 | 180 | 4.0 ± 0.1 | (17.9 ± 0.1 stat)% | 6123 ± 1 | 20 ± 1 | 97% |
-| 8656 | 2 | 180 | 4.0 ± 0.1 | (17.9 ± 0.1 stat)% | 6122 ± 1 | 20 ± 1 | 97% |
+| 8430 | 1 | 180 | 7.82 ± 0.05 | (19.35 ± 0.06 stat)% | 6010.9 ± 0.1 | 18.5 ± 0.1 | 98% |
+| 8431 | 1 | 180 | 7.98 ± 0.05 | (19.02 ± 0.07 stat)% | 6010.3 ± 0.1 | 18.7 ± 0.1 | 98% |
+| 8650 | 1 | 150 | 3.95 ± 0.02 | (17.13 ± 0.05 stat)% | 6053 ± 1 | 40.8 ± 0.4 | 96% |
+| 8655 | 2 | 180 | 3.99 ± 0.02 | (18.09 ± 0.06 stat)% | 6106.5 ± 0.8 | 39.5 ± 0.4 | 97% |
+| 8656 | 2 | 180 | 3.98 ± 0.02 | (18.08 ± 0.06 stat)% | 6102.5 ± 0.9 | 40.8 ± 0.4 | 97% |
 
 **Other results:**
-- **Lindhard angle**, (110) Si, bent: $\theta_L = 12.99$ µrad at 180 GeV/c and $14.29$ µrad at 150 GeV/c ([week 4](#crystal-edges-found-for-each-run)).
+- **Lindhard angle**, (110) Si, bent: $\theta_L = 12.99$ µrad at 180 GeV/c (12.98 µrad for 8655/8656, where the measured $\theta_b$ is larger) and $14.29$ µrad at 150 GeV/c ([week 4](#crystal-edges-found-for-each-run)).
 - **Detector alignment:** in/out offsets ≤ 0.015 mm and slopes 0.995–0.999. The telescope is aligned ([week 4](#calibrate-the-detectors-and-alignment-check)).
-- **MCS in the crystal**, measured along $y$: $\theta_{MCS}=62.9\pm0.2$ µrad (8430, 8431), $67.3\pm0.5$ (8655), $69.5\pm0.4$ (8656) at 180 GeV/c, against 66.5 µrad from the Highland formula; $74.0\pm0.2$ µrad for 8650 (150 GeV/c). Clamps (8430/8431): ≈100–101 µrad. The $x$ direction is not suitable for this measurement because of VR, channelling and dechannelling ([week 13](#mcs-final-results)).
-- **Crystal footprint from MCS:** width along $x$ = 2.11 ± 0.01 mm ([week 13](#mcs-final-results)).
+- **MCS in the crystal**, measured along $y$: $\theta_{MCS}=62.9\pm0.2$ µrad (8430, 8431), $67.3\pm0.5$ (8655), $69.5\pm0.4$ (8656) at 180 GeV/c, against 66.5 µrad from the Highland formula; $74.0\pm0.1$ µrad for 8650 (150 GeV/c). Clamps: ≈100–101 µrad (8430/8431) and 99 ± 1 µrad (8655); the values for 8650 and 8656 are not reliable (see [week 13](#mcs-final-results)). The $x$ direction is not suitable for this measurement because of VR, channelling and dechannelling ([week 13](#mcs-final-results)).
+- **Crystal footprint from MCS:** width along $x$ = 2.11 mm for 8430/8431 (fit error < 0.01 mm), 2.13–2.30 mm for the other runs ([week 13](#mcs-final-results)).
 - **Simulations**, channelling efficiency with tracker smearing ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)):
 
 | | BDSIM | Xcoll |
@@ -107,13 +107,13 @@ python simulation/compare/compare_crystal.py <long|short|tccp|tccpa>
 
 ## A.6 Open points and known issues
 
-1. **BDSIM vs Xcoll, long crystal:** 22.4 % vs 27.6 % efficiency ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)). The measured data give $\approx$ 19.5 %.
-2. **Run 8650:** the channelling peak is shifted by ≈64 µrad (6073 vs 6009 µrad; $\approx$ 70 µrad in the first estimate of week 5) compared with crystal-1 runs at 180 GeV/c. The tracker calibration is excluded as the cause, and the shift is still unexplained ([week 5](#open-points-and-checks)).
+1. **BDSIM vs Xcoll, long crystal:** 22.4 % vs 27.6 % efficiency ([week 18](#simulation-results-bdsim-vs-xcoll-short-and-long-crystal)). The measured data give $\approx$ 19.4 % (8430).
+2. **Run 8650:** the channelling peak is shifted by ≈42 µrad (6053 vs 6011 µrad; $\approx$ 70 µrad in the first estimate of week 5, ≈64 µrad in an intermediate version) compared with crystal-1 runs at 180 GeV/c. The tracker calibration is excluded as the cause, and the shift is still unexplained ([week 5](#open-points-and-checks)).
 3. **Systematic error on $\epsilon_{ch}$:** the tables give only the statistical error. The method is in [week 6](#systematics); the systematics are switched off by default: set `RUN_SYSTEMATICS = True` (and choose the sources in `SYSTEMATICS`) at the top of `compute_channeling.py`.
 4. **Efficiency vs detector resolution and vs bending radius / length (TCCP):** in progress ([week 20](#efficiency-vs-detector-resolution), [week 22](#tccp-simulations)). The folders `eff_vs_sigma/`, `eff_vs_smear/`, `eff_vs_radius/` and `eff_vs_length/` exist.
 5. **Measured efficiency overestimated**: the measured $\epsilon_{ch}$ is certainly an overestimate. The data analysis uses only complete tracks (particles reconstructed both before and after the crystal), so $N_{tot}$ is underestimated: it should also include the particles that could have been channelled (inside the crystal and within $\pm\theta_L/2$) but were absorbed or lost in the crystal. In the simulation these particles are counted in $N_{tot}$ ([week 14](#analysis-and-plots-for-the-long-crystal-simulations)).
 6. **Runs 8650/8655/8656:** the fitted channelling peak is ≈40 µrad wide (≈18 µrad in 8430/8431) and its centre lies below the start of the fit window (peak − 20 µrad): the asymmetric window probably does not describe a broader or double peak.
-7. **Edges from the scattering width (`compute_edges2.py`):** for 8650 and 8655 the four-step fit in y gives 15–19 mm, wider than the crystal (12.8 mm).
+7. **Edges from the scattering width (`compute_edges2.py`):** for 8650 and 8655 the four-step fit in y gives 15–19 mm, wider than the crystal (12.8 mm). For 8656 the lower $y$ edge has an uncertainty of 12.5 mm and the clamp value has an error of $\sim10^{-6}$ µrad: the fit did not converge properly. The clamp value of 8650 (59 µrad) is smaller than the crystal value, which is unphysical. These clamp values are not reliable ([week 13](#mcs-final-results)).
 8. **Fit uncertainty on $\epsilon_{ch}$:** integrated from µ−3σ to 8000 µrad, while the nominal efficiency uses µ±3σ.
 9. **TCCP simulation:** the fit window starts at 5990 µrad (value of the 6 mrad crystal, TCCP bends 7 mrad); the BDSIM sample uses the H8 beam model, the Xcoll one the Gaussian TWOCRYST beam. **TCCPA:** BDSIM edge cut 0.458 mm vs L·θ_b/2 = 0.469 mm.
 
@@ -391,11 +391,13 @@ Edges from [compute_edges1.py](../../data_analysis/compute_edges1.py) (channelli
 
 | **run** | **$x_{min}$** | **$x_{max}$** | **$y_{min}$** | **$y_{max}$** |
 |-|-|-|-|-|
-|**8430**|-1.10 ± 0.11 mm | 0.90 ± 0.09 mm|-5.03 ± 0.11 mm | 7.78 ± 0.09 mm|
-|**8431**|-1.10 ± 0.11 mm | 0.90 ± 0.09 mm|-5.10 ± 0.11 mm | 7.70 ± 0.09 mm|
-|**8650**|-0.27 ± 0.12 mm | 1.73 ± 0.11 mm|-5.75 ± 0.12 mm | 7.06 ± 0.11 mm|
-|**8655**|0.55 ± 0.12 mm | 2.55 ± 0.11 mm|-6.92 ± 0.12 mm | 5.89 ± 0.11 mm|
-|**8656**|0.55 ± 0.12 mm | 2.55 ± 0.11 mm|-6.88 ± 0.12 mm | 5.93 ± 0.11 mm|
+|**8430**|-1.10 ± 0.11 mm | 0.90 ± 0.09 mm|-5.20 ± 0.11 mm | 7.60 ± 0.10 mm|
+|**8431**|-1.10 ± 0.11 mm | 0.90 ± 0.09 mm|-5.15 ± 0.11 mm | 7.65 ± 0.10 mm|
+|**8650**|-0.28 ± 0.12 mm | 1.72 ± 0.11 mm|-5.75 ± 0.12 mm | 7.05 ± 0.12 mm|
+|**8655**|0.55 ± 0.12 mm | 2.55 ± 0.11 mm|-6.90 ± 0.12 mm | 5.90 ± 0.12 mm|
+|**8656**|0.55 ± 0.12 mm | 2.55 ± 0.11 mm|-7.00 ± 0.12 mm | 5.80 ± 0.12 mm|
+
+(final values, from [`summary.md`](../../data_analysis/results/summary.md))
 
 
 ### Mapping the torsion
@@ -410,13 +412,13 @@ $\to$ first I check with `full_quadratic` that the curvature along $x$ is neglig
 Final results:
 |crystal| run | $\tau_y$        | $\tau_x$         | $\epsilon_{ch}$                     | angle               | sigma             | events discarded |
 |---|-------------------|-----------------|------------------|-------------------------------------|---------------------|-------------------|------------------|
-| 1 | 8430              | 7.8 ± 0.1 urad/mm | -0.3 ± 0.1 urad/mm | (19.5 ± 0.1 [stat])%   | (6009 ± 1) urad | (21 ± 1) urad | 98%              |
-| 1 | 8431              | 8.0 ± 0.1 urad/mm |  0.3 ± 0.1 urad/mm | (19.1 ± 0.1 [stat])%   | (6009 ± 1) urad | (21 ± 1) urad | 98%              |
-| 1 | 8650              | 4.0 ± 0.1 urad/mm | -0.2 ± 0.1 urad/mm | (17.1 ± 0.1 [stat])%   | (6073 ± 1) urad | (31 ± 1) urad | 96%              |
-| 2 | 8655              | 4.0 ± 0.1 urad/mm | -0.4 ± 0.1 urad/mm | (17.9 ± 0.1 [stat])%   | (6123 ± 1) urad | (20 ± 1) urad | 97%              |
-| 2 | 8656              | 4.0 ± 0.1 urad/mm | -0.5 ± 0.1 urad/mm | (17.9 ± 0.1 [stat])%   | (6122 ± 1) urad | (20 ± 1) urad | 97%              |
+| 1 | 8430              | 7.82 ± 0.05 urad/mm | -1.06 ± 0.09 urad/mm | (19.35 ± 0.06 [stat])%   | (6010.9 ± 0.1) urad | (18.5 ± 0.1) urad | 98%              |
+| 1 | 8431              | 7.98 ± 0.05 urad/mm | -1.43 ± 0.09 urad/mm | (19.02 ± 0.07 [stat])%   | (6010.3 ± 0.1) urad | (18.7 ± 0.1) urad | 98%              |
+| 1 | 8650              | 3.95 ± 0.02 urad/mm | -0.83 ± 0.08 urad/mm | (17.13 ± 0.05 [stat])%   | (6053 ± 1) urad | (40.8 ± 0.4) urad | 96%              |
+| 2 | 8655              | 3.99 ± 0.02 urad/mm | -0.40 ± 0.10 urad/mm | (18.09 ± 0.06 [stat])%   | (6106.5 ± 0.8) urad | (39.5 ± 0.4) urad | 97%              |
+| 2 | 8656              | 3.98 ± 0.02 urad/mm | -0.60 ± 0.09 urad/mm | (18.08 ± 0.06 [stat])%   | (6102.5 ± 0.9) urad | (40.8 ± 0.4) urad | 97%              |
 
-"angle" and "sigma" are the mean and width of the Gaussian fit to the channelling peak in $\Delta\theta_x$. Final values (the efficiency, angle and sigma are the same as in [A.3](#a3-key-results)).
+"angle" and "sigma" are the mean and width of the Gaussian fit to the channelling peak in $\Delta\theta_x$. Final values, from [`summary.md`](../../data_analysis/results/summary.md) (the efficiency, angle and sigma are the same as in [A.3](#a3-key-results)). $\tau_x$ is not compatible with zero within its statistical error ($-0.4$ to $-1.4$ µrad/mm), but it is small compared with $\tau_y$ for crystal 1.
 
 ## WEEK 5
 
@@ -432,7 +434,7 @@ Final results:
 - wider critical angle
 - wider channelling peak, because lower-momentum particles get kicked around more (MCS scales as $1/p$)
 - lower efficiency, because the dechannelling probability increases at lower energy (the trajectory is perturbed out of the channel more easily)
-- **open:** why is the channelling peak shifted by $\sim70\,\mu\text{rad}$? The tracker calibration is not the cause (see the [offset results](#calibrate-the-detectors-and-alignment-check))
+- **open:** why is the channelling peak shifted by $\sim70\,\mu\text{rad}$ (first estimate; final value ≈42 µrad, 6053 vs 6011 µrad, see [A.6](#a6-open-points-and-known-issues))? The tracker calibration is not the cause (see the [offset results](#calibrate-the-detectors-and-alignment-check))
 
 ### Multiple Coulomb Scattering
 ![Multiple Coulomb scattering](image-3.png)
@@ -996,7 +998,9 @@ $\to$ conclusion: $x$ is structurally unsuitable for this measurement. $y$ was e
 for v in 8430 8431 8650 8655 8656; do python compute_edges2.py "$v"; done
 ```
 
-> The $\sigma_{bsl}$ and $\theta_{mcs}$ values are final for all 5 runs. Still from the earlier version: the clamp values for 8430/8431 (no updated clamp values yet for 8650/8655/8656), the "fitted transition" table and the edges table below. In those two tables the 8650/8655/8656 rows are kept as HTML comments in the source of this file: older values (too many digits), not re-validated.
+> All values below are the final ones, from `data_analysis/results/results_<run>.json` / [`summary.md`](../../data_analysis/results/summary.md), except the "fitted transition" table, which is from an earlier version and is not saved in the results (its 8650/8655/8656 rows are kept as HTML comments in the source of this file: older values, not re-validated).
+>
+> The clamp values of 8650 and 8656 and the lower $y$ edge of 8656 are not reliable: for 8650 $\theta_{clamp}$ (59 µrad) is smaller than $\theta_{mcs}$ in the crystal, which is unphysical; for 8656 the fit did not converge properly ($y_{min}$ uncertainty 12.5 mm, clamp error $\sim10^{-6}$ µrad). For 8650 and 8655 the $y$ width is also larger than the crystal (12.8 mm), see [A.6](#a6-open-points-and-known-issues).
 >
 > 8650 is at 150 GeV/c, so its larger $\theta_{mcs}$ is expected (MCS $\propto 1/p$).
 
@@ -1012,12 +1016,12 @@ run [urad] | resolution | **x:** $\sigma_{bsl}$ |  $\sqrt{\sigma_{high}^2-\sigma
 --         | --         | --                    |   --             | --                    | --             | --
 8430       | 8.9        | 12.4 ± 0.1          | 65.1 ± 0.4     | 11.5 ± 0.1          | 62.9 ± 0.2     | 100.5 ± 0.7
 8431       | 8.9        | 12.4 ± 0.1          | 65.1 ± 0.4     | 11.5 ± 0.1          | 62.9 ± 0.2     | 101.1 ± 0.7
-8650       | 9.7        | 14.3 ± 0.1          | 77.6 ± 0.6     | 13.0 ± 0.1          | 74.0 ± 0.2     | –
-8655       | 9.7        | 14.3 ± 0.1          | 57 ± 2         | 13.8 ± 0.2          | 67.3 ± 0.5     | –
-8656       | 9.7        | 14.3 ± 0.1          | 72.0 ± 0.7     | 13.4 ± 0.1          | 69.5 ± 0.4     | –
+8650       | 9.7        | 14.3 ± 0.1          | 77.6 ± 0.6     | 13.0 ± 0.1          | 74.0 ± 0.1     | 58.9 ± 0.7 ⚠
+8655       | 9.7        | 14.3 ± 0.1          | 57 ± 2         | 13.7 ± 0.2          | 67.3 ± 0.5     | 99 ± 1
+8656       | 9.7        | 14.3 ± 0.1          | 72.0 ± 0.7     | 13.4 ± 0.1          | 69.5 ± 0.4     | 90.8 ⚠
 The $x$ column is shown for completeness only: $x$ is not suitable for this measurement (see [above](#my-analysis)). Theory: $\theta_{MCS}^{th}=66.5$ µrad.
 
-> Note on $\sigma_{bsl}$: the "resolution" column is the angular error of one arm. The expected baseline on $\Delta\theta$ is $\sqrt{2}\times$ that, i.e. 12.6 µrad (8430/8431) and 13.7 µrad (8650/8655/8656), plus 0.8 µrad of air in quadrature. The fitted $\sigma_{bsl}$ is instead *smaller* in most cases (along $y$: 11.5 µrad for 8430/8431, 13.0 and 13.4 µrad for 8650 and 8656; only 8655 reaches 13.8 µrad). So the track errors stored in the files (`thetaInErr`, `thetaOutErr`) probably overestimate the real resolution slightly, and $\theta_{MCS,air}=\sqrt{\sigma_{bsl}^2-\sigma_{tracker}^2}$ cannot be extracted (the argument of the square root is negative). $\theta_{mcs}$ and $\theta_{clamp}$ are not affected, because they subtract the *fitted* $\sigma_{bsl}$, not the nominal resolution.
+> Note on $\sigma_{bsl}$: the "resolution" column is the angular error of one arm. The expected baseline on $\Delta\theta$ is $\sqrt{2}\times$ that, i.e. 12.6 µrad (8430/8431) and 13.7 µrad (8650/8655/8656), plus 0.8 µrad of air in quadrature. The fitted $\sigma_{bsl}$ is instead *smaller* in most cases (along $y$: 11.5 µrad for 8430/8431, 13.0 and 13.4 µrad for 8650 and 8656; only 8655 reaches the expected 13.7 µrad). So the track errors stored in the files (`thetaInErr`, `thetaOutErr`) probably overestimate the real resolution slightly, and $\theta_{MCS,air}=\sqrt{\sigma_{bsl}^2-\sigma_{tracker}^2}$ cannot be extracted (the argument of the square root is negative). $\theta_{mcs}$ and $\theta_{clamp}$ are not affected, because they subtract the *fitted* $\sigma_{bsl}$, not the nominal resolution.
 
 Even with a resolution of $\sim 7$ µm, decimal digits are justified here, because they refer to the statistical uncertainty of the fit: the statistics are large enough to support that precision on the parameter.
 $\delta\sigma \approx \frac{\sigma}{\sqrt{2N}}$: for $N \approx 10^6$ events and $\sigma \approx 12$, $\delta\sigma \approx 12 / \sqrt{2 \cdot 10^6} \approx 0.01$.
@@ -1026,11 +1030,11 @@ Crystal edges and widths from the MCS method:
 
 | **run**         | **$x$ width [mm]**    | $x_{min}$        | $x_{max}$       | **$y$ width [mm]**     | $y_{clamp}$       | $y_{min}$        | $y_{max}$       |
 |-----------------|-----------------|------------------|-----------------|------------------|-------------------|------------------|-----------------|
-| **8430**        | 2.11 ± 0.01 | -1.07 ± <0.01 | 1.05 ± 0.01 | 14.09 ± 0.04 | -11.07 ± 0.01 | -5.43 ± 0.01 | 8.66 ± 0.03 |
-| **8431**        | 2.11 ± 0.01 | -1.07 ± <0.01 | 1.05 ± 0.01 | 14.03 ± 0.04 | -11.08 ± 0.01 | -5.41 ± 0.01 | 8.62 ± 0.03 |
-<!-- | **8650**        | 2.0971 ± 0.0001 | -0.2709 ± 0.0001 | 1.8261 ± 0.0000 | 13.7271 ± 0.0156 | -11.8176 ± 0.0094 | -6.3653 ± 0.0156 | 7.3618 ± 0.0015 |
-| **8655**        | 2.1200 ± 0.0006 | 0.6031 ± 0.0005  | 2.7232 ± 0.0004 | 12.6059 ± 0.0717 | -10.3721 ± 0.0581 | -6.9081 ± 0.0570 | 5.6978 ± 0.0436 |
-| **8656**        | 2.1224 ± 0.0006 | 0.6015 ± 0.0004  | 2.7239 ± 0.0004 | 13.0073 ± 0.1430 | -10.2544 ± 0.0557 | -7.1044 ± 0.0575 | 5.9029 ± 0.1309 | -->
+| **8430**        | 2.11 ± <0.01 | -1.07 ± <0.01 | 1.04 ± <0.01 | 14.09 ± 0.04 | -11.07 ± 0.01 | -5.43 ± 0.01 | 8.66 ± 0.03 |
+| **8431**        | 2.11 ± <0.01 | -1.07 ± <0.01 | 1.04 ± <0.01 | 14.03 ± 0.04 | -11.08 ± 0.01 | -5.41 ± 0.01 | 8.62 ± 0.03 |
+| **8650**        | 2.13 ± <0.01 | -0.23 ± <0.01 | 1.90 ± <0.01 | 19.08 ± 0.28 ⚠ | -12.10 ± <0.01 | -11.78 ± 0.05 | 7.30 ± 0.28 |
+| **8655**        | 2.30 ± <0.01 | 0.57 ± <0.01 | 2.87 ± <0.01 | 14.97 ± 0.15 ⚠ | -13.32 ± 0.01 | -9.16 ± 0.15 | 5.82 ± 0.01 |
+| **8656**        | 2.14 ± <0.01 | 0.60 ± <0.01 | 2.74 ± <0.01 | 12.38 ± 12.53 ⚠ | -13.68 ± <0.01 | -6.56 ± 12.53 | 5.81 ± <0.01 |
 
 ## WEEK 14
 
@@ -1161,7 +1165,7 @@ Notes per simulation:
 Comparison plots: `simulation/compare/{long,short}_comparison_dtheta_x.{png,pdf}` (`python compare_crystal.py <long|short>`).
 Final values (smeared efficiency: same as [A.3](#a3-key-results)).
 
-Long crystal: BDSIM 22.4 % vs Xcoll 27.6 %; the measurement gives ≈19.5 %.
+Long crystal: BDSIM 22.4 % vs Xcoll 27.6 %; the measurement gives ≈19.4 % (8430).
 
 ## WEEK 19
 

@@ -14,6 +14,7 @@ Output:
 """
 import argparse
 import csv
+import math
 import subprocess
 import sys
 
@@ -27,22 +28,26 @@ SCRIPTS = {
 }
 
 # (column name, section, path inside the section, number format)
+# Rounding (logbook, week 12): mm to 2 decimals; urad to 0 decimals, except statistical fit
+# uncertainties, for which the decimals follow the first significant digit of the error.
+# "pm<N>": "value ± error" (the path points to a {value, error} dict), decimals set by the
+# error, at most N.
 COLUMNS = [
     ("p [GeV/c]",            "channeling", ("p_GeV",),                                    "{:.0f}"),
     ("theta_L [urad]",       "channeling", ("theta_L_urad",),                             "{:.2f}"),
     ("eff_ch [%]",           "channeling", ("efficiency_percent",),                       "{:.2f}"),
     ("stat [%]",             "channeling", ("stat_percent",),                             "{:.2f}"),
-    ("syst [%]",             "channeling", ("syst_percent",),                             "{:.2f}"),
-    ("peak [urad]",          "channeling", ("channeling_peak_urad", "value"),             "{:.1f}"),
-    ("peak sigma [urad]",    "channeling", ("channeling_peak_sigma_urad", "value"),       "{:.1f}"),
-    ("tau_x [urad/mm]",      "channeling", ("torsion_urad_per_mm", "tau_x", "value"),     "{:.2f}"),
-    ("tau_y [urad/mm]",      "channeling", ("torsion_urad_per_mm", "tau_y", "value"),     "{:.2f}"),
+    ("syst [%]",             "channeling", ("syst_percent",),                             "syst"),
+    ("peak [urad]",          "channeling", ("channeling_peak_urad",),                     "pm1"),
+    ("peak sigma [urad]",    "channeling", ("channeling_peak_sigma_urad",),               "pm1"),
+    ("tau_x [urad/mm]",      "channeling", ("torsion_urad_per_mm", "tau_x"),              "pm2"),
+    ("tau_y [urad/mm]",      "channeling", ("torsion_urad_per_mm", "tau_y"),              "pm2"),
     ("edges1 x [mm]",        "edges1",     ("x_mm",),                                     "range"),
     ("edges1 y [mm]",        "edges1",     ("y_mm",),                                     "range"),
     ("edges2 x [mm]",        "edges2",     ("x_mm",),                                     "range"),
     ("edges2 y [mm]",        "edges2",     ("y_mm",),                                     "range"),
-    ("MCS crystal y [urad]", "edges2",     ("theta_mcs_crystal_urad", "y", "value"),      "{:.2f}"),
-    ("MCS clamp y [urad]",   "edges2",     ("theta_mcs_clamp_y_urad", "value"),           "{:.2f}"),
+    ("MCS crystal y [urad]", "edges2",     ("theta_mcs_crystal_urad", "y"),               "pm1"),
+    ("MCS clamp y [urad]",   "edges2",     ("theta_mcs_clamp_y_urad",),                   "pm1"),
 ]
 
 
@@ -72,11 +77,26 @@ def _get(data, section, keys):
     return value
 
 
-def _fmt(value, fmt):
+def _decimals(err, max_dec):
+    """Decimals that put the last digit on the first significant digit of err (0..max_dec)."""
+    if not err or err <= 0:
+        return max_dec
+    return int(min(max(-math.floor(math.log10(err)), 0), max_dec))
+
+
+def _fmt(value, fmt, data=None):
+    if fmt == "syst":
+        # systematics are computed only with RUN_SYSTEMATICS = True in compute_channeling.py
+        if not (data or {}).get("channeling", {}).get("systematics_percent"):
+            return "–"
+        return f"{value:.2f}"
     if value is None:
         return ""
     if fmt == "range":
-        return f"[{value['min']:.3f}, {value['max']:.3f}]"
+        return f"[{value['min']:.2f}, {value['max']:.2f}]"
+    if fmt.startswith("pm"):
+        d = _decimals(value["error"], int(fmt[2:]))
+        return f"{value['value']:.{d}f} ± {value['error']:.{d}f}"
     return fmt.format(value)
 
 
@@ -85,7 +105,7 @@ def write_summary(runs):
     for run in runs:
         data = load_results(run)
         if data:
-            rows.append([str(run)] + [_fmt(_get(data, sec, keys), fmt) for _, sec, keys, fmt in COLUMNS])
+            rows.append([str(run)] + [_fmt(_get(data, sec, keys), fmt, data) for _, sec, keys, fmt in COLUMNS])
     if not rows:
         print("No results found: run the analysis first.")
         return

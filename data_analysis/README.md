@@ -1,9 +1,11 @@
 # data_analysis — H8 test-beam data (bent Si crystal)
 
-Analysis of the reconstructed tracking data of the long bent silicon crystal
-measured at the SPS H8 beam line (runs 8430, 8431, 8650, 8655, 8656).
+Analysis of the reconstructed tracking data of the two long bent silicon crystals
+measured at the SPS H8 beam line (crystal 1: runs 8430, 8431, 8650; crystal 2: runs 8655, 8656).
 Main outputs: crystal edges, torsion map, channeling angle and channeling
-efficiency with statistical and systematic uncertainties.
+efficiency with its statistical uncertainty. The systematic uncertainties are computed
+only on request (`RUN_SYSTEMATICS = True`, see below); otherwise the `syst` column of the
+summary shows "–". The final numbers are those in `results/summary.md`.
 
 ## Folder layout
 
@@ -25,7 +27,8 @@ data_analysis/
 ├── results.py                writes/reads results/results_<run>.json
 ├── paths.py                  input/output locations (data/, plots/, results/) and list of runs
 │
-├── preliminary_analysis/     first checks on the data (file content, rates, alignment)
+├── preliminary_analysis/     first checks on the data (file content, rates, alignment);
+│                             rate_stats.py: spill statistics used by count_rate.py
 ├── data/                     ROOT input files (NOT in git, see below)
 ├── plots/                    plots, one folder per run and script: plots_<run>_<tag>/
 └── results/                  numbers: results_<run>.json, summary.csv, summary.md
@@ -72,7 +75,7 @@ Single scripts (they can be launched from any folder; plots always go to `data_a
 | Channeling efficiency | `python compute_channeling.py <run>` (default 8430) | `plots/plots_<run>_py/` |
 | Edges, channeled footprint | `python compute_edges1.py <run>` (default 8430) | `plots/plots_<run>_edges1/` |
 | Edges, scattering width | `python compute_edges2.py <run>` (default 8430) | `plots/plots_<run>_edges2/` |
-| Detector alignment check | `python preliminary_analysis/check_alignment_detectors.py` (run set inside, `file_num`) | `plots/plots_<run>_py/` |
+| Detector alignment check | `python preliminary_analysis/check_alignment_detectors.py` (run set inside, `file_num`; crystal box per run in `CRYSTAL_BOX`) | `plots/plots_<run>_py/` |
 | Event rate / spill statistics | `python preliminary_analysis/count_rate.py <run>` | `plots/plots_event_rate/` |
 | (same, as ROOT macro) | `root -l data/recoDataSimple_<run>_xtalMerging.root`, then `.L preliminary_analysis/count_rate.C` and `count_rate(simpleEvent)` | canvas |
 | List branches of a file | `python preliminary_analysis/open.py <run>` | terminal |
@@ -94,12 +97,21 @@ For every run the scripts:
 1. find the channeling peak in the Δθx distribution (`run_config.find_deflection_peak`);
 2. compute the Lindhard angle of the bent crystal,
    θ_L = sqrt(2U₀/pv) · (1 − R_c/R), with 2U₀ = 32 eV for Si(110),
-   R_c = pv / (5.7 GeV/cm) and R = L/θ_b (θ_b = measured peak, L = 74 mm);
+   R_c = pv / (5.7 GeV/cm) and R = L/θ_b (θ_b = measured peak, L = 74 mm). Because θ_b is
+   the measured peak and not the nominal 6 mrad, θ_L changes slightly from run to run
+   (12.99 µrad for 8430/8431, 12.98 µrad for 8655/8656; the difference is negligible);
 3. take δx = L·θ_b/2, the x shift of the channeled particles between the upstream and
    downstream footprint.
 
 The values used are printed at the start of each script and saved in `results/results_<run>.json`.
-To add a run: put its momentum in `BEAM_MOMENTUM_GEV` and its number in `paths.RUNS`.
+To add a run: put its momentum in `BEAM_MOMENTUM_GEV` and its number in `paths.RUNS`
+(and, for the alignment check only, its crystal box in `CRYSTAL_BOX` of
+`preliminary_analysis/check_alignment_detectors.py`).
+
+The summary table follows the rounding rule of the logbook (week 12): positions in mm with
+2 decimals; angles in µrad without decimals, except for values with a statistical fit
+uncertainty, written as `value ± error` with the decimals set by the first significant
+digit of the error.
 
 ## Options of compute_channeling.py
 
@@ -125,5 +137,6 @@ a creation date, so rerunning a script only changes the plots that really change
 ## Notes
 
 - Run 8650 was taken at 150 GeV/c (magnet issue) and shows an unexplained
-  ~73 µrad shift of the deflection peak.
+  ≈42 µrad shift of the deflection peak (6053 vs 6011 µrad for the crystal-1 runs at
+  180 GeV/c).
 - The full history of the analysis choices is in `docs/logbook/`.
