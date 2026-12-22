@@ -1191,7 +1191,7 @@ outgoing $\sigma_{\theta} = 7.2$ µrad
 
 (code: `simulation/twocryst_TCCP/` and `simulation/twocryst_TCCPA/`, `python plot_simulation.py <bdsim|xcoll> <σ_in> <σ_out>`)
 
-| crystal | simulation | efficiency without smear | efficiency with smear | (-3% mixed beam) | efficiency BEFORE (-3% mixed beam) |
+| crystal | simulation | efficiency without smear | efficiency with smear | (-3% mixed beam) | published in the 2025 article (-3% mixed beam) |
 |---------|------------|--------------------------|-----------------------|------------------|------------------------------------|
 | TCCP    | BDSIM      | 35.4%                    | 30.1%                 | 27.1%            |                                    |
 |         | Xcoll      | 37.1%                    | 34.1%                 | 31.1%            | 36.6%                              |
@@ -1200,7 +1200,7 @@ outgoing $\sigma_{\theta} = 7.2$ µrad
 
 "(-3% mixed beam)": the simulations use a beam of 100% protons (Xsuite does not simulate positive pions), while the real H8 beam is about 70% protons and 30% $\pi^+$. Following the [2025 article](../references/s10052-025-15092-y.pdf) (Bandiera et al.), 3 percentage points are subtracted from the simulated efficiency; this should correspond to the effect of a mixed beam compared with a pure proton beam.
 
-> ❓ To clarify: the meaning of the "efficiency BEFORE" column.
+The last column is the value published in the [2025 article](../references/s10052-025-15092-y.pdf) (Bandiera et al.), to compare with the "(-3% mixed beam)" column. It is given only for Xcoll.
 
 > Note: the TCCPA smeared efficiencies above were computed with 4.5 µrad in $x$ and 7.2 µrad in $y$ for both arms. The code (`twocryst_TCCPA/plot_simulation.py`) now uses 4.5 µrad in / 7.2 µrad out in both planes, like the TCCP; the numbers were not recomputed.
 
